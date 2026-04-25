@@ -1,0 +1,25 @@
+index.html
+  9b1ac7ad86defd92 147-165,605-613,615,636
+banco_preguntas.json
+  9b1ac7ad86defd92 323,325-327,331-334,413-414,490,492-493,598-599,625-626,642,644-646,650-653,705-706,785-786,893-894,998-999,1146,1148-1150,1156-1157,1183-1184
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.4",
+  "base_commit_sha": "12418bd57ec1bdb89ea69eec57b3f6a1a7169cb7",
+  "prompts": {
+    "9b1ac7ad86defd92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "20b67ca1-613d-4661-a75b-f7aaa27e2fa4",
+        "model": "claude-sonnet-4-6"
+      },
+      "human_author": "Cristhian David Mora Uribe",
+      "messages": [],
+      "total_additions": 5972,
+      "total_deletions": 34,
+      "accepted_lines": 5972,
+      "overriden_lines": 0
+    }
+  }
+}
