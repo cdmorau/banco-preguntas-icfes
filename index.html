@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banco de Preguntas — ICFES Matemáticas</title>
+<style>
+/* ── Variables ── */
+:root {
+  --primary: #1a3c6e;
+  --primary-light: #2a5298;
+  --accent: #f0b429;
+  --correct: #22c55e;
+  --wrong: #ef4444;
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --muted: #64748b;
+  --radius: 14px;
+  --shadow: 0 2px 8px rgba(0,0,0,.07);
+  --toolbar-h: 60px;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+/* ── Header ── */
+header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: #fff;
+  padding: .9rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem;
+  position: sticky; top: 0; z-index: 200;
+  box-shadow: 0 2px 12px rgba(0,0,0,.25);
+}
+header h1 { font-size: clamp(.9rem, 2.5vw, 1.1rem); font-weight: 700; line-height: 1.3; }
+header p  { font-size: clamp(.7rem, 1.8vw, .8rem); opacity: .75; margin-top: .1rem; }
+#score-badge {
+  background: var(--accent); color: #1e293b;
+  font-weight: 700; padding: .35rem .85rem;
+  border-radius: 999px; font-size: .82rem; white-space: nowrap; flex-shrink: 0;
+}
+
+/* ── Source tabs ── */
+.src-tabs {
+  display: flex; gap: 0;
+  background: var(--card);
+  border-bottom: 2px solid var(--border);
+  padding: 0 1rem;
+  position: sticky; top: 56px; z-index: 195;
+}
+.src-tab {
+  padding: .55rem 1.1rem;
+  font-size: .83rem; font-weight: 600;
+  border: none; background: none; cursor: pointer;
+  color: var(--muted); border-bottom: 3px solid transparent;
+  margin-bottom: -2px; transition: all .15s;
+  white-space: nowrap;
+}
+.src-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+.src-tab:hover:not(.active) { color: var(--text); }
+
+/* ── Sub-toolbar (filters) ── */
+.sub-toolbar {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: .6rem 1rem;
+  display: flex; flex-wrap: wrap; gap: .45rem; align-items: center;
+  position: sticky; top: 92px; z-index: 190;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  overflow-x: auto;
+}
+.sub-toolbar select, .sub-toolbar button {
+  padding: .38rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: .8rem;
+  background: var(--bg);
+  cursor: pointer;
+  color: var(--text);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.sub-toolbar button { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 600; }
+.sub-toolbar button:hover { background: var(--primary-light); }
+.sub-toolbar button.ghost { background: transparent; color: var(--primary); border-color: var(--primary); }
+.sub-toolbar button.ghost:hover { background: #eff6ff; }
+
+/* ── Progress ── */
+.progress-wrap {
+  height: 4px; background: var(--border);
+  position: sticky; top: 136px; z-index: 189;
+}
+.progress-bar { height: 100%; background: var(--correct); transition: width .4s; border-radius: 0 2px 2px 0; }
+
+/* ── Main ── */
+main { max-width: 860px; margin: 0 auto; padding: 1rem .75rem calc(var(--toolbar-h) + 2rem); }
+
+/* ── Card ── */
+.q-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 1.1rem;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: box-shadow .2s;
+}
+.q-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,.1); }
+.q-card.draw-active { outline: 2.5px solid var(--primary-light); }
+
+/* Question area (drawable) */
+.q-draw-area {
+  position: relative;
+  padding: 1.1rem 1.1rem .6rem;
+  cursor: default;
+}
+.q-draw-area.drawing { cursor: crosshair; user-select: none; -webkit-user-select: none; }
+
+/* Draw canvas */
+.draw-canvas {
+  position: absolute; top: 0; left: 0;
+  pointer-events: none;
+  z-index: 5;
+  touch-action: none;
+  /* width/height set by JS - do NOT set via CSS */
+}
+.q-draw-area.drawing .draw-canvas { pointer-events: all; }
+
+/* Answer area (never blocked by canvas) */
+.q-answer-area { padding: 0 1.1rem 1.1rem; position: relative; z-index: 10; }
+
+/* ── Meta badges ── */
+.q-meta { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .75rem; position: relative; z-index: 6; pointer-events: none; }
+.badge {
+  font-size: .68rem; font-weight: 700; padding: .18rem .55rem;
+  border-radius: 999px; text-transform: uppercase; letter-spacing: .04em;
+}
+.badge-num  { background: var(--primary); color: #fff; }
+.badge-tema { background: #e0e7ff; color: #3730a3; }
+.badge-diff { background: #fef3c7; color: #92400e; }
+.badge-diff.Alta { background: #fee2e2; color: #991b1b; }
+.badge-diff.Baja { background: #dcfce7; color: #166534; }
+
+/* ── Image / verify warnings ── */
+.img-warning {
+  display: flex; align-items: flex-start; gap: .45rem;
+  background: #fff7ed; border: 1px solid #fed7aa;
+  border-radius: 8px; padding: .55rem .8rem;
+  font-size: .78rem; color: #9a3412; margin-bottom: .7rem;
+  position: relative; z-index: 6; pointer-events: none;
+}
+.img-warning.error { background: #fef2f2; border-color: #fecaca; color: #7f1d1d; }
+
+/* ── Table ── */
+.q-table-wrap {
+  overflow-x: auto; border-radius: 8px;
+  border: 1px solid var(--border); margin-bottom: .8rem;
+  position: relative; z-index: 6; pointer-events: none;
+}
+.q-table-wrap table { border-collapse: collapse; width: 100%; font-size: .82rem; }
+.q-table-wrap caption { font-weight: 600; font-size: .8rem; padding: .45rem .7rem; background: #f1f5f9; color: var(--primary); text-align: left; }
+.q-table-wrap th { background: var(--primary); color: #fff; padding: .45rem .65rem; text-align: left; font-size: .78rem; }
+.q-table-wrap td { padding: .42rem .65rem; border-bottom: 1px solid var(--border); }
+.q-table-wrap tr:last-child td { border-bottom: none; }
+.q-table-wrap tr:nth-child(even) td { background: #f8fafc; }
+.q-table-wrap ul, .q-table-wrap ol { padding-left: 1.1rem; margin: .35rem 0; }
+.q-table-wrap p { margin: .35rem .65rem; font-size: .8rem; }
+
+/* ── Question text ── */
+.q-text {
+  font-size: clamp(.85rem, 2.2vw, .95rem);
+  line-height: 1.65; white-space: pre-line;
+  position: relative; z-index: 6; pointer-events: none;
+}
+
+/* Draw button on card */
+.btn-draw-card {
+  position: absolute; top: .7rem; right: .7rem; z-index: 20;
+  background: #fff; border: 1.5px solid var(--border);
+  border-radius: 8px; padding: .28rem .55rem;
+  font-size: .75rem; cursor: pointer; display: flex; align-items: center; gap: .3rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,.1);
+  transition: all .15s;
+}
+.btn-draw-card:hover { border-color: var(--primary); color: var(--primary); }
+.btn-draw-card.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ── Options ── */
+.options { display: flex; flex-direction: column; gap: .45rem; }
+.option {
+  display: flex; align-items: flex-start; gap: .65rem;
+  padding: .65rem .85rem;
+  border: 2px solid var(--border); border-radius: 10px;
+  cursor: pointer; transition: all .15s;
+  font-size: clamp(.8rem, 2vw, .9rem); line-height: 1.5;
+}
+.option:hover:not(.disabled) { border-color: var(--primary-light); background: #eff6ff; }
+.option-letter {
+  min-width: 26px; height: 26px; border-radius: 50%;
+  background: var(--border); display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: .76rem; flex-shrink: 0;
+}
+.option.selected .option-letter { background: var(--primary); color: #fff; }
+.option.correct { border-color: var(--correct); background: #f0fdf4; }
+.option.correct .option-letter { background: var(--correct); color: #fff; }
+.option.wrong   { border-color: var(--wrong); background: #fef2f2; }
+.option.wrong   .option-letter { background: var(--wrong); color: #fff; }
+.option.disabled { cursor: default; }
+
+/* ── Actions ── */
+.q-actions { display: flex; gap: .45rem; margin-top: .8rem; flex-wrap: wrap; align-items: center; }
+.btn {
+  padding: .42rem .9rem; border: none; border-radius: 8px;
+  font-size: .8rem; font-weight: 600; cursor: pointer; transition: all .15s;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-light); }
+.btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+.btn-outline:hover { background: #eff6ff; }
+.btn:disabled { opacity: .4; cursor: default; }
+.feedback {
+  font-size: .8rem; font-weight: 600; padding: .28rem .6rem;
+  border-radius: 6px; display: none; align-items: center; gap: .25rem;
+}
+.feedback.ok  { display: flex; color: #15803d; background: #dcfce7; }
+.feedback.bad { display: flex; color: #b91c1c; background: #fee2e2; }
+
+/* ── Explanation ── */
+.explanation {
+  margin-top: .8rem; padding: .85rem 1rem;
+  background: #f0fdf4; border-left: 4px solid var(--correct);
+  border-radius: 0 8px 8px 0; font-size: .86rem; line-height: 1.6; display: none;
+}
+.explanation.on { display: block; }
+.explanation strong { color: #15803d; }
+
+/* ── Descarte ── */
+.descarte-section {
+  margin-top: .7rem; padding: .85rem 1rem;
+  background: #fefce8; border-left: 4px solid #eab308;
+  border-radius: 0 8px 8px 0; font-size: .84rem; line-height: 1.55; display: none;
+}
+.descarte-section.on { display: block; }
+.descarte-section h4 { color: #854d0e; font-size: .8rem; margin-bottom: .5rem; }
+.descarte-item { margin-bottom: .45rem; }
+.descarte-item .dl { font-weight: 700; color: var(--wrong); margin-right: .3rem; }
+
+/* ── Drawing toolbar (bottom) ── */
+#draw-toolbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 300;
+  background: #1e293b;
+  height: var(--toolbar-h);
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: 0 1rem;
+  box-shadow: 0 -3px 16px rgba(0,0,0,.3);
+}
+.tool-btn {
+  width: 38px; height: 38px;
+  border: 2px solid transparent; border-radius: 10px;
+  background: #334155; color: #fff;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; transition: all .15s; flex-shrink: 0;
+}
+.tool-btn:hover { background: #475569; }
+.tool-btn.active { background: var(--accent); color: #1e293b; border-color: #fbbf24; }
+.tool-divider { width: 1px; height: 28px; background: #475569; flex-shrink: 0; }
+.color-dot {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2.5px solid transparent; cursor: pointer; flex-shrink: 0;
+  transition: transform .15s;
+}
+.color-dot:hover { transform: scale(1.15); }
+.color-dot.active { border-color: #fff; transform: scale(1.15); }
+.size-wrap { display: flex; align-items: center; gap: .35rem; flex-shrink: 0; }
+.size-wrap input[type=range] {
+  width: 70px; accent-color: var(--accent);
+  cursor: pointer;
+}
+.size-wrap input[type=range]::-webkit-slider-thumb { cursor: pointer; }
+#size-preview {
+  background: #fff; border-radius: 50%; flex-shrink: 0;
+  transition: width .1s, height .1s;
+}
+.tool-label { color: #94a3b8; font-size: .68rem; line-height: 1; text-align: center; pointer-events: none; }
+.draw-mode-indicator {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--accent); z-index: 400;
+  display: none;
+}
+.draw-mode-indicator.on { display: block; }
+
+/* ── Summary ── */
+#summary {
+  background: var(--card); border: 2px solid var(--primary);
+  border-radius: var(--radius); padding: 1.5rem 1.25rem;
+  text-align: center; display: none; margin-top: .5rem;
+}
+#summary h2 { font-size: 1.3rem; color: var(--primary); }
+.big-score { font-size: 3rem; font-weight: 800; color: var(--primary); line-height: 1.1; }
+.summary-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem;
+  margin: 1.25rem 0;
+}
+.s-stat { background: var(--bg); border-radius: 10px; padding: .85rem .5rem; }
+.s-stat .val { font-size: 1.5rem; font-weight: 800; }
+.s-stat .lbl { font-size: .73rem; color: var(--muted); margin-top: .15rem; }
+.val-ok { color: var(--correct); }
+.val-no { color: var(--wrong); }
+.val-sk { color: var(--muted); }
+.tema-table { width: 100%; border-collapse: collapse; font-size: .83rem; margin-top: .9rem; }
+.tema-table th { background: var(--primary); color: #fff; padding: .4rem .6rem; text-align: left; }
+.tema-table td { padding: .38rem .6rem; border-bottom: 1px solid var(--border); }
+.tema-table tr:last-child td { border-bottom: none; }
+.tema-table tr:nth-child(even) td { background: var(--bg); }
+
+/* ── Nav pill ── */
+#nav-pill {
+  position: fixed; bottom: calc(var(--toolbar-h) + .75rem); right: .75rem;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 999px; padding: .35rem .7rem;
+  display: flex; align-items: center; gap: .4rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,.12); z-index: 250;
+}
+#nav-pill button {
+  background: var(--primary); color: #fff; border: none;
+  border-radius: 999px; padding: .3rem .7rem;
+  font-size: .75rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+#nav-pill button:hover { background: var(--primary-light); }
+#nav-pill span { font-size: .75rem; color: var(--muted); }
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  header { padding: .7rem .9rem; }
+  .sub-toolbar { top: 52px; padding: .5rem .75rem; }
+  .progress-wrap { top: 92px; }
+  main { padding: .75rem .5rem calc(var(--toolbar-h) + 1.5rem); }
+  .q-draw-area { padding: .85rem .85rem .5rem; }
+  .q-answer-area { padding: 0 .85rem .85rem; }
+  .summary-grid { grid-template-columns: 1fr 1fr; }
+  .size-wrap input[type=range] { width: 55px; }
+  #draw-toolbar { gap: .35rem; }
+  .color-dot { width: 24px; height: 24px; }
+  .tool-btn { width: 34px; height: 34px; font-size: 1rem; }
+}
+@media (max-width: 400px) {
+  .summary-grid { grid-template-columns: 1fr; }
+  .tool-label { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Draw mode indicator stripe -->
+<div class="draw-mode-indicator" id="draw-indicator"></div>
+
+<header>
+  <div>
+    <h1>📐 Banco ICFES — Matemáticas Saber 11</h1>
+    <p id="header-sub">Cargando…</p>
+  </div>
+  <div id="score-badge">0 / 0</div>
+</header>
+
+<div class="src-tabs">
+  <button class="src-tab active" id="tab-icfes" onclick="switchSource('icfes')">📐 ICFES Saber 11 (2026)</button>
+  <button class="src-tab" id="tab-sai" onclick="switchSource('sai')">📗 SAI Grados 9–10</button>
+</div>
+
+<div class="sub-toolbar">
+  <select id="f-tema"><option value="">Todos los temas</option></select>
+  <select id="f-diff">
+    <option value="">Todas las dificultades</option>
+    <option value="Baja">Baja</option>
+    <option value="Media">Media</option>
+    <option value="Alta">Alta</option>
+  </select>
+  <select id="f-estado">
+    <option value="">Todos los estados</option>
+    <option value="pendiente">Pendientes</option>
+    <option value="correcto">Correctas</option>
+    <option value="incorrecto">Incorrectas</option>
+  </select>
+  <button onclick="resetAll()">🔄 Reiniciar</button>
+  <button class="ghost" onclick="showSummary()">📊 Resumen</button>
+</div>
+
+<div class="progress-wrap"><div class="progress-bar" id="prog" style="width:0"></div></div>
+
+<main>
+  <div id="qlist"></div>
+  <div id="summary"></div>
+</main>
+
+<!-- Floating nav -->
+<div id="nav-pill">
+  <button onclick="jumpNext()">→ Sin responder</button>
+  <span id="nav-count">0/0</span>
+</div>
+
+<!-- Drawing toolbar -->
+<div id="draw-toolbar">
+  <!-- Draw mode toggle -->
+  <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+    <button class="tool-btn" id="btn-draw-mode" onclick="toggleDrawMode()" title="Modo dibujo">✏️</button>
+    <span class="tool-label">Dibujar</span>
+  </div>
+
+  <div class="tool-divider"></div>
+
+  <!-- Tools -->
+  <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+    <button class="tool-btn active" id="t-pencil" onclick="setTool('pencil')" title="Lápiz">🖊</button>
+    <span class="tool-label">Lápiz</span>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+    <button class="tool-btn" id="t-highlight" onclick="setTool('highlight')" title="Resaltador">🖍</button>
+    <span class="tool-label">Resaltador</span>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+    <button class="tool-btn" id="t-eraser" onclick="setTool('eraser')" title="Borrador">🧹</button>
+    <span class="tool-label">Borrador</span>
+  </div>
+
+  <div class="tool-divider"></div>
+
+  <!-- Colors -->
+  <div style="display:flex;gap:.3rem;align-items:center;flex-wrap:wrap;justify-content:center">
+    <div class="color-dot active" style="background:#1e293b" data-color="#1e293b" onclick="setColor(this)" title="Negro"></div>
+    <div class="color-dot" style="background:#2563eb" data-color="#2563eb" onclick="setColor(this)" title="Azul"></div>
+    <div class="color-dot" style="background:#dc2626" data-color="#dc2626" onclick="setColor(this)" title="Rojo"></div>
+    <div class="color-dot" style="background:#16a34a" data-color="#16a34a" onclick="setColor(this)" title="Verde"></div>
+    <div class="color-dot" style="background:#f59e0b" data-color="#f59e0b" onclick="setColor(this)" title="Naranja"></div>
+    <div class="color-dot" style="background:#facc15" data-color="#facc15" onclick="setColor(this)" title="Amarillo"></div>
+    <div class="color-dot" style="background:#86efac" data-color="#86efac" onclick="setColor(this)" title="Verde claro"></div>
+  </div>
+
+  <div class="tool-divider"></div>
+
+  <!-- Size -->
+  <div class="size-wrap">
+    <input type="range" id="size-range" min="1" max="24" value="3" oninput="updateSize(this.value)">
+    <div id="size-preview" style="width:8px;height:8px;background:#fff;border-radius:50%"></div>
+  </div>
+
+  <div class="tool-divider"></div>
+
+  <!-- Undo / Redo -->
+  <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+    <button class="tool-btn" id="btn-undo" onclick="undoActive()" title="Deshacer (Ctrl+Z)">↩</button>
+    <span class="tool-label">Deshacer</span>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+    <button class="tool-btn" id="btn-redo" onclick="redoActive()" title="Rehacer (Ctrl+Y)">↪</button>
+    <span class="tool-label">Rehacer</span>
+  </div>
+
+  <div class="tool-divider"></div>
+
+  <!-- Clear -->
+  <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+    <button class="tool-btn" onclick="clearAllVisible()" title="Borrar anotaciones visibles">🗑</button>
+    <span class="tool-label">Limpiar</span>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════
+   STATE
+════════════════════════════════ */
+let allQ = [], filtered = [], userState = {};
+let drawMode = false;
+let activeTool = 'pencil';
+let activeColor = '#1e293b';
+let activeSize = 3;
+let activeSource = 'icfes';           // 'icfes' | 'sai'
+const canvases = {};                   // qid → {canvas, ctx, ro, history, redoStack}
+let lastActiveQid = null;             // track which canvas the user drew on last
+
+/* ════════════════════════════════
+   INIT
+════════════════════════════════ */
+const jsonFiles = {
+  icfes: 'banco_preguntas.json',
+  sai:   'banco_sai.json'
+};
+
+async function init() {
+  await loadSource('icfes');
+  ['f-tema','f-diff','f-estado'].forEach(id =>
+    document.getElementById(id).addEventListener('change', applyFilters));
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); undoActive(); }
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'y' || (e.shiftKey && e.key === 'z'))) { e.preventDefault(); redoActive(); }
+  });
+}
+
+async function loadSource(src) {
+  activeSource = src;
+  document.getElementById('tab-icfes').classList.toggle('active', src === 'icfes');
+  document.getElementById('tab-sai').classList.toggle('active', src === 'sai');
+
+  const r = await fetch(jsonFiles[src]);
+  const d = await r.json();
+  allQ = d.preguntas;
+  allQ.forEach(q => { if (!userState[q.id]) userState[q.id] = { sel: null, done: false }; });
+
+  // rebuild tema filter
+  const sel = document.getElementById('f-tema');
+  sel.innerHTML = '<option value="">Todos los temas</option>';
+  const temas = [...new Set(allQ.map(q => q.tema.split(' - ')[0]))].sort();
+  temas.forEach(t => { const o = document.createElement('option'); o.value = o.textContent = t; sel.appendChild(o); });
+
+  document.getElementById('header-sub').textContent =
+    `${allQ.length} preguntas · ${src === 'icfes' ? 'ICFES Saber 11' : 'SAI Grados 9–10'} · Matemáticas`;
+
+  applyFilters();
+}
+
+function switchSource(src) {
+  if (src === activeSource) return;
+  // destroy existing observers
+  Object.values(canvases).forEach(({ro}) => ro && ro.disconnect());
+  Object.keys(canvases).forEach(k => delete canvases[k]);
+  loadSource(src);
+}
+
+/* ════════════════════════════════
+   FILTER + RENDER
+════════════════════════════════ */
+function applyFilters() {
+  const tema   = document.getElementById('f-tema').value;
+  const diff   = document.getElementById('f-diff').value;
+  const estado = document.getElementById('f-estado').value;
+
+  filtered = allQ.filter(q => {
+    if (tema   && !q.tema.startsWith(tema))  return false;
+    if (diff   && q.dificultad !== diff)     return false;
+    const st = userState[q.id];
+    if (estado === 'pendiente'  && st.done) return false;
+    if (estado === 'correcto'   && (!st.done || st.sel !== q.respuesta_correcta)) return false;
+    if (estado === 'incorrecto' && (!st.done || st.sel === q.respuesta_correcta)) return false;
+    return true;
+  });
+
+  renderAll();
+  updateProgress();
+}
+
+function renderAll() {
+  document.getElementById('summary').style.display = 'none';
+  const c = document.getElementById('qlist');
+  // destroy old observers
+  Object.values(canvases).forEach(({ro}) => ro && ro.disconnect());
+  Object.keys(canvases).forEach(k => delete canvases[k]);
+
+  if (!filtered.length) {
+    c.innerHTML = '<p style="text-align:center;color:var(--muted);padding:2rem">Sin preguntas con estos filtros.</p>';
+    document.getElementById('nav-count').textContent = '0/0';
+    return;
+  }
+  c.innerHTML = filtered.map(buildCard).join('');
+  document.getElementById('nav-count').textContent = `${filtered.length} preguntas`;
+
+  filtered.forEach(q => {
+    initCanvas(q.id);
+    if (userState[q.id].done) restoreCard(q, userState[q.id].sel);
+  });
+
+  if (drawMode) activateAllCanvases();
+}
+
+/* ════════════════════════════════
+   CARD HTML
+════════════════════════════════ */
+function buildCard(q) {
+  const dc = q.dificultad || 'Media';
+  const opts = Object.entries(q.opciones).map(([k,v]) => `
+    <div class="option" id="o-${q.id}-${k}" onclick="pick(${q.id},'${k}')">
+      <span class="option-letter">${k}</span><span>${v}</span>
+    </div>`).join('');
+
+  let warn = '';
+  if (!q.respuesta_verificada) {
+    warn = `<div class="img-warning error">⚠️ <span><b>Respuesta no verificable sin imagen:</b> ${q.nota_verificacion||''} Consulta el PDF original.</span></div>`;
+  } else if (['opciones_son_graficas','figura_geometrica_no_descrita','grafica_circular_referenciada','opciones_son_tablas'].includes(q.tipo_imagen)) {
+    warn = `<div class="img-warning">🖼 <span><b>Referencia a imagen del examen original.</b> ${q.nota_imagen||''}</span></div>`;
+  }
+
+  const tbl = q.tabla_html ? `<div class="q-table-wrap">${q.tabla_html}</div>` : '';
+
+  const descarteItems = Object.entries(q.descarte||{})
+    .filter(([k]) => k !== q.respuesta_correcta)
+    .map(([k,v]) => `<div class="descarte-item"><span class="dl">Opción ${k}:</span>${v}</div>`).join('');
+  const descarteHtml = descarteItems
+    ? `<div class="descarte-section" id="ds-${q.id}"><h4>🚫 ¿Por qué las otras opciones son incorrectas?</h4>${descarteItems}</div>` : '';
+
+  return `
+<div class="q-card" id="card-${q.id}">
+  <div class="q-draw-area" id="da-${q.id}">
+    <button class="btn-draw-card" id="bdc-${q.id}" onclick="toggleCardDraw(${q.id})">✏️ Anotar</button>
+    <div class="q-meta">
+      <span class="badge badge-num">P${q.id}</span>
+      <span class="badge badge-tema">${q.tema}</span>
+      <span class="badge badge-diff ${dc}">${dc}</span>
+      <span class="badge" style="background:#f1f5f9;color:var(--muted)">${q.competencia}</span>
+    </div>
+    ${warn}${tbl}
+    <div class="q-text">${q.pregunta}</div>
+    <canvas class="draw-canvas" id="cv-${q.id}"></canvas>
+  </div>
+  <div class="q-answer-area">
+    <div class="options" id="opts-${q.id}">${opts}</div>
+    <div class="q-actions">
+      <button class="btn btn-primary" id="bc-${q.id}" onclick="check(${q.id})" disabled>Verificar</button>
+      <button class="btn btn-outline"  id="be-${q.id}" onclick="toggleExplain(${q.id})" disabled>Ver explicación</button>
+      <button class="btn btn-outline"  id="bd-${q.id}" onclick="toggleDescarte(${q.id})" style="display:none">🚫 Descartes</button>
+      <span class="feedback" id="fb-${q.id}"></span>
+    </div>
+    <div class="explanation" id="ex-${q.id}">
+      <strong>✅ Respuesta correcta: ${q.respuesta_correcta}</strong><br><br>${q.explicacion}
+    </div>
+    ${descarteHtml}
+  </div>
+</div>`;
+}
+
+/* ════════════════════════════════
+   ANSWER LOGIC
+════════════════════════════════ */
+function pick(qid, letter) {
+  if (userState[qid].done) return;
+  ['A','B','C','D'].forEach(l => document.getElementById(`o-${qid}-${l}`)?.classList.remove('selected'));
+  document.getElementById(`o-${qid}-${letter}`)?.classList.add('selected');
+  userState[qid].sel = letter;
+  document.getElementById(`bc-${qid}`).disabled = false;
+}
+
+function check(qid) {
+  const q = allQ.find(x => x.id === qid);
+  const st = userState[qid];
+  if (!st.sel || st.done) return;
+  st.done = true;
+  const ok = st.sel === q.respuesta_correcta;
+  ['A','B','C','D'].forEach(l => {
+    const el = document.getElementById(`o-${qid}-${l}`);
+    if (!el) return;
+    el.classList.add('disabled');
+    if (l === q.respuesta_correcta)         el.classList.add('correct');
+    else if (l === st.sel && !ok)           el.classList.add('wrong');
+  });
+  const fb = document.getElementById(`fb-${qid}`);
+  fb.className = `feedback ${ok ? 'ok' : 'bad'}`;
+  fb.textContent = ok ? '✓ ¡Correcto!' : `✗ La respuesta es ${q.respuesta_correcta}`;
+  document.getElementById(`bc-${qid}`).disabled = true;
+  document.getElementById(`be-${qid}`).disabled = false;
+  document.getElementById(`ex-${qid}`).classList.add('on');
+  const bd = document.getElementById(`bd-${qid}`);
+  if (bd) bd.style.display = '';
+  updateProgress();
+  const ef = document.getElementById('f-estado').value;
+  if (ef) setTimeout(applyFilters, 500);
+}
+
+function restoreCard(q, sel) {
+  const st = userState[q.id];
+  ['A','B','C','D'].forEach(l => {
+    const el = document.getElementById(`o-${q.id}-${l}`);
+    if (!el) return;
+    el.classList.add('disabled');
+    if (l === q.respuesta_correcta) el.classList.add('correct');
+    else if (l === sel && sel !== q.respuesta_correcta) el.classList.add('wrong');
+  });
+  const ok = sel === q.respuesta_correcta;
+  const fb = document.getElementById(`fb-${q.id}`);
+  fb.className = `feedback ${ok ? 'ok' : 'bad'}`;
+  fb.textContent = ok ? '✓ ¡Correcto!' : `✗ La respuesta es ${q.respuesta_correcta}`;
+  document.getElementById(`bc-${q.id}`).disabled = true;
+  document.getElementById(`be-${q.id}`).disabled = false;
+  const bd = document.getElementById(`bd-${q.id}`);
+  if (bd) bd.style.display = '';
+}
+
+function toggleExplain(qid) {
+  const el = document.getElementById(`ex-${qid}`);
+  el.classList.toggle('on');
+  const b = document.getElementById(`be-${qid}`);
+  b.textContent = el.classList.contains('on') ? 'Ocultar explicación' : 'Ver explicación';
+}
+
+function toggleDescarte(qid) {
+  const el = document.getElementById(`ds-${qid}`);
+  if (!el) return;
+  el.classList.toggle('on');
+  const b = document.getElementById(`bd-${qid}`);
+  b.textContent = el.classList.contains('on') ? '🚫 Ocultar descartes' : '🚫 Descartes';
+}
+
+function updateProgress() {
+  const total   = allQ.length;
+  const done    = allQ.filter(q => userState[q.id].done).length;
+  const correct = allQ.filter(q => userState[q.id].done && userState[q.id].sel === q.respuesta_correcta).length;
+  document.getElementById('score-badge').textContent = `${correct} / ${done} respondidas`;
+  document.getElementById('prog').style.width = total ? (done/total*100).toFixed(1)+'%' : '0%';
+}
+
+function resetAll() {
+  if (!confirm('¿Reiniciar todas las respuestas?')) return;
+  allQ.forEach(q => { userState[q.id] = { sel: null, done: false }; });
+  applyFilters(); updateProgress();
+}
+
+function jumpNext() {
+  const nxt = filtered.find(q => !userState[q.id].done);
+  if (nxt) document.getElementById(`card-${nxt.id}`)?.scrollIntoView({behavior:'smooth',block:'start'});
+  else alert('¡Todas las preguntas visibles han sido respondidas!');
+}
+
+/* ════════════════════════════════
+   SUMMARY
+════════════════════════════════ */
+function showSummary() {
+  const total   = allQ.length;
+  const done    = allQ.filter(q => userState[q.id].done).length;
+  const correct = allQ.filter(q => userState[q.id].done && userState[q.id].sel === q.respuesta_correcta).length;
+  const wrong   = done - correct;
+  const skip    = total - done;
+  const pct     = done > 0 ? Math.round(correct/done*100) : 0;
+
+  const byTema = {};
+  allQ.forEach(q => {
+    const t = q.tema.split(' - ')[0];
+    if (!byTema[t]) byTema[t] = {ok:0,tot:0};
+    byTema[t].tot++;
+    if (userState[q.id].done && userState[q.id].sel === q.respuesta_correcta) byTema[t].ok++;
+  });
+  const rows = Object.entries(byTema).map(([t,v]) =>
+    `<tr><td>${t}</td><td style="color:var(--correct);font-weight:600">${v.ok}/${v.tot}</td></tr>`).join('');
+
+  document.getElementById('qlist').innerHTML = '';
+  const s = document.getElementById('summary');
+  s.style.display = 'block';
+  s.innerHTML = `
+    <h2>📊 Resumen de resultados</h2>
+    <div class="big-score">${pct}%</div>
+    <p style="color:var(--muted);margin-top:.3rem">Aciertos sobre respondidas</p>
+    <div class="summary-grid">
+      <div class="s-stat"><div class="val val-ok">${correct}</div><div class="lbl">Correctas</div></div>
+      <div class="s-stat"><div class="val val-no">${wrong}</div><div class="lbl">Incorrectas</div></div>
+      <div class="s-stat"><div class="val val-sk">${skip}</div><div class="lbl">Sin responder</div></div>
+    </div>
+    <table class="tema-table"><thead><tr><th>Tema</th><th>Aciertos</th></tr></thead><tbody>${rows}</tbody></table>
+    <button class="btn btn-primary" style="margin-top:1.25rem" onclick="applyFilters()">← Volver</button>`;
+}
+
+/* ════════════════════════════════
+   CANVAS / DRAWING
+════════════════════════════════ */
+function initCanvas(qid) {
+  const canvas = document.getElementById(`cv-${qid}`);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const area = document.getElementById(`da-${qid}`);
+  const history = [];    // array of ImageData snapshots
+  const redoStack = [];
+  let drawing = false;
+
+  /* ── Size sync ── */
+  const sync = () => {
+    const r = area.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const dpr = window.devicePixelRatio || 1;
+    const cssW = Math.round(r.width);
+    const cssH = Math.round(r.height);
+    const nw = Math.round(cssW * dpr);
+    const nh = Math.round(cssH * dpr);
+    if (canvas.width === nw && canvas.height === nh) return;
+
+    // Save content before resize
+    const tmp = document.createElement('canvas');
+    tmp.width  = canvas.width  || 1;
+    tmp.height = canvas.height || 1;
+    if (canvas.width > 0 && canvas.height > 0) {
+      tmp.getContext('2d').drawImage(canvas, 0, 0);
+    }
+    // Set BOTH CSS display size and internal drawing size
+    canvas.style.width  = cssW + 'px';
+    canvas.style.height = cssH + 'px';
+    canvas.width  = nw;
+    canvas.height = nh;
+    // Restore content scaled to new size
+    if (tmp.width > 1 && tmp.height > 1) {
+      ctx.drawImage(tmp, 0, 0, nw, nh);
+    }
+  };
+
+  const ro = new ResizeObserver(() => requestAnimationFrame(sync));
+  ro.observe(area);
+  // Delay first sync until layout is complete
+  requestAnimationFrame(() => requestAnimationFrame(sync));
+
+  /* ── Coordinate mapping (THE KEY FIX) ── */
+  // Use actual canvas size ratio vs CSS size — avoids dpr assumption bugs
+  const getXY = (e) => {
+    const r = canvas.getBoundingClientRect();
+    const scaleX = canvas.width  / r.width;
+    const scaleY = canvas.height / r.height;
+    return [
+      (e.clientX - r.left) * scaleX,
+      (e.clientY - r.top)  * scaleY
+    ];
+  };
+
+  /* ── History ── */
+  const saveSnapshot = () => {
+    if (!canvas.width || !canvas.height) return;
+    history.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+    redoStack.length = 0;  // clear redo on new stroke
+    if (history.length > 50) history.shift();  // limit memory
+  };
+  const undo = () => {
+    if (!history.length) return;
+    redoStack.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+    const snap = history.pop();
+    ctx.putImageData(snap, 0, 0);
+  };
+  const redo = () => {
+    if (!redoStack.length) return;
+    history.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+    const snap = redoStack.pop();
+    ctx.putImageData(snap, 0, 0);
+  };
+
+  /* ── Style ── */
+  const applyStyle = () => {
+    const dpr = window.devicePixelRatio || 1;
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    if (activeTool === 'highlight') {
+      ctx.globalAlpha = 0.32;
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = activeColor;
+      ctx.lineWidth = Math.max(activeSize, 10) * dpr * 2;
+      ctx.lineCap = 'square';
+    } else if (activeTool === 'eraser') {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.globalAlpha = 1;
+      ctx.lineWidth = Math.max(activeSize, 10) * dpr * 2;
+    } else {
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = activeColor;
+      ctx.lineWidth = activeSize * dpr;
+    }
+  };
+
+  /* ── Draw events ── */
+  const startDraw = (cx, cy) => {
+    saveSnapshot();                           // snapshot BEFORE stroke
+    drawing = true;
+    ctx.beginPath(); ctx.moveTo(cx, cy);
+    applyStyle();
+    lastActiveQid = qid;
+  };
+  const drawTo = (cx, cy) => {
+    if (!drawing) return;
+    ctx.lineTo(cx, cy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, cy);
+  };
+  const stopDraw = () => {
+    if (!drawing) return;
+    drawing = false;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+  };
+
+  canvas.addEventListener('mousedown',  e => { if (!drawMode) return; e.preventDefault(); startDraw(...getXY(e)); });
+  canvas.addEventListener('mousemove',  e => { if (!drawMode || !drawing) return; drawTo(...getXY(e)); });
+  canvas.addEventListener('mouseup',    () => stopDraw());
+  canvas.addEventListener('mouseleave', () => stopDraw());
+
+  canvas.addEventListener('touchstart', e => { if (!drawMode) return; e.preventDefault(); startDraw(...getXY(e.touches[0])); }, {passive:false});
+  canvas.addEventListener('touchmove',  e => { if (!drawMode) return; e.preventDefault(); drawTo(...getXY(e.touches[0])); },  {passive:false});
+  canvas.addEventListener('touchend',   () => stopDraw());
+
+  canvases[qid] = {
+    canvas, ctx, ro, history, redoStack, undo, redo,
+    clear: () => {
+      saveSnapshot();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  };
+}
+
+function toggleCardDraw(qid) {
+  const area = document.getElementById(`da-${qid}`);
+  const btn  = document.getElementById(`bdc-${qid}`);
+  const card = document.getElementById(`card-${qid}`);
+  const isOn = area.classList.contains('drawing');
+
+  if (isOn) {
+    area.classList.remove('drawing');
+    card.classList.remove('draw-active');
+    btn.classList.remove('active');
+    btn.textContent = '✏️ Anotar';
+    if (!drawMode) document.getElementById('btn-draw-mode').classList.remove('active');
+  } else {
+    area.classList.add('drawing');
+    card.classList.add('draw-active');
+    btn.classList.add('active');
+    btn.textContent = '✋ Respondiendo';
+    document.getElementById('btn-draw-mode').classList.add('active');
+  }
+}
+
+function toggleDrawMode() {
+  drawMode = !drawMode;
+  const btn = document.getElementById('btn-draw-mode');
+  const ind = document.getElementById('draw-indicator');
+  btn.classList.toggle('active', drawMode);
+  ind.classList.toggle('on', drawMode);
+
+  if (drawMode) activateAllCanvases();
+  else deactivateAllCanvases();
+}
+
+function activateAllCanvases() {
+  filtered.forEach(q => {
+    document.getElementById(`da-${q.id}`)?.classList.add('drawing');
+    document.getElementById(`card-${q.id}`)?.classList.add('draw-active');
+    const b = document.getElementById(`bdc-${q.id}`);
+    if (b) { b.classList.add('active'); b.textContent = '✋ Respondiendo'; }
+  });
+}
+function deactivateAllCanvases() {
+  filtered.forEach(q => {
+    document.getElementById(`da-${q.id}`)?.classList.remove('drawing');
+    document.getElementById(`card-${q.id}`)?.classList.remove('draw-active');
+    const b = document.getElementById(`bdc-${q.id}`);
+    if (b) { b.classList.remove('active'); b.textContent = '✏️ Anotar'; }
+  });
+}
+
+function clearAllVisible() {
+  filtered.forEach(q => canvases[q.id]?.clear());
+}
+
+function undoActive() {
+  if (lastActiveQid && canvases[lastActiveQid]) {
+    canvases[lastActiveQid].undo();
+  }
+}
+
+function redoActive() {
+  if (lastActiveQid && canvases[lastActiveQid]) {
+    canvases[lastActiveQid].redo();
+  }
+}
+
+/* ════════════════════════════════
+   TOOLBAR CONTROLS
+════════════════════════════════ */
+function setTool(t) {
+  activeTool = t;
+  ['pencil','highlight','eraser'].forEach(id => {
+    document.getElementById(`t-${id}`)?.classList.toggle('active', id === t);
+  });
+}
+
+function setColor(el) {
+  activeColor = el.dataset.color;
+  document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+  el.classList.add('active');
+  // auto switch to pencil if on eraser
+  if (activeTool === 'eraser') setTool('pencil');
+}
+
+function updateSize(v) {
+  activeSize = parseInt(v);
+  const px = Math.max(4, Math.min(activeSize * 2, 28));
+  const prev = document.getElementById('size-preview');
+  prev.style.width = px + 'px'; prev.style.height = px + 'px';
+}
+
+/* ════════════════════════════════
+   BOOT
+════════════════════════════════ */
+init();
+</script>
+</body>
+</html>

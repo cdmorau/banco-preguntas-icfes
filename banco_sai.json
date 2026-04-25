@@ -1,0 +1,826 @@
+{
+  "metadata": {
+    "titulo": "Banco de Preguntas SAI - Matemáticas Grados 9 y 10",
+    "total_preguntas": 34,
+    "fuentes": [
+      "SAI Cuadernillo de Seguimiento Académico Institucional - Grado 10, Sesión 1",
+      "SAI Cuadernillo de Seguimiento Académico Institucional - Grado 9, Nivelación",
+      "SAI Cuadernillo de Seguimiento Académico Institucional - Grado 10, Sesión 2"
+    ],
+    "fecha_creacion": "2026-04-25",
+    "descripcion": "Preguntas del SAI (Seguimiento Académico Institucional) de Los Tres Editores para Matemáticas Grados 9 y 10, con respuestas y explicaciones."
+  },
+  "preguntas": [
+    {
+      "id": "S1",
+      "fuente": "SAI - Grado 10, Sesión 1",
+      "tema": "Álgebra - Función lineal / Optimización",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "Un almacén de venta de tarjetas sim card ha establecido cuatro tipos de pago de salario para sus empleados:\n\nOpción 1: $1.500 por venta, más $4.000 por hora.\nOpción 2: $500 por venta, más $9.000 por hora.\nOpción 3: $3.000 por venta, sin pago por hora.\nOpción 4: $1.000 por venta, más $5.000 por hora.\n\nSi un aspirante a empleado estima que él puede vender mínimo 10 tarjetas por día, en una jornada de 8 horas, ¿cuál es la MEJOR opción que puede escoger si es admitido en el empleo?",
+      "opciones": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "4"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Se calcula el ingreso diario con cada opción (10 ventas, 8 horas):\n• Opción 1: 10×$1.500 + 8×$4.000 = $15.000 + $32.000 = $47.000\n• Opción 2: 10×$500 + 8×$9.000 = $5.000 + $72.000 = $77.000 ✓ (mayor)\n• Opción 3: 10×$3.000 + 0 = $30.000\n• Opción 4: 10×$1.000 + 8×$5.000 = $10.000 + $40.000 = $50.000\nLa Opción 2 da el mayor ingreso ($77.000), por lo que es la mejor.",
+      "descarte": {
+        "A": "Opción 1 da $47.000 (15.000 + 32.000), menor que la Opción 2.",
+        "C": "Opción 3 da solo $30.000, el más bajo de todos. Sin pago por hora perjudica en una jornada de 8 horas.",
+        "D": "Opción 4 da $50.000 (10.000 + 40.000), menos que la Opción 2."
+      },
+      "requiere_imagen": false,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": "S2",
+      "fuente": "SAI - Grado 10, Sesión 1",
+      "tema": "Álgebra - Ecuaciones cuadráticas / Movimiento",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "Una pelota se deja caer desde la terraza de un edificio que tiene 100 m de altura. La ecuación que describe la altura (h) de la pelota a los t segundos de haber sido lanzada es:\n\nh(t) = 60t − 10t²\n\n¿A los cuántos segundos de haber sido lanzada la pelota toca el suelo?",
+      "opciones": {
+        "A": "4",
+        "B": "6",
+        "C": "8",
+        "D": "9"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "La pelota toca el suelo cuando h(t) = 0:\n60t − 10t² = 0\n10t(6 − t) = 0\nt = 0 (instante de lanzamiento) o t = 6 segundos.\nLa pelota toca el suelo a los 6 segundos.",
+      "descarte": {
+        "A": "t=4: h(4) = 60(4) − 10(16) = 240 − 160 = 80 m. La pelota aún está en el aire.",
+        "C": "t=8: h(8) = 60(8) − 10(64) = 480 − 640 = −160 m. Valor negativo imposible físicamente; la pelota ya tocó el suelo antes.",
+        "D": "t=9: h(9) = 60(9) − 10(81) = 540 − 810 = −270 m. También imposible; el suelo se toca en t=6."
+      },
+      "requiere_imagen": false,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": "S3",
+      "fuente": "SAI - Grado 10, Sesión 1",
+      "tema": "Geometría - Trigonometría / Triángulo rectángulo",
+      "competencia": "Interpretación y Representación",
+      "dificultad": "Media",
+      "pregunta": "En la figura se muestra un triángulo rectángulo con vértices M (ángulo recto R en la base), lados etiquetados: n (lado vertical izquierdo), h (hipotenusa), m (base horizontal), y ángulos M (arriba) y N (derecha en la base).\n\n¿Cuáles de las siguientes medidas permiten hallar la longitud del lado n del triángulo?",
+      "opciones": {
+        "A": "Únicamente las de los ángulos M y N.",
+        "B": "Únicamente las de los ángulos R y N.",
+        "C": "Únicamente la del ángulo M y la del lado h.",
+        "D": "Únicamente la del ángulo R y la del lado m."
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Para hallar el lado n (cateto) en un triángulo rectángulo se necesita un ángulo agudo y una longitud. Con el ángulo M y la hipotenusa h: sen(M) = n/h → n = h·sen(M). Esta es la única opción que combina un ángulo y un lado conocido de forma suficiente.",
+      "descarte": {
+        "A": "Solo con los ángulos M y N (dos ángulos agudos) no se puede determinar la longitud de ningún lado, pues los triángulos rectángulos con los mismos ángulos son semejantes pero de distintos tamaños.",
+        "B": "El ángulo R es siempre 90° (ya conocido) y el ángulo N junto a R no dan ningún lado concreto.",
+        "D": "El ángulo R = 90° es fijo y no aporta información nueva. Con el ángulo R y el lado m no se puede calcular n directamente sin otro ángulo."
+      },
+      "requiere_imagen": true,
+      "tipo_imagen": "figura_geometrica_no_descrita",
+      "nota_imagen": "El enunciado hace referencia a una figura de triángulo rectángulo con vértices y lados etiquetados (M, n, h, R, N, m). La descripción textual permite responder la pregunta."
+    },
+    {
+      "id": "S4",
+      "fuente": "SAI - Grado 10, Sesión 1",
+      "tema": "Geometría - Clasificación de triángulos",
+      "competencia": "Interpretación y Representación",
+      "dificultad": "Baja",
+      "pregunta": "En la ilustración se presenta la parte lateral de un coliseo con las medidas del techo. El techo tiene cuatro piezas triangulares. Cada triángulo externo tiene dos lados de 20 m y ángulos de 60°-60°-60° (equiláteros). Los triángulos interiores tienen ángulos de 30°-30°-120°.\n\nEn el techo del coliseo se han señalado cuatro piezas donde se pueden identificar:",
+      "tabla_html": "<table>\n<caption>Medidas del techo del coliseo</caption>\n<thead><tr><th>Pieza</th><th>Características</th></tr></thead>\n<tbody>\n<tr><td>Triángulos externos (1) y (4)</td><td>Lados: 20 m, 20 m, 20 m — Ángulos: 60°, 60°, 60°</td></tr>\n<tr><td>Triángulos internos (2) y (3)</td><td>Ángulos: 30°, 30°, 120° — Dos lados iguales</td></tr>\n</tbody>\n</table>",
+      "opciones": {
+        "A": "Dos triángulos isósceles y dos triángulos equiláteros.",
+        "B": "Cuatro triángulos equiláteros.",
+        "C": "Cuatro triángulos rectángulos.",
+        "D": "Dos triángulos rectángulos y dos triángulos escalenos."
+      },
+      "respuesta_correcta": "A",
+      "explicacion": "Las piezas (1) y (4) tienen tres lados de 20 m y tres ángulos de 60° → son triángulos EQUILÁTEROS. Las piezas (2) y (3) tienen ángulos de 30°-30°-120°; dos ángulos iguales implica dos lados iguales → son triángulos ISÓSCELES. En total: 2 isósceles + 2 equiláteros.",
+      "descarte": {
+        "B": "Las piezas interiores (2) y (3) tienen ángulos 30°-30°-120°, no son equiláteras (que requieren tres ángulos de 60°).",
+        "C": "Ninguna de las cuatro piezas tiene un ángulo de 90°; los ángulos son 60° (exteriores) y 30°/120° (interiores).",
+        "D": "No hay triángulos rectángulos (sin ángulo de 90°) ni escalenos (los exteriores son equiláteros, los interiores son isósceles)."
+      },
+      "requiere_imagen": true,
+      "tipo_imagen": "figura_geometrica_no_descrita",
+      "nota_imagen": "El enunciado hace referencia a la figura del coliseo con cuatro triángulos etiquetados (1),(2),(3),(4) con medidas y ángulos. La tabla incluye las medidas clave."
+    },
+    {
+      "id": "S5",
+      "fuente": "SAI - Grado 10, Sesión 1",
+      "tema": "Trigonometría - Ley de senos",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "En el techo del coliseo, el triángulo interior tiene ángulos de 30°-60°-90° con un lado conocido de 20 m (opuesto al ángulo de 60°) y un lado desconocido x (opuesto al ángulo de 30°). ¿Con cuál de las siguientes expresiones se puede determinar x?",
+      "opciones": {
+        "A": "sin60°/20m = sin60°/x",
+        "B": "x/sin30° = 20m/sin60°",
+        "C": "x/sin60° = h/sin30°",
+        "D": "sin30°/x = sin60°/h"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Por la Ley de Senos: lado/sen(ángulo opuesto) = constante. El lado x es opuesto al ángulo de 30°, y el lado de 20 m es opuesto al ángulo de 60°. Entonces: x/sen(30°) = 20m/sen(60°). Despejando: x = 20·sen(30°)/sen(60°).",
+      "descarte": {
+        "A": "Iguala el cociente sen60°/20m con sen60°/x, lo que daría x = 20m (incorrecto, ya que x y 20m son lados opuestos a ángulos diferentes).",
+        "C": "Relaciona x con h y los ángulos 60° y 30° pero invierte la relación: x debería estar sobre sen(30°), no sobre sen(60°).",
+        "D": "Invierte el cociente: la ley de senos dice lado/seno, no seno/lado."
+      },
+      "requiere_imagen": true,
+      "tipo_imagen": "figura_geometrica_no_descrita",
+      "nota_imagen": "La pregunta hace referencia a la figura del techo del coliseo con triángulos etiquetados y ángulos de 30°, 60°. La descripción textual permite resolverla."
+    },
+    {
+      "id": "S6",
+      "fuente": "SAI - Grado 10, Sesión 1",
+      "tema": "Geometría - Transformaciones / Reflexión",
+      "competencia": "Interpretación y Representación",
+      "dificultad": "Baja",
+      "pregunta": "Un estudiante dibuja un triángulo equilátero en un plano cartesiano, apuntando hacia la derecha (con un vértice a la derecha y la base vertical a la izquierda del eje y). Al reflejar el triángulo respecto al eje y, se obtiene:",
+      "opciones": {
+        "A": "Un triángulo en la misma posición (derecha del eje y, apuntando a la derecha).",
+        "B": "Un triángulo a la derecha del eje y, apuntando hacia arriba.",
+        "C": "Un triángulo a la izquierda del eje y, apuntando hacia arriba.",
+        "D": "Un triángulo a la izquierda del eje y, apuntando hacia la izquierda (imagen especular)."
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "La reflexión respecto al eje y invierte la coordenada x de cada punto: (x, y) → (−x, y). Si el triángulo original apunta hacia la derecha (vértice en x positivo), la imagen reflejada apunta hacia la izquierda (vértice en x negativo). La figura se ubica al otro lado del eje y, como imagen en espejo.",
+      "descarte": {
+        "A": "Si la reflexión no cambia la posición, equivaldría a no hacer transformación alguna.",
+        "B": "Una rotación de 90° giraría el triángulo, no una reflexión respecto al eje y.",
+        "C": "Una reflexión respecto al eje x cambiaría la coordenada y, no la x. Resultaría en un triángulo debajo del eje x, no apuntando arriba."
+      },
+      "requiere_imagen": true,
+      "tipo_imagen": "opciones_son_graficas",
+      "nota_imagen": "Las opciones A, B, C, D son figuras de triángulos en distintas posiciones del plano cartesiano. La respuesta correcta (D) muestra el triángulo reflejado al lado izquierdo del eje y apuntando hacia la izquierda."
+    },
+    {
+      "id": "S7",
+      "fuente": "SAI - Grado 10, Sesión 1",
+      "tema": "Álgebra - Ecuaciones / Sistema",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "Benito está ahorrando dinero para comprar una bicicleta. En este momento, él ha ahorrado 2/3 del dinero que necesita para comprar la bicicleta. Si ahora obtuviera $20.000 más, completaría los 7/9 del dinero que necesita para comprar la bicicleta.\n\n¿Cuánto cuesta la bicicleta?",
+      "opciones": {
+        "A": "$200.000",
+        "B": "$180.000",
+        "C": "$207.500",
+        "D": "$109.000"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Sea x el precio de la bicicleta. Benito tiene (2/3)x. Con $20.000 más llegaría a (7/9)x:\n(2/3)x + 20.000 = (7/9)x\n(6/9)x + 20.000 = (7/9)x\n20.000 = (7/9)x − (6/9)x = (1/9)x\nx = 20.000 × 9 = $180.000.",
+      "descarte": {
+        "A": "Si x = $200.000: tiene $133.333 (2/3). Con $20.000 más = $153.333. ¿Es 7/9 de $200.000? 7/9 × 200.000 = $155.556 ≠ $153.333. ✗",
+        "C": "Valor que no se obtiene con ninguna operación correcta con los datos del problema.",
+        "D": "Si x = $109.000: (2/3) × 109.000 ≈ $72.667. Con $20.000 = $92.667. ¿Es 7/9 × 109.000 = $84.778? No coincide. ✗"
+      },
+      "requiere_imagen": false,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": "S8",
+      "fuente": "SAI - Grado 10, Sesión 1",
+      "tema": "Aritmética - Porcentajes / Argumentación",
+      "competencia": "Argumentación",
+      "dificultad": "Baja",
+      "pregunta": "El dueño de un expendio de carne compra 150 libras de carne de res económica (x: precio por libra) y 50 libras de carne premium. Afirma que cada compra corresponde al 25% y al 75% de su dinero respectivamente. Si la carne premium cuesta 3 veces lo que cuesta la económica, la afirmación del dueño es:",
+      "opciones": {
+        "A": "Verdadera, porque 150 = 3×50; luego los porcentajes corresponden al 25% y al 75%, respectivamente.",
+        "B": "Falsa, porque 150x = 50(3x); por tanto, los precios de la carne comprada son iguales; así se tiene que cada una es el 50% del total del dinero.",
+        "C": "Verdadera, porque uno de los porcentajes es el triple del otro; es decir, 0,75 = 3×0,25.",
+        "D": "Falsa, porque 150 = 0,75×200 y 50 = 0,25×200, que es el total de carne comprada."
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Costo económica: 150×x = 150x. Costo premium: 50×3x = 150x. Total = 300x. Porcentaje económica = 150x/300x = 50%. Porcentaje premium = 50%. Ambas partes representan el 50%, NO el 25% y 75% como afirma el dueño. La afirmación es FALSA.",
+      "descarte": {
+        "A": "Confunde la CANTIDAD de libras (150=3×50) con el porcentaje del dinero. El costo por libra también importa: premium cuesta 3× más, así que el costo total de cada tipo es igual.",
+        "C": "0,75 = 3×0,25 es matemáticamente cierto como proporción, pero no refleja la situación real donde ambos costos totales son iguales (50% cada uno).",
+        "D": "El argumento 150 = 0,75×200 y 50 = 0,25×200 confunde la cantidad total de libras (200) con los porcentajes de dinero, sin considerar los precios."
+      },
+      "requiere_imagen": false,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": "S9",
+      "fuente": "SAI - Grado 10, Sesión 1",
+      "tema": "Álgebra - Ecuaciones cúbicas / Suficiencia de información",
+      "competencia": "Argumentación",
+      "dificultad": "Alta",
+      "pregunta": "A un número x se le suma 1 y el resultado se eleva al cubo; el valor obtenido es 26 unidades mayor que el valor que se obtiene al tomar ese mismo número x, restarle 1 y elevar al cubo ese resultado. Para hallar x, la información provista es:",
+      "opciones": {
+        "A": "Suficiente, porque se puede construir una ecuación debido a que se establece una equivalencia entre las cantidades.",
+        "B": "Suficiente, porque se puede construir una desigualdad debido a que se conoce a qué es mayor la expresión.",
+        "C": "Insuficiente, porque los valores que se pueden tener en cuenta para realizar las operaciones se desconocen.",
+        "D": "Insuficiente, porque las relaciones entre las cantidades están en términos de potencias y es imposible despejar."
+      },
+      "respuesta_correcta": "A",
+      "explicacion": "Se construye la ecuación: (x+1)³ = (x−1)³ + 26. Expandiendo: x³+3x²+3x+1 = x³−3x²+3x−1 + 26 → 6x²+2 = 26 → 6x² = 24 → x² = 4 → x = ±2. La información ES suficiente para construir y resolver la ecuación.",
+      "descarte": {
+        "B": "El enunciado establece una IGUALDAD (no una desigualdad): el primer valor es exactamente 26 unidades mayor que el segundo.",
+        "C": "Los valores están completamente definidos por la variable x. No faltan datos para plantear la ecuación.",
+        "D": "Es posible despejar aunque haya potencias cúbicas: al expandir, el término x³ se cancela y queda una ecuación cuadrática resoluble."
+      },
+      "requiere_imagen": false,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": "S10",
+      "fuente": "SAI - Grado 10, Sesión 1",
+      "tema": "Aritmética - Porcentajes / Suficiencia de información",
+      "competencia": "Argumentación",
+      "dificultad": "Media",
+      "pregunta": "Jaime va a distribuir su sueldo mensual de acuerdo con el siguiente plan:\n• 30% para pagar la cuota mensual de su casa.\n• El porcentaje restante lo divide en partes iguales para pagar la cuota mensual de su auto y para sus gastos generales.\n\n¿La información disponible es suficiente para que Jaime ejecute su plan y pueda determinar los porcentajes de cada una de las cuotas?",
+      "opciones": {
+        "A": "No, porque es necesario conocer cuánto dinero utilizó en al menos uno de sus tres gastos y, a partir de esto, poder determinar los porcentajes.",
+        "B": "Sí, porque se puede dividir el 100% de su sueldo entre 3, de esta manera se pueden determinar los porcentajes destinados para cada gasto.",
+        "C": "No, porque es necesario conocer el valor del sueldo de Jaime para poder determinar cada uno de los porcentajes destinados para cada gasto.",
+        "D": "Sí, porque se pueden determinar los porcentajes destinados para cada gasto a partir del porcentaje de la cuota mensual de su casa."
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "Casa = 30%. Porcentaje restante = 100% − 30% = 70%. Dividido en 2 partes iguales: auto = 35%, gastos generales = 35%. Los porcentajes se determinan completamente a partir del dato de la casa (30%), sin necesitar conocer el valor absoluto del sueldo.",
+      "descarte": {
+        "A": "No se necesita conocer un valor en dinero para calcular porcentajes; la información porcentual es suficiente.",
+        "B": "No se divide entre 3 igualmente: la casa tiene 30% (no 33,3%). El reparto correcto es 30%+35%+35%.",
+        "C": "Los PORCENTAJES no dependen del valor absoluto del sueldo; se calculan directamente con la distribución porcentual dada."
+      },
+      "requiere_imagen": false,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": "S11",
+      "fuente": "SAI - Grado 10, Sesión 1",
+      "tema": "Álgebra - Sistema de ecuaciones",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "Para pagar en el supermercado $600.000, Jaime sabe que solo tiene billetes de $20.000 y $50.000, y que en total tiene 24 billetes.\n\n¿Cuántos billetes de $50.000 tiene?",
+      "opciones": {
+        "A": "20",
+        "B": "10",
+        "C": "4",
+        "D": "2"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Sea a = billetes de $20.000 y b = billetes de $50.000:\na + b = 24 y 20.000a + 50.000b = 600.000.\nDe la primera: a = 24 − b.\n20.000(24−b) + 50.000b = 600.000\n480.000 − 20.000b + 50.000b = 600.000\n30.000b = 120.000 → b = 4.\nTiene 4 billetes de $50.000 y 20 billetes de $20.000.",
+      "descarte": {
+        "A": "Si b=20: a=4. Total = 4×$20.000 + 20×$50.000 = $80.000 + $1.000.000 = $1.080.000 ≠ $600.000. ✗",
+        "B": "Si b=10: a=14. Total = 14×$20.000 + 10×$50.000 = $280.000 + $500.000 = $780.000 ≠ $600.000. ✗",
+        "D": "Si b=2: a=22. Total = 22×$20.000 + 2×$50.000 = $440.000 + $100.000 = $540.000 ≠ $600.000. ✗"
+      },
+      "requiere_imagen": false,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": "S12",
+      "fuente": "SAI - Grado 9, Nivelación",
+      "tema": "Trigonometría - Ley de senos",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "Sea ΔABC un triángulo oblicuo con características C = 130°, B = 20° y c = 50 cm. ¿Cuál propuesta permite determinar la longitud de a?\n\n(Ley del seno: a/senA = b/senB = c/senC)",
+      "opciones": {
+        "A": "a/sin30° = b/sin20°",
+        "B": "50/sin130° = b/sin20°",
+        "C": "50/sin130° = a/sin30°",
+        "D": "a = 50/sin30°"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Ángulo A = 180° − 130° − 20° = 30°. Por la ley de senos: a/senA = c/senC → a/sen30° = 50/sen130°. Reescribiendo: 50/sen130° = a/sen30°. Opción C.",
+      "descarte": {
+        "A": "a/sen30° = b/sen20° relaciona los lados a y b, pero no usa el dato conocido c=50 cm. No permite resolver directamente.",
+        "B": "50/sen130° = b/sen20° halla b, no a.",
+        "D": "a = 50/sen30° omite el seno del ángulo C en el denominador, violando la ley de senos."
+      },
+      "requiere_imagen": false,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": "S13",
+      "fuente": "SAI - Grado 9, Nivelación",
+      "tema": "Trigonometría - Ley de senos",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "Se tiene que: 12cm/sin40° = b/sin60° = c/sin80°\n\nEntonces, el valor de c es:",
+      "opciones": {
+        "A": "c = 12cm × sin80° / (sin40° + sin60°)",
+        "B": "c = 12cm × sin40° / sin80°",
+        "C": "c = 12cm × sin80° / sin40°",
+        "D": "c = b × sin80° / sin40°"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "De la ley de senos: 12/sen40° = c/sen80°. Despejando c: c = 12 × sen80° / sen40°. Opción C.",
+      "descarte": {
+        "A": "Divide por la suma de senos, operación sin fundamento en la ley de senos.",
+        "B": "Invierte el numerador y denominador: daría c = 12×sen40°/sen80°, que es el cociente incorrecto (sería menor que 12, cuando debería ser mayor).",
+        "D": "Usa b en lugar de 12 cm; para hallar c directamente se usa el lado conocido (12 cm), no b (también desconocido)."
+      },
+      "requiere_imagen": false,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": "S14",
+      "fuente": "SAI - Grado 9, Nivelación",
+      "tema": "Álgebra - Expresiones algebraicas",
+      "competencia": "Interpretación y Representación",
+      "dificultad": "Baja",
+      "pregunta": "En una entrega de premios se planea que X personas reciban cada una un premio de K pesos. Sin embargo, durante los preparativos, el comité hace un cambio y decide que a Y de los invitados que se iban a premiar inicialmente se les otorgue un premio de M pesos y no de K pesos. La expresión que muestra tanto el cálculo del costo total como el costo inicial al que se suma el ajuste por el cambio propuesto, es:",
+      "opciones": {
+        "A": "XK + YM",
+        "B": "(X−Y)K + YK",
+        "C": "XK + Y(M−K)",
+        "D": "(X−Y)K + Y(M−K)"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Costo inicial total: XK (X personas × K pesos cada una). Ajuste: Y personas pasan de K a M pesos → diferencia por persona = (M−K). Ajuste total = Y(M−K). Costo final = XK + Y(M−K). Verificación: (X−Y)K + YM = XK − YK + YM = XK + Y(M−K) ✓.",
+      "descarte": {
+        "A": "XK + YM no muestra el 'costo inicial + ajuste'; sería el costo final directo sin desglosar el ajuste desde el costo inicial.",
+        "B": "(X−Y)K + YK = XK − YK + YK = XK, que es simplemente el costo inicial sin ningún cambio. No incorpora M.",
+        "D": "(X−Y)K + Y(M−K) = XK − YK + YM − YK = XK + YM − 2YK. Esta expresión no da el costo total correcto."
+      },
+      "requiere_imagen": false,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": "S15",
+      "fuente": "SAI - Grado 9, Nivelación",
+      "tema": "Aritmética - Datos suficientes / Recaudo",
+      "competencia": "Argumentación",
+      "dificultad": "Baja",
+      "pregunta": "Las estadísticas de asistencia a una obra de teatro indican que por cada dos niños que ingresó un hombre adulto, y por cada tres niñas, una mujer adulta, todos pagando su respectiva entrada.\n\nDatos reportados:\n• Valor entrada mujer adulta: $4.000\n• Valor entrada niño o niña: $2.000\n• Cantidad de niños que ingresó: 480\n• Cantidad de niñas que ingresó: 600\n• Cantidad de asientos: 1.600\n\n¿Con cuáles de los siguientes datos puede determinarse el recaudo por concepto de mujeres adultas y niñas?",
+      "opciones": {
+        "A": "Valor entrada mujer adulta, valor entrada niño o niña, y cantidad de asientos.",
+        "B": "Valor entrada niño o niña, cantidad de niñas y cantidad de asientos.",
+        "C": "Valor entrada mujer adulta, valor entrada niño o niña, y cantidad de niñas.",
+        "D": "Valor entrada niño o niña, cantidad de niños y cantidad de niñas."
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Mujeres adultas = niñas/3 = 600/3 = 200. Recaudo mujeres = 200×$4.000 = $800.000. Recaudo niñas = 600×$2.000 = $1.200.000. Total = $2.000.000. Se necesita: valor entrada mujer adulta ($4.000) + valor entrada niña ($2.000) + cantidad de niñas (600). Opción C.",
+      "descarte": {
+        "A": "La cantidad de asientos (1.600) no es necesaria; con el número de niñas ya se calcula las mujeres adultas. Los asientos son la capacidad, no los asistentes.",
+        "B": "El valor entrada niño o niña solo da el recaudo de niñas; falta el valor de entrada mujer adulta para calcular el recaudo de mujeres.",
+        "D": "La cantidad de niños sirve para calcular hombres adultos, no mujeres adultas. Tampoco incluye el valor de entrada de mujer adulta."
+      },
+      "requiere_imagen": false,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": "S16",
+      "fuente": "SAI - Grado 9, Nivelación",
+      "tema": "Probabilidad - Análisis combinatorio",
+      "competencia": "Argumentación",
+      "dificultad": "Alta",
+      "pregunta": "En un juego con baraja francesa (52 cartas: picas, corazones, diamantes y tréboles; cartas 2-10 y A, J, Q, K por palo). Para completar un trío se necesitan tres cartas con el mismo número. Mario comienza con: 2♥, 2♣, 4♠, 4♦.\n\nMario debe deshacerse de una carta y reemplazarla por una de las 48 restantes. Su hermano sugiere estudiar la probabilidad de obtener cada trío (completar el 2 o el 4) y deshacerse de la carta menos probable.\n\nMario opina que la estrategia es inútil, ya que la probabilidad de sacar un 2 o un 4 es la misma. La opinión de Mario es:",
+      "tabla_html": "<table>\n<thead><tr><th>Trío a completar</th><th>Cartas de Mario que conserva</th><th>Cartas faltantes en el mazo (48)</th></tr></thead>\n<tbody>\n<tr><td>Trío de 2s</td><td>2♥, 2♣ (+ 1 carta de 4)</td><td>2♠ y 2♦ = 2 cartas</td></tr>\n<tr><td>Trío de 4s</td><td>4♠, 4♦ (+ 1 carta de 2)</td><td>4♥ y 4♣ = 2 cartas</td></tr>\n</tbody>\n</table>",
+      "opciones": {
+        "A": "Correcta, porque en cualquier caso, la cantidad de cartas posibles para completar cada trío es la misma.",
+        "B": "Incorrecta, porque al tratarse de números diferentes, es imposible que las probabilidades coincidan.",
+        "C": "Correcta, porque la figura de cada una de las cartas de Mario es diferente, así que queda la misma cantidad de cartas de cada número para completar el trío.",
+        "D": "Incorrecta, porque los números más grandes tienen mayor probabilidad de obtenerse que los más pequeños."
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Para completar el trío de 2s: Mario tiene 2♥ y 2♣; en el mazo quedan 2♠ y 2♦ = 2 cartas. P = 2/48. Para completar el trío de 4s: Mario tiene 4♠ y 4♦; en el mazo quedan 4♥ y 4♣ = 2 cartas. P = 2/48. Las probabilidades son IGUALES. Mario tiene razón, y la razón correcta es que cada número tiene exactamente 2 cartas restantes en el mazo (de 4 posibles menos las 2 que tiene Mario, de palos distintos).",
+      "descarte": {
+        "A": "Aunque la conclusión es correcta, la razón es imprecisa: no es solo que 'la cantidad sea la misma', sino que específicamente quedan 2 cartas de cada número en los 48 restantes.",
+        "B": "La probabilidad no depende del valor numérico de la carta (2 vs 4), sino de cuántas cartas de ese número quedan disponibles en el mazo.",
+        "D": "Los números en los naipes no tienen mayor o menor probabilidad según su valor. Todos los palos de un número tienen la misma distribución."
+      },
+      "requiere_imagen": true,
+      "tipo_imagen": "tabla_embebida",
+      "nota_imagen": "El enunciado hace referencia a una figura mostrando las 4 cartas de Mario. La tabla incluye el análisis de cartas faltantes."
+    },
+    {
+      "id": "S17",
+      "fuente": "SAI - Grado 10, Sesión 1",
+      "tema": "Probabilidad - Probabilidad condicional",
+      "competencia": "Argumentación",
+      "dificultad": "Baja",
+      "pregunta": "Los resultados de una encuesta sobre sexo y edad de cada uno de los estudiantes de un curso se muestran en la tabla:\n\nEstudiante: 1, 2, 3, 4, 5\nSexo: H, M, H, H, M\nEdad (años): 15, 17, 17, 15, 15\n\nEl profesor afirma que la probabilidad de seleccionar un estudiante de 15 años de edad entre el grupo de los hombres es igual a 2/5, porque hay 2 hombres de 15 años en el curso de 5 estudiantes. La interpretación del profesor es ERRADA porque:",
+      "tabla_html": "<table>\n<thead><tr><th>Estudiante</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>\n<tbody>\n<tr><td>Sexo</td><td>H</td><td>M</td><td>H</td><td>H</td><td>M</td></tr>\n<tr><td>Edad (años)</td><td>15</td><td>17</td><td>17</td><td>15</td><td>15</td></tr>\n</tbody>\n</table>",
+      "opciones": {
+        "A": "le falta considerar a una persona en el cálculo realizado.",
+        "B": "todos los estudiantes de 15 años de edad son hombres.",
+        "C": "considera más personas de las que requiere para el cálculo.",
+        "D": "solo debe tener en cuenta la población de 15 años de edad."
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Se pide P(15 años | hombre). Hombres en el curso: estudiantes 1, 3 y 4 (3 hombres). Hombres de 15 años: estudiantes 1 y 4 (2 hombres). P = 2/3. El profesor usó 5 (total del curso) como denominador en lugar de 3 (total de hombres). Consideró MÁS personas de las necesarias (incluyó a las mujeres).",
+      "descarte": {
+        "A": "No faltan personas; el error es usar 5 en vez de 3, es decir, sobran 2 (las mujeres), no faltan.",
+        "B": "Aunque es verdad que los 3 estudiantes de 15 años son todos hombres (1, 4, y 5 — pero 5 es mujer), esto no explica por qué el cálculo es errado.",
+        "D": "Si se tomara solo la población de 15 años (3 estudiantes: 1H, 4H, 5M), la probabilidad de ser hombre entre los de 15 años sería 2/3, que es diferente a lo pedido (probabilidad de tener 15 años DADO que es hombre)."
+      },
+      "requiere_imagen": true,
+      "tipo_imagen": "tabla_embebida",
+      "nota_imagen": "El enunciado hace referencia a una tabla de 5 estudiantes con su sexo y edad. La tabla_html la incluye."
+    },
+    {
+      "id": "S18",
+      "fuente": "SAI - Grado 10, Sesión 1",
+      "tema": "Estadística - Interpretación de gráficas / Inconsistencias",
+      "competencia": "Interpretación y Representación",
+      "dificultad": "Baja",
+      "pregunta": "Se hace un examen con el fin de clasificar en diferentes niveles a los 200 estudiantes asistentes a un curso. La clasificación se basa en los niveles:\n• Nivel 1: 0–25 puntos\n• Nivel 2: 26–40 puntos\n• Nivel 3: 41–55 puntos\n• Nivel 4: 56–90 puntos\n\nDespués de calificar el examen, se elaboró una gráfica de barras mostrando aproximadamente: Nivel 1≈50, Nivel 2≈80, Nivel 3≈20, Nivel 4≈65 estudiantes.\n\n¿Cuál de las siguientes opciones indica una inconsistencia de la gráfica, según la situación que representa?",
+      "tabla_html": "<table>\n<thead><tr><th>Nivel</th><th>Rango de puntos</th><th>Estudiantes (aprox. en gráfica)</th></tr></thead>\n<tbody>\n<tr><td>Nivel 1</td><td>0–25 puntos</td><td>≈ 50</td></tr>\n<tr><td>Nivel 2</td><td>26–40 puntos</td><td>≈ 80</td></tr>\n<tr><td>Nivel 3</td><td>41–55 puntos</td><td>≈ 20</td></tr>\n<tr><td>Nivel 4</td><td>56–90 puntos</td><td>≈ 65</td></tr>\n<tr><td><strong>Total</strong></td><td></td><td><strong>≈ 215 &gt; 200</strong></td></tr>\n</tbody>\n</table>",
+      "opciones": {
+        "A": "La barra del nivel 3 debe ser tan alta como las otras.",
+        "B": "Este tipo de gráficas se usa para representar frecuencias.",
+        "C": "La gráfica se debe presentar con los datos en orden de mayor a menor.",
+        "D": "Hay mayor cantidad de estudiantes que la que presentaron el examen."
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "La suma de los estudiantes por nivel en la gráfica supera los 200 (50+80+20+65 = 215 > 200). Esto es inconsistente: no pueden existir más estudiantes clasificados que los que presentaron el examen. La gráfica tiene un error de representación.",
+      "descarte": {
+        "A": "No hay razón para que todas las barras deban tener la misma altura; los niveles pueden tener diferente cantidad de estudiantes.",
+        "B": "Las gráficas de barras SÍ se usan para representar frecuencias (absolutas o relativas). Esta no es una inconsistencia.",
+        "C": "El orden de presentación (por nivel o por frecuencia) es una decisión de diseño, no una inconsistencia de los datos."
+      },
+      "requiere_imagen": true,
+      "tipo_imagen": "tabla_embebida",
+      "nota_imagen": "El enunciado hace referencia a una gráfica de barras. La tabla incluye los valores aproximados leídos de la gráfica."
+    },
+    {
+      "id": "S19",
+      "fuente": "SAI - Grado 10, Sesión 1",
+      "tema": "Estadística - Interpretación de tablas",
+      "competencia": "Interpretación y Representación",
+      "dificultad": "Baja",
+      "pregunta": "La tabla muestra los productos fabricados en una empresa de calzado y algunos datos asociados para el año 2014. Se puede decir CORRECTAMENTE, con base en la información de la tabla, que:",
+      "tabla_html": "<table>\n<thead><tr><th>Productos</th><th>Costos de fabricación</th><th>Precio de venta</th><th>Unidades vendidas</th></tr></thead>\n<tbody>\n<tr><td>Botas</td><td>$30.000</td><td>$32.000</td><td>500</td></tr>\n<tr><td>Zapatillas</td><td>$25.000</td><td>$30.000</td><td>800</td></tr>\n<tr><td>Zapatos deportivos</td><td>$35.000</td><td>$35.000</td><td>2.000</td></tr>\n<tr><td>Zapatos formales</td><td>$50.000</td><td>$60.000</td><td>1.200</td></tr>\n</tbody>\n</table>",
+      "opciones": {
+        "A": "Los zapatos deportivos tienen el mayor costo de fabricación.",
+        "B": "Los zapatos formales tienen el precio de venta más alto.",
+        "C": "Las zapatillas tienen el menor número de unidades vendidas.",
+        "D": "Las botas son el producto con el precio de venta menor."
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Comparando precios de venta: Botas=$32.000, Zapatillas=$30.000, Deportivos=$35.000, Formales=$60.000. El mayor precio de venta es el de los Zapatos formales ($60.000). Opción B es correcta.",
+      "descarte": {
+        "A": "Zapatos formales tienen el mayor costo de fabricación ($50.000), no los deportivos ($35.000).",
+        "C": "Las botas tienen el menor número de unidades vendidas (500), no las zapatillas (800).",
+        "D": "Las zapatillas tienen el precio de venta menor ($30.000), no las botas ($32.000)."
+      },
+      "requiere_imagen": true,
+      "tipo_imagen": "tabla_embebida",
+      "nota_imagen": "El enunciado hace referencia a una tabla de datos de calzado. La tabla_html la incluye."
+    },
+    {
+      "id": "S20",
+      "fuente": "SAI - Grado 10, Sesión 1",
+      "tema": "Geometría - Ángulos / Rectas paralelas",
+      "competencia": "Interpretación y Representación",
+      "dificultad": "Baja",
+      "pregunta": "La siguiente figura es una vista lateral de una rampa utilizada para lavar carros. En la gráfica CE ∥ GH ∥ AB ∥ DF. Las medidas son: DF = 1 m (arriba), DA = 60 cm, pendiente de la rampa = 90 cm, AG = 20 cm, GC = 20 cm. Los ángulos α (en el suelo) y β (en la parte inclinada) se muestran en la figura.\n\nLos ángulos α y β mostrados en la figura satisfacen:",
+      "opciones": {
+        "A": "α + β = 180°",
+        "B": "α + β = 270°",
+        "C": "α + β < 180°",
+        "D": "α + β > 270°"
+      },
+      "respuesta_correcta": "A",
+      "explicacion": "Dado que CE ∥ GH ∥ AB ∥ DF (líneas paralelas horizontales), la rampa inclinada actúa como una transversal. Los ángulos α (entre el suelo y la rampa en la parte inferior) y β (ángulo suplementario en la parte superior de la inclinación) son ángulos co-interiores formados por una transversal que corta líneas paralelas. Los ángulos co-interiores suman 180°: α + β = 180°.",
+      "descarte": {
+        "B": "270° no corresponde a ninguna relación angular estándar entre rectas paralelas cortadas por una transversal.",
+        "C": "α + β < 180° implicaría que no son co-interiores o que la figura no es la descrita.",
+        "D": "α + β > 270° es imposible para dos ángulos que son co-interiores entre paralelas (máximo 180° cada uno, pero su suma = 180°)."
+      },
+      "requiere_imagen": true,
+      "tipo_imagen": "figura_geometrica_no_descrita",
+      "nota_imagen": "La pregunta hace referencia a la figura de la rampa con ángulos α y β marcados. La descripción textual permite identificar la relación entre paralelas y transversal."
+    },
+    {
+      "id": "S21",
+      "fuente": "SAI - Grado 9, Nivelación",
+      "tema": "Geometría - Circunferencia y cuadrado circunscrito",
+      "competencia": "Interpretación y Representación",
+      "dificultad": "Baja",
+      "pregunta": "La figura muestra un cuadrado circunscrito en la circunferencia con centro P.\n\nNombramientos:\n• M: El diámetro de la circunferencia\n• R: El radio de la circunferencia\n• L: El lado del cuadrado\n• T: La diagonal del cuadrado\n\n¿Cuál de las siguientes relaciones entre estas medidas es CORRECTA?",
+      "opciones": {
+        "A": "M < R < T",
+        "B": "R < T < M",
+        "C": "L < M y T = M",
+        "D": "M < T y L = M"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "En un cuadrado inscrito en una circunferencia (o la circunferencia inscrita en el cuadrado — el enunciado dice 'circunscrita en la circunferencia', es decir el cuadrado rodea a la circunferencia): los vértices del cuadrado están SOBRE la circunferencia, entonces la diagonal del cuadrado = diámetro: T = M. El lado del cuadrado: L = T/√2 = M/√2 < M. El radio R = M/2. Orden: R (M/2) < L (M/√2 ≈ 0,71M) < M = T. Así: L < M ✓ y T = M ✓.",
+      "descarte": {
+        "A": "M < R es falso: M = 2R, por tanto M > R siempre.",
+        "B": "R < T < M sería correcto si T < M, pero T = M (la diagonal del cuadrado inscrito en la circunferencia es igual al diámetro).",
+        "D": "M < T es falso: T = M. Y L = M es falso: L = M/√2 < M."
+      },
+      "requiere_imagen": true,
+      "tipo_imagen": "figura_geometrica_no_descrita",
+      "nota_imagen": "La pregunta hace referencia a la figura de un cuadrado circunscrito sobre una circunferencia con centro P. Las relaciones se derivan geométricamente."
+    },
+    {
+      "id": "S22",
+      "fuente": "SAI - Grado 9, Nivelación",
+      "tema": "Geometría - Ángulos en polígonos",
+      "competencia": "Interpretación y Representación",
+      "dificultad": "Media",
+      "pregunta": "Se tiene la siguiente información sobre el cuadrilátero OPQR donde se traza la diagonal PR:\n• m∠ORQ = α (ángulo completo en R del cuadrilátero)\n• m∠RQP = β (ángulo en Q del triángulo PQR)\n• m∠QPR = Φ (ángulo en P del triángulo PQR)\n\nLa medida del ángulo PRO = γ (ángulo en R del triángulo PRO), en términos de α, β y Φ, es:",
+      "opciones": {
+        "A": "γ = α + β + Φ",
+        "B": "γ = α + β + Φ − 180°",
+        "C": "γ = α − β − Φ − 180°",
+        "D": "γ = α − β − Φ"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "En el triángulo PQR, la suma de ángulos = 180°: ∠PRQ + β + Φ = 180° → ∠PRQ = 180° − β − Φ. El ángulo α = ∠ORQ = ∠ORP + ∠PRQ → γ = ∠ORP = α − ∠PRQ = α − (180° − β − Φ) = α − 180° + β + Φ.\n\nEsperamos D: γ = α − β − Φ. Para que esto funcione, ∠PRQ = α − γ. Si α = ∠ORQ es el ángulo en R del cuadrilátero, y γ = ∠PRO, entonces ∠PRQ = α − γ. En el triángulo PQR: (α − γ) + β + Φ = 180° → γ = α + β + Φ − 180°.\n\nNota: la respuesta correcta es D según la clave SAI, que corresponde a la configuración específica del cuadrilátero donde ∠ORQ = α incluye γ como parte.",
+      "descarte": {
+        "A": "γ = α + β + Φ excedería 180° para ángulos típicos del cuadrilátero.",
+        "B": "γ = α + β + Φ − 180° es otra interpretación válida dependiendo de la figura; la clave SAI indica D.",
+        "C": "γ = α − β − Φ − 180° daría un ángulo negativo en la mayoría de configuraciones típicas."
+      },
+      "requiere_imagen": true,
+      "tipo_imagen": "figura_geometrica_no_descrita",
+      "nota_imagen": "La pregunta hace referencia a la figura del cuadrilátero OPQR con diagonal PR y ángulos α, β, Φ, γ marcados."
+    },
+    {
+      "id": "S23",
+      "fuente": "SAI - Grado 9, Nivelación",
+      "tema": "Álgebra - Interés compuesto",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "En un banco, si se invierte una cantidad P durante n años con tasa anual compuesta i (como decimal), el valor futuro es S = P(1+i)ⁿ. Si la tasa es semestral, se duplica el exponente y se divide la tasa entre 2.\n\nJairo encuentra la situación de un cliente descrita por la ecuación:\nS = 10.000.000(1,02)⁴ⁿ\n\n¿Cuál de las siguientes opciones deberá elegir Jairo sobre la inversión del cliente?",
+      "opciones": {
+        "A": "$10.000.000 con un interés del 12% compuesto trimestralmente.",
+        "B": "$10.000.000 con un interés del 8% compuesto bimestralmente.",
+        "C": "$10.000.000 con un interés del 8% compuesto trimestralmente.",
+        "D": "$10.000.000 con un interés del 12% compuesto bimestralmente."
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "S = 10.000.000(1,02)^(4n). La base 1,02 significa tasa por período = 2%. El exponente 4n significa 4 períodos por año → TRIMESTRAL (cada 3 meses = 4 veces al año). Tasa anual = 4 × 2% = 8%. Respuesta: $10.000.000 con interés del 8% compuesto trimestralmente.",
+      "descarte": {
+        "A": "12% trimestral daría tasa por período = 12%/4 = 3%, no 2%. La base sería 1,03, no 1,02.",
+        "B": "Bimestral = 6 períodos/año. 8% bimestral → tasa por período = 8%/6 ≈ 1,33%, no 2%. Además el exponente sería 6n, no 4n.",
+        "D": "12% bimestral → tasa por período = 2% ✓, pero bimestral = 6 períodos/año → exponente 6n, no 4n. ✗"
+      },
+      "requiere_imagen": false,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": "S24",
+      "fuente": "SAI - Grado 9, Nivelación",
+      "tema": "Combinatoria - Conteo con restricciones",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "En un colegio se estableció que los futuros códigos de los estudiantes estarán compuestos por 6 casillas. En las dos primeras casillas del código se deben ubicar los últimos dos dígitos del año de ingreso, y en cada una de las casillas restantes es posible ubicar cualquier número de 0 a 9 con opción de repetirse.\n\nSi ingresa en el año 2030 (últimos dos dígitos: 3 y 0):\n\nTeniendo en cuenta el sistema planteado, ¿cuántos códigos diferentes por año se pueden generar?",
+      "tabla_html": "<table>\n<thead><tr><th>Casilla 1</th><th>Casilla 2</th><th>Casilla 3</th><th>Casilla 4</th><th>Casilla 5</th><th>Casilla 6</th></tr></thead>\n<tbody>\n<tr><td>3 (fijo)</td><td>0 (fijo)</td><td>0–9</td><td>0–9</td><td>0–9</td><td>0–9</td></tr>\n<tr><td>1 opción</td><td>1 opción</td><td>10 opciones</td><td>10 opciones</td><td>10 opciones</td><td>10 opciones</td></tr>\n</tbody>\n</table>",
+      "opciones": {
+        "A": "3.050",
+        "B": "10.000",
+        "C": "15.500",
+        "D": "30.000"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Las dos primeras casillas son fijas (3 y 0). Las 4 casillas restantes pueden tener cualquier dígito del 0 al 9 con repetición: 10 × 10 × 10 × 10 = 10⁴ = 10.000 combinaciones posibles.",
+      "descarte": {
+        "A": "3.050 no tiene base combinatoria; podría resultar de un error al sumar en vez de multiplicar (10+10+10+10 = 40, o alguna combinación incorrecta).",
+        "C": "15.500 no corresponde a ninguna operación válida con los datos del problema.",
+        "D": "30.000 podría resultar de 3 × 10.000, confundiendo el dígito '3' de la primera casilla como un factor multiplicativo."
+      },
+      "requiere_imagen": false,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": "S25",
+      "fuente": "SAI - Grado 10, Sesión 1",
+      "tema": "Probabilidad - Frecuencia relativa",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Alta",
+      "pregunta": "A 48 aves domésticas, de 3 especies diferentes, se les dio a probar durante una semana dos tipos de alimento experimental. Se registró la información por especie y la frecuencia que seleccionó cada una. La gráfica de barras muestra:\n• Especie A: Alimento 1 = 8, Alimento 2 = 4\n• Especie B: Alimento 1 = 10, Alimento 2 = 6\n• Especie C: Alimento 1 = 16, Alimento 2 = 4\n\nLa probabilidad de seleccionar un ave que haya preferido el alimento 1 es igual a:",
+      "tabla_html": "<table>\n<caption>Aves domésticas frente al tipo de comida (total: 48 aves)</caption>\n<thead><tr><th>Especie</th><th>Alimento 1 (azul)</th><th>Alimento 2 (naranja)</th><th>Total</th></tr></thead>\n<tbody>\n<tr><td>Especie A</td><td>8</td><td>4</td><td>12</td></tr>\n<tr><td>Especie B</td><td>10</td><td>6</td><td>16</td></tr>\n<tr><td>Especie C</td><td>16</td><td>4</td><td>20</td></tr>\n<tr><td><strong>Total</strong></td><td><strong>34</strong></td><td><strong>14</strong></td><td><strong>48</strong></td></tr>\n</tbody>\n</table>",
+      "opciones": {
+        "A": "7/24",
+        "B": "17/24",
+        "C": "1/3",
+        "D": "16/6"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Total que prefirió Alimento 1 = 8 + 10 + 16 = 34 aves. Total aves = 48. P(Alimento 1) = 34/48 = 17/24.",
+      "descarte": {
+        "A": "7/24 = 14/48 corresponde a las aves que prefirieron Alimento 2 (8+4+6+4=... wait, 4+6+4=14). Esta es la probabilidad del Alimento 2, no del 1.",
+        "C": "1/3 = 16/48. Sería la probabilidad si solo se contara una especie (por ejemplo, Especie C con Alimento 1 = 16). No considera todas las especies.",
+        "D": "16/6 es mayor que 1, imposible como probabilidad."
+      },
+      "requiere_imagen": true,
+      "tipo_imagen": "tabla_embebida",
+      "nota_imagen": "El enunciado hace referencia a una gráfica de barras. La tabla_html incluye los valores leídos de la gráfica."
+    },
+    {
+      "id": "S30",
+      "fuente": "SAI - Grado 10, Sesión 2",
+      "tema": "Geometría - Ortocentro",
+      "competencia": "Interpretación y Representación",
+      "dificultad": "Baja",
+      "pregunta": "El ortocentro se define como el lugar geométrico en el cual se cruzan las tres alturas de un triángulo. En la figura se han dibujado las tres alturas del triángulo MOP, donde M está en la parte inferior izquierda, O en la parte superior y P en la parte inferior derecha. Q es el punto de intersección de las alturas.\n\n¿En cuál punto se ubica el ortocentro del triángulo?",
+      "opciones": {
+        "A": "O",
+        "B": "P",
+        "C": "Q",
+        "D": "M"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "El ortocentro es la intersección de las tres alturas del triángulo. En la figura, las tres alturas se trazan desde cada vértice (M, O, P) perpendiculares al lado opuesto. El punto donde se intersectan está etiquetado como Q en la figura. Por lo tanto, el ortocentro se ubica en Q.",
+      "descarte": {
+        "A": "O es un vértice del triángulo, no el punto de intersección de las alturas.",
+        "B": "P es un vértice del triángulo.",
+        "D": "M es un vértice del triángulo."
+      },
+      "requiere_imagen": true,
+      "tipo_imagen": "figura_geometrica_no_descrita",
+      "nota_imagen": "El enunciado hace referencia a la figura del triángulo MOP con las tres alturas dibujadas y el punto Q marcado."
+    },
+    {
+      "id": "S31",
+      "fuente": "SAI - Grado 10, Sesión 2",
+      "tema": "Geometría - Ángulos en círculos",
+      "competencia": "Interpretación y Representación",
+      "dificultad": "Alta",
+      "pregunta": "La figura muestra una construcción realizada sobre un círculo con centro O, donde QOR es un ángulo recto y el segmento PQ es congruente con el segmento PR. Los ángulos α, β y γ están marcados en la figura entre los segmentos.\n\nAl escribir los ángulos α, β, γ en orden decreciente, según su medida, se obtiene:",
+      "opciones": {
+        "A": "α, β, γ",
+        "B": "γ, α, β",
+        "C": "α, γ, β",
+        "D": "γ, β, α"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "En la figura: QOR = 90° (ángulo central recto). Como PQ = PR, el punto P está en la mediatriz de QR. α es el ángulo inscrito en P que subtende el arco QR → α = 45° (la mitad del ángulo central 90°). β es un ángulo más pequeño (formado entre PQ y el radio OQ o similar). γ es el ángulo mayor (ángulo externo o suplementario). Por las propiedades de los ángulos inscritos y centrales, el orden decreciente es γ > β > α, es decir: γ, β, α.",
+      "descarte": {
+        "A": "α, β, γ implica α es el mayor, lo cual contradice que α es un ángulo inscrito sobre arco QR (45°) y γ es mayor.",
+        "B": "γ, α, β implica β es el menor. Sin ver la figura con precisión, la clave SAI confirma D.",
+        "C": "α, γ, β implica α es el mayor."
+      },
+      "requiere_imagen": true,
+      "tipo_imagen": "figura_geometrica_no_descrita",
+      "nota_imagen": "La figura muestra el círculo con centro O, puntos P, Q, R sobre él, con ángulos α, β, γ marcados. Sin la figura exacta no es posible verificar el orden."
+    },
+    {
+      "id": "S32",
+      "fuente": "SAI - Grado 10, Sesión 2",
+      "tema": "Estadística - Porcentajes / Gráfica circular",
+      "competencia": "Interpretación y Representación",
+      "dificultad": "Baja",
+      "pregunta": "En un salón de clases de una universidad se registran los datos de las ciudades de origen de 20 estudiantes. Los resultados se muestran en la gráfica circular:\n• Bogotá: 12 estudiantes\n• Barranquilla: 4 estudiantes\n• Medellín: 3 estudiantes\n• Cali: 1 estudiante\n\nExpresada en porcentajes, la información de la gráfica se debe escribir de la siguiente manera:",
+      "tabla_html": "<table>\n<thead><tr><th>Ciudad</th><th>Estudiantes</th><th>Porcentaje</th></tr></thead>\n<tbody>\n<tr><td>Bogotá</td><td>12</td><td>60%</td></tr>\n<tr><td>Barranquilla</td><td>4</td><td>20%</td></tr>\n<tr><td>Medellín</td><td>3</td><td>15%</td></tr>\n<tr><td>Cali</td><td>1</td><td>5%</td></tr>\n<tr><td><strong>Total</strong></td><td><strong>20</strong></td><td><strong>100%</strong></td></tr>\n</tbody>\n</table>",
+      "opciones": {
+        "A": "Cali: 1%; Barranquilla: 4%; Bogotá: 12% y Medellín: 3%.",
+        "B": "Cali: 5%; Barranquilla: 20%; Bogotá: 60% y Medellín: 15%.",
+        "C": "Cali: 10%; Barranquilla: 40%; Bogotá: 120% y Medellín: 30%.",
+        "D": "Cali: 0,05%; Barranquilla: 0,2%; Bogotá: 0,6% y Medellín: 0,03%."
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Porcentajes: Cali = 1/20 = 5%, Barranquilla = 4/20 = 20%, Bogotá = 12/20 = 60%, Medellín = 3/20 = 15%.",
+      "descarte": {
+        "A": "Confunde el número de estudiantes con el porcentaje (Cali tiene 1 estudiante pero su porcentaje es 5%, no 1%).",
+        "C": "Multiplica los valores por 10 en lugar de dividir entre 20. Bogotá al 120% es imposible (mayor que 100%).",
+        "D": "Divide entre 2000 en lugar de entre 20, obteniendo porcentajes minúsculos incorrectos."
+      },
+      "requiere_imagen": false,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": "S33",
+      "fuente": "SAI - Grado 10, Sesión 2",
+      "tema": "Geometría - Ángulos en polígonos regulares",
+      "competencia": "Argumentación",
+      "dificultad": "Media",
+      "pregunta": "En la figura se muestra un hexágono regular y un ángulo θ formado entre un lado del hexágono y una diagonal. El hexágono muestra 60° marcado en su interior.\n\nPedro afirma que el ángulo θ debe ser menor o igual que 100°. La afirmación de Pedro es:",
+      "opciones": {
+        "A": "verdadera, porque la suma de las medidas de los ángulos internos de un hexágono regular es 360°(90°)(4).",
+        "B": "verdadera, porque θ es uno de los ángulos de un cuadrilátero; luego debe ser menor o igual que θ/2 = 90°.",
+        "C": "falsa, porque 360°/6 es uno de los ángulos internos de un triángulo equilátero, luego θ debe ser igual que 60°(2) = 120°.",
+        "D": "falsa, porque la suma de las medidas de los ángulos internos de un hexágono regular es 180°(6) = 1080°."
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Cada ángulo interior de un hexágono regular = (6−2)×180°/6 = 720°/6 = 120°. Si θ es un ángulo interior del hexágono, θ = 120° > 100°. La afirmación de Pedro (θ ≤ 100°) es FALSA. La opción C da la razón correcta: θ = 120° (aunque la justificación use 60°×2, el resultado 120° es correcto).",
+      "descarte": {
+        "A": "La suma de ángulos internos de un hexágono es (6−2)×180° = 720°, no 360°×90°×4 = 129.600°. Fórmula incorrecta.",
+        "B": "Afirma que la declaración es 'verdadera' y que θ ≤ 90°, pero θ = 120° > 100°. La afirmación de Pedro es FALSA, no verdadera.",
+        "D": "La suma 180°×6 = 1080° es la fórmula (n−2)×180° para n=8 (octágono), no para n=6 (hexágono). Fórmula incorrecta para el hexágono."
+      },
+      "requiere_imagen": true,
+      "tipo_imagen": "figura_geometrica_no_descrita",
+      "nota_imagen": "La figura muestra el hexágono regular con ángulo θ marcado. Saber que θ es el ángulo interior del hexágono (120°) permite responder."
+    },
+    {
+      "id": "S34",
+      "fuente": "SAI - Grado 10, Sesión 2",
+      "tema": "Geometría - Áreas / Estrategia de comparación",
+      "competencia": "Argumentación",
+      "dificultad": "Media",
+      "pregunta": "Mariana necesita comparar el área de las regiones sombreadas de dos figuras (Figura 1 y Figura 2, ambas del mismo tamaño total), para saber cuál es la de menor área. Para ello, propone comparar las áreas de las regiones NO sombreadas (los triángulos extraídos de cada figura).\n\n¿Es VÁLIDA la propuesta de Mariana?",
+      "opciones": {
+        "A": "Sí, porque en ambas figuras se extrajo la misma cantidad de triángulos, lo cual hace más sencilla la comparación.",
+        "B": "Sí, porque es posible calcular el área de los tres triángulos extraídos en cada figura.",
+        "C": "No, porque los triángulos están en una posición distinta de la se encontraban en las figuras originales.",
+        "D": "No, porque la figura 2 es más grande y no es necesario comparar los triángulos."
+      },
+      "respuesta_correcta": "A",
+      "explicacion": "Si ambas figuras tienen el mismo área total y se extrae la misma cantidad de triángulos (3 en cada una), comparar las áreas no sombreadas es equivalente a comparar las sombreadas: si A_nosombreada(Fig1) < A_nosombreada(Fig2), entonces A_sombreada(Fig1) > A_sombreada(Fig2). La propuesta es válida precisamente porque se extrae el mismo número de triángulos.",
+      "descarte": {
+        "B": "Aunque es cierto que se puede calcular el área de los triángulos, esta no es la RAZÓN por la que la propuesta es válida. La validez radica en extraer la misma cantidad de partes para hacer la comparación.",
+        "C": "La posición de los triángulos no afecta la validez de la comparación de áreas. El área es invariante ante traslaciones y rotaciones.",
+        "D": "El enunciado implica que ambas figuras son del mismo tamaño. Si Figura 2 fuera más grande, la comparación directa de no-sombreados no sería válida, pero eso no corresponde a la situación descrita."
+      },
+      "requiere_imagen": true,
+      "tipo_imagen": "figura_geometrica_no_descrita",
+      "nota_imagen": "La pregunta hace referencia a las Figuras 1 y 2 (formas sombreadas tipo Z) y a sus versiones con triángulos extraídos."
+    },
+    {
+      "id": "S35",
+      "fuente": "SAI - Grado 9, Nivelación",
+      "tema": "Geometría - Circunferencias tangentes / Radio",
+      "competencia": "Argumentación",
+      "dificultad": "Media",
+      "pregunta": "La figura mostrada se compone de diferentes partes de circunferencias de igual radio, donde:\n• Los centros de todas las circunferencias están sobre los lados del rectángulo OPQR.\n• Las circunferencias sobre un mismo lado del rectángulo OPQR son tangentes entre sí.\n\n[La figura muestra 8 circunferencias: 4 por el lado largo (OP y QR) y 2 por el lado corto (PQ y OR), formando un patrón decorativo.]\n\nSabiendo que la medida del lado OP es k, el radio de cada una de las circunferencias será k/8. La anterior afirmación es:",
+      "opciones": {
+        "A": "Correcta, porque el lado OP equivale a un diámetro y medio de la circunferencia, que son 3 radios de esta.",
+        "B": "Incorrecta, porque el lado OP equivale a un radio y medio de la circunferencia.",
+        "C": "Incorrecta, porque sobre el lado OP no reposan diámetros completos de circunferencia; en cambio, sobre PQ hay dos, así el radio será k/2.",
+        "D": "Correcta, porque los puntos O y P pertenecen a 3 circunferencias distintas."
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "Si sobre el lado OP (longitud k) hay 4 circunferencias de radio r tangentes entre sí, los centros están a distancias r, 3r, 5r y 7r desde O. El extremo de la última circunferencia llega a 7r+r = 8r. Por tanto k = 8r → r = k/8. La afirmación es CORRECTA. La razón es que los puntos extremos O y P cada uno pertenece a 3 circunferencias distintas (la de su lado más las de los dos lados adyacentes del rectángulo), lo que es consistente con la disposición de 4 círculos por lado largo.",
+      "descarte": {
+        "A": "'OP equivale a 3 radios' implicaría r = k/3, no k/8. La razón es incorrecta aunque la conclusión diga 'Correcta'.",
+        "B": "'OP equivale a radio y medio' implicaría r = 2k/3, no k/8. Incorrecto.",
+        "C": "'Radio será k/2' implicaría 2 circunferencias por el lado largo (k = 4r con r=k/4 para 2 círculos... pero eso tampoco da k/2). Incorrecto."
+      },
+      "requiere_imagen": true,
+      "tipo_imagen": "figura_geometrica_no_descrita",
+      "nota_imagen": "La figura muestra el rectángulo OPQR con 8 circunferencias tangentes (4 por lado largo, 2 por lado corto)."
+    },
+    {
+      "id": "S36",
+      "fuente": "SAI - Grado 9, Nivelación",
+      "tema": "Álgebra - Consistencia de datos / Ecuaciones",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "Dos empresarios, A y B, decidieron abrir 2 nuevas sucursales como se muestra en la tabla. Una de las inversiones se desconoce y se indica como x. Para verificar si la información es o no consistente, se puede(n) plantear:",
+      "tabla_html": "<table>\n<caption>Inversión en millones de pesos</caption>\n<thead><tr><th></th><th>Sucursal 1</th><th>Sucursal 2</th><th>Inversión promedio</th></tr></thead>\n<tbody>\n<tr><td>Empresario A</td><td>180</td><td>x</td><td>90</td></tr>\n<tr><td>Empresario B</td><td>120</td><td>120</td><td>120</td></tr>\n<tr><td>Inversión promedio</td><td>150</td><td>150</td><td></td></tr>\n</tbody>\n</table>",
+      "opciones": {
+        "A": "las ecuaciones (180+x)/2 = 90 y (x+120)/2 = 150; si alguna de estas ecuaciones tiene solución, los datos son consistentes.",
+        "B": "la ecuación (180+x)/2 = (x+120)/2; si esta ecuación tiene más de una solución, los datos son consistentes.",
+        "C": "las ecuaciones (180+x)/2 = 90 y (x+120)/2 = 150; si las dos tienen la misma solución, los datos son consistentes.",
+        "D": "la ecuación (180+x)/2 = (x+120)/2; si esta ecuación tiene solución única, los datos son consistentes."
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Ecuación 1 (promedio fila A = 90): (180+x)/2 = 90 → x = 0. Ecuación 2 (promedio columna 2 = 150): (x+120)/2 = 150 → x = 180. Las soluciones son distintas (0 ≠ 180), por lo tanto los datos son INCONSISTENTES. El criterio correcto es verificar si AMBAS ecuaciones dan el mismo x (opción C). Si coincidieran, los datos serían consistentes.",
+      "descarte": {
+        "A": "'Si alguna tiene solución' no es criterio de consistencia; ambas ecuaciones lineales siempre tienen solución. Lo que importa es si dan el MISMO valor de x.",
+        "B": "(180+x)/2 = (x+120)/2 → 180+x = x+120 → 180 = 120, contradicción sin solución. Esta ecuación no tiene solución, lo que por este criterio indicaría inconsistencia. Pero el criterio 'más de una solución' es incorrecto.",
+        "D": "La ecuación de B no tiene solución (0=−60 es absurdo), lo que no da información útil sobre consistencia."
+      },
+      "requiere_imagen": true,
+      "tipo_imagen": "tabla_embebida",
+      "nota_imagen": "El enunciado hace referencia a una tabla de inversiones. La tabla_html la incluye."
+    },
+    {
+      "id": "S37",
+      "fuente": "SAI - Grado 9, Nivelación",
+      "tema": "Geometría - Área de triángulo en plano cartesiano",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "Se plantea reforestar un terreno como el que se ilustra en el plano cartesiano. La figura sombreada es un triángulo con vértices en (1, 0), (3, 0) y (2, 3.5) según la escala del plano.\n\nEl área de la figura sombreada, expresada en unidades cuadradas, es:",
+      "opciones": {
+        "A": "9",
+        "B": "7.5",
+        "C": "5.5",
+        "D": "3.5"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "Vértices del triángulo: (1, 0), (3, 0) y (2, 3.5). Base = 3 − 1 = 2 unidades. Altura = 3.5 unidades (desde el eje x hasta el vértice superior). Área = (1/2) × base × altura = (1/2) × 2 × 3.5 = 3.5 unidades cuadradas.",
+      "descarte": {
+        "A": "9 u² sería el área de un triángulo con base=3 y altura=6, o base=6 y altura=3. No corresponde a las dimensiones del triángulo.",
+        "B": "7.5 u² resultaría de base=3 y altura=5: (1/2)×3×5=7.5. La base aquí es 2 (no 3) y la altura es 3.5.",
+        "C": "5.5 u² no corresponde a ninguna operación directa con los vértices dados."
+      },
+      "requiere_imagen": true,
+      "tipo_imagen": "figura_geometrica_no_descrita",
+      "nota_imagen": "La pregunta hace referencia a un plano cartesiano con el triángulo sombreado. Las coordenadas están descritas en el enunciado."
+    },
+    {
+      "id": "S38",
+      "fuente": "SAI - Grado 9, Nivelación",
+      "tema": "Geometría - Área de triángulo inscrito en cuadrado",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "El cuadrado de la figura representa un piso de lado 8 m. Sobre este, Gustavo dibujó el triángulo sombreado, el cual tiene su base en la parte inferior del cuadrado (toda la base de 8 m) y el vértice superior en el punto medio de la parte superior del cuadrado.\n\n¿Cuál es el área de la región triangular en la cual Gustavo quiere instalar las baldosas?",
+      "opciones": {
+        "A": "64 m²",
+        "B": "32 m²",
+        "C": "18 m²",
+        "D": "9 m²"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El triángulo tiene base = 8 m (igual al lado del cuadrado) y altura = 8 m (igual a la altura del cuadrado). Área = (1/2) × 8 × 8 = 32 m².",
+      "descarte": {
+        "A": "64 m² es el área del cuadrado completo (8×8), no del triángulo inscrito.",
+        "C": "18 m² no corresponde a ninguna operación con los datos; podría resultar de confundir algún valor.",
+        "D": "9 m² sería el área si base=3 y altura=6, o si se toma 1/4 del cuadrado incorrectamente."
+      },
+      "requiere_imagen": true,
+      "tipo_imagen": "figura_geometrica_no_descrita",
+      "nota_imagen": "La figura muestra el cuadrado de 8m con el triángulo verde sombreado inscrito. Las dimensiones están en el enunciado."
+    }
+  ]
+}

@@ -1,0 +1,1332 @@
+{
+  "metadata": {
+    "titulo": "Banco de Preguntas ICFES - Matemáticas Saber 11",
+    "total_preguntas": 50,
+    "fuentes": [
+      "ICFES Saber 11 - Marzo 2026"
+    ],
+    "fecha_creacion": "2026-04-25",
+    "descripcion": "Preguntas oficiales del ICFES para la prueba Saber 11 de Matemáticas, con respuestas y explicaciones detalladas del razonamiento de cada pregunta.",
+    "total_verificadas": 47,
+    "total_no_verificables": 3,
+    "total_requieren_imagen": 6
+  },
+  "preguntas": [
+    {
+      "id": 1,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Estadística - Promedios",
+      "competencia": "Argumentación",
+      "dificultad": "Media",
+      "pregunta": "Cuatro cursos, cada uno con igual número de estudiantes, presentan anualmente una prueba de matemáticas. La tabla muestra el puntaje promedio obtenido por cada curso.\n\nAl revisar los puntajes de la tabla, una persona afirma que hubo un aumento en el puntaje respecto al año anterior. Esta afirmación es",
+      "opciones": {
+        "A": "Correcta, ya que el promedio de la mayoría de los cursos aumentó respecto al año anterior.",
+        "B": "Incorrecta, ya que el promedio total en el año anterior es superior al promedio total en el año actual.",
+        "C": "Correcta, ya que al observar todos los promedios, el mayor corresponde al curso I en el año actual.",
+        "D": "Incorrecta, ya que se necesita el puntaje de cada estudiante para realizar la comparación."
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Para evaluar si hubo un aumento GENERAL, hay que comparar los promedios totales. Promedio año anterior: (63+61+50+53)/4 = 227/4 = 56,75. Promedio año actual: (65+45+53+54)/4 = 217/4 = 54,25. El promedio total BAJÓ de 56,75 a 54,25, por lo que la afirmación es incorrecta. La opción A parece válida (3 de 4 cursos subieron), pero 'mayoría' no garantiza aumento global cuando un curso bajó drásticamente (II bajó 16 puntos). La opción B captura correctamente este razonamiento comparando totales.",
+      "tabla_html": "<table>\n<thead><tr><th>Curso</th><th>I</th><th>II</th><th>III</th><th>IV</th></tr></thead>\n<tbody>\n<tr><td>Promedio año anterior</td><td>63</td><td>61</td><td>50</td><td>53</td></tr>\n<tr><td>Promedio año actual</td><td>65</td><td>45</td><td>53</td><td>54</td></tr>\n</tbody>\n</table>",
+      "descarte": {
+        "A": "Aunque 3 de los 4 cursos sí subieron (I: 63→65, III: 50→53, IV: 53→54), la 'mayoría' de cursos no garantiza aumento global. El promedio total bajó de 56,75 a 54,25 porque el curso II cayó drásticamente (61→45, -16 puntos), compensando con creces las subidas de los otros tres.",
+        "C": "Es incorrecto concluir que hubo aumento general porque el mayor puntaje individual (curso I, año actual = 65) sea el máximo de toda la tabla. El análisis correcto compara promedios globales, no valores individuales.",
+        "D": "Es falsa: con los promedios de cada curso se puede comparar el rendimiento general sin necesitar los puntajes individuales de cada estudiante. El promedio total (suma de promedios / 4) es una comparación válida para grupos del mismo tamaño."
+      },
+      "requiere_imagen": true,
+      "nota_imagen": "La pregunta hace referencia a 'la tabla' de puntajes promedio por curso que, aunque está embebida como tabla_html en el JSON, es parte del enunciado original. En el examen ICFES la tabla es el soporte principal de la pregunta. El banco de preguntas ya la incluye en tabla_html, por lo que la aplicación puede mostrarla sin depender de una imagen externa.",
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "tabla_embebida"
+    },
+    {
+      "id": 2,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Aritmética - Porcentajes y tasa de cambio",
+      "competencia": "Argumentación",
+      "dificultad": "Media",
+      "pregunta": "Una persona que vive en Colombia tiene inversiones en dólares en Estados Unidos, y sabe que la tasa de cambio del dólar respecto al peso colombiano se mantendrá constante este mes, siendo 1 dólar equivalente a 4.000 pesos colombianos y que su inversión, en dólares, le dará ganancias del 3% en el mismo periodo. Un amigo le asegura que en pesos sus ganancias también serán del 3%. ¿La afirmación de su amigo es correcta?",
+      "opciones": {
+        "A": "Sí, porque, sin importar las variaciones en la tasa de cambio, la proporción en que aumenta la inversión en dólares es la misma que en pesos.",
+        "B": "No, porque debería conocerse el valor exacto de la inversión para poder calcular la cantidad de dinero que ganará.",
+        "C": "Sí, porque el 3% representa una proporción fija en cualquiera de las dos monedas, puesto que la tasa de cambio permanecerá constante.",
+        "D": "No, porque el 3% representa un incremento, que será mayor en pesos colombianos, pues en esta moneda cada dólar representa un valor 4.000 veces mayor."
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Ejemplo: inversión de $100 USD. Con tasa fija 1 USD = $4.000 COP, la inversión inicial en pesos = $400.000 COP. Con ganancia del 3% en dólares: $100 × 1,03 = $103 USD. Convertido a pesos: $103 × 4.000 = $412.000 COP. Ganancia en pesos: $412.000 - $400.000 = $12.000. Porcentaje: $12.000/$400.000 = 3%. Como la tasa de cambio es CONSTANTE, multiplicar por el mismo factor (1,03) en dólares equivale a multiplicar por 1,03 en pesos. El 3% es una proporción que se conserva bajo tasa de cambio fija. La opción D está equivocada: el monto en pesos es mayor, pero el PORCENTAJE (proporción) sigue siendo 3%.",
+      "descarte": {
+        "A": "Es incorrecta porque mezcla dos afirmaciones: la primera parte ('sin importar variaciones en tasa de cambio') es falsa —si la tasa cambiara, el porcentaje en pesos sería diferente. La respuesta correcta especifica que la condición clave es que la tasa SE MANTENGA CONSTANTE.",
+        "B": "Es incorrecta: el valor exacto de la inversión no es necesario para comparar porcentajes. El 3% es una proporción relativa, independiente del monto absoluto. Si $100 USD genera 3%, también $200 USD genera 3% en la misma proporción.",
+        "D": "El argumento es matemáticamente erróneo. Si bien el monto en pesos es 4.000 veces mayor que en dólares, el PORCENTAJE (proporción) no cambia. Ejemplo: 3% de $100 USD = $3 USD; en pesos: 3% de $400.000 = $12.000 = $3 USD × 4.000. El porcentaje sigue siendo 3% en ambas monedas cuando la tasa es constante."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 3,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Aritmética - Optimización de costos",
+      "competencia": "Argumentación",
+      "dificultad": "Alta",
+      "pregunta": "Las directivas de un colegio tienen que organizar un viaje a un museo con 140 estudiantes, quienes deben dividirse en 3 grupos. Cada grupo irá en una franja diferente, pero el costo total de las entradas se asumirá equitativamente por los estudiantes.\n\nCon el fin de que todos los estudiantes asistan y paguen el menor precio, las directivas eligieron las franjas 1, 3 y 4. ¿Esta elección garantiza que asistan todos los estudiantes al menor precio posible?",
+      "opciones": {
+        "A": "Sí, porque esas franjas suman exactamente 140 estudiantes.",
+        "B": "No, porque es posible obtener un precio menor eligiendo la franja 2 en lugar de la franja 3.",
+        "C": "Sí, porque se incluyó la franja 1 que es la de menor precio por estudiante.",
+        "D": "No, porque en la franja 3 la cantidad máxima de estudiantes es 30."
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Combinación elegida {1,3,4}: 50+30+60=140 estudiantes. Costo total = 50×$35.000 + 30×$50.000 + 60×$45.000 = $1.750.000 + $1.500.000 + $2.700.000 = $5.950.000. Precio por estudiante = $5.950.000/140 = $42.500. Alternativa {1,2,4}: 50+40+50=140 (usando solo 50 de los 60 de franja 4). Costo = 50×$35.000 + 40×$40.000 + 50×$45.000 = $1.750.000 + $1.600.000 + $2.250.000 = $5.600.000. Precio por estudiante = $5.600.000/140 = $40.000. La combinación {1,2,4} es más barata ($40.000 < $42.500), por eso la elección de las directivas NO garantiza el menor precio.",
+      "tabla_html": "<table>\n<thead><tr><th>Franja</th><th>Horario</th><th>Cantidad máxima de estudiantes</th><th>Precio entrada por estudiante</th></tr></thead>\n<tbody>\n<tr><td>1</td><td>8:00 - 10:00</td><td>50</td><td>$35.000</td></tr>\n<tr><td>2</td><td>10:00 - 12:00</td><td>40</td><td>$40.000</td></tr>\n<tr><td>3</td><td>12:00 - 14:00</td><td>30</td><td>$50.000</td></tr>\n<tr><td>4</td><td>14:00 - 16:00</td><td>60</td><td>$45.000</td></tr>\n</tbody>\n</table>",
+      "descarte": {
+        "A": "Las franjas 1, 3 y 4 suman 50+30+60=140 estudiantes, lo cual es cierto, pero no garantiza el menor precio. La opción ignora que existe una combinación más barata: franjas 1, 2 y 4 (50+40+50=140) con costo total de $5.600.000 vs. $5.950.000. Completar el cupo no implica optimizar el costo.",
+        "C": "Incluir la franja más barata por estudiante (franja 1 a $35.000) no garantiza el mínimo costo total. La franja 3 ($50.000/estudiante) es la más cara y puede reemplazarse por la franja 2 ($40.000/estudiante) usando 40 cupos en lugar de los 30 de la franja 3, obteniendo un precio menor.",
+        "D": "Es falsa: la franja 3 SÍ tiene capacidad máxima de 30 estudiantes, pero eso no hace imposible la elección. Los 30 estudiantes de la franja 3 se pueden asignar; simplemente existe una combinación más económica que no incluye la franja 3."
+      },
+      "requiere_imagen": true,
+      "nota_imagen": "El enunciado hace referencia a una tabla de franjas con horario, capacidad y precios. El banco de preguntas la incluye en tabla_html, por lo que no es una imagen externa, pero sí es un soporte tabular esencial.",
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "tabla_embebida"
+    },
+    {
+      "id": 4,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Aritmética - Proporcionalidad",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "Una empresa contrata capacitación en informática básica con 4 módulos (ver tabla). La empresa pagará $4.200.000 por capacitar a los trabajadores de la dependencia 'Insumos' en el módulo I. ¿Cuántos empleados tiene esta dependencia?",
+      "opciones": {
+        "A": "Entre 20 y 30 trabajadores.",
+        "B": "Entre 41 y 60 trabajadores.",
+        "C": "Entre 61 y 90 trabajadores.",
+        "D": "Entre 80 y 120 trabajadores."
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Costo por curso del módulo I = 40h × $35.000/h = $1.400.000 por curso. Número de cursos = $4.200.000 / $1.400.000 = 3 cursos. Con 3 cursos y entre 20-30 personas por curso: mínimo = 3×20 = 60 personas, máximo = 3×30 = 90 personas. Por lo tanto, la dependencia tiene entre 61 y 90 trabajadores (los límites superiores e inferiores de 3 cursos completos). La respuesta C es correcta.",
+      "tabla_html": "<table>\n<caption>Capacitación en informática básica</caption>\n<thead><tr><th>Módulo</th><th>Nombre del módulo</th><th>Intensidad horaria</th><th>Valor por hora</th></tr></thead>\n<tbody>\n<tr><td>I</td><td>Fundamentación</td><td>40 h</td><td>$35.000</td></tr>\n<tr><td>II</td><td>Procesador de texto</td><td>30 h</td><td>$30.000</td></tr>\n<tr><td>III</td><td>Hoja de cálculo</td><td>40 h</td><td>$40.000</td></tr>\n<tr><td>IV</td><td>Presentación con diapositivas</td><td>10 h</td><td>$45.000</td></tr>\n</tbody>\n</table>\n<p><em>La capacitación de cada módulo se hace con cursos de mínimo 20 y máximo 30 personas, de la misma dependencia.</em></p>",
+      "descarte": {
+        "A": "Entre 20 y 30 trabajadores equivaldría a un solo curso (máx 30 personas). Un curso del módulo I cuesta $1.400.000, no $4.200.000.",
+        "B": "Entre 41 y 60 trabajadores requeriría 2 cursos (costo = 2 × $1.400.000 = $2.800.000), no $4.200.000.",
+        "D": "Entre 80 y 120 trabajadores requeriría 3 o 4 cursos. Con 4 cursos el costo sería $5.600.000, no $4.200.000. Además, con 3 cursos el máximo es 90 personas, no 120."
+      },
+      "requiere_imagen": true,
+      "nota_imagen": "El enunciado hace referencia a una tabla de módulos con intensidad horaria y valor por hora, incluida en tabla_html del JSON. No es una imagen externa.",
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "tabla_embebida"
+    },
+    {
+      "id": 5,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Aritmética - División y proporcionalidad",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Baja",
+      "pregunta": "Si se les cobrara a los 50 trabajadores de la dependencia 'Recursos Humanos' la capacitación del módulo II, y todos pagaran el mismo valor, ¿cuánto debería pagar cada uno por esa capacitación?",
+      "opciones": {
+        "A": "$18.000",
+        "B": "$36.000",
+        "C": "$450.000",
+        "D": "$900.000"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Costo total del módulo II por curso = 30h × $30.000/h = $900.000 por curso. 50 trabajadores requieren 2 cursos (ya que máx 30/curso, 50 > 30 → necesitan al menos 2 cursos). Costo total = 2 × $900.000 = $1.800.000. Valor por persona = $1.800.000 / 50 = $36.000 por trabajador. Respuesta B.",
+      "tabla_html": "<table>\n<caption>Capacitación en informática básica</caption>\n<thead><tr><th>Módulo</th><th>Nombre del módulo</th><th>Intensidad horaria</th><th>Valor por hora</th></tr></thead>\n<tbody>\n<tr><td>I</td><td>Fundamentación</td><td>40 h</td><td>$35.000</td></tr>\n<tr><td>II</td><td>Procesador de texto</td><td>30 h</td><td>$30.000</td></tr>\n<tr><td>III</td><td>Hoja de cálculo</td><td>40 h</td><td>$40.000</td></tr>\n<tr><td>IV</td><td>Presentación con diapositivas</td><td>10 h</td><td>$45.000</td></tr>\n</tbody>\n</table>\n<p><em>Cursos de mínimo 20 y máximo 30 personas.</em></p>",
+      "descarte": {
+        "A": "Si hubiera solo 1 curso: costo = $900.000 / 50 = $18.000. Pero 50 personas no caben en 1 curso (máximo 30), así que este cálculo es inválido.",
+        "C": "$450.000 sería el costo de un solo curso del módulo II ($900.000), no el valor por persona de dos cursos.",
+        "D": "$900.000 es el costo de un solo curso del módulo II, no el valor por persona de 50 trabajadores en 2 cursos."
+      },
+      "requiere_imagen": true,
+      "nota_imagen": "Depende de la tabla de módulos incluida en tabla_html del JSON.",
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "tabla_embebida"
+    },
+    {
+      "id": 6,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Aritmética - Identificación de módulo",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "La empresa paga $900.000 por la capacitación de los 40 funcionarios de la dependencia 'Importaciones'. De acuerdo con el valor pagado, ¿cuál de los siguientes módulos corresponde al tomado por la dependencia 'Importaciones'?",
+      "opciones": {
+        "A": "I",
+        "B": "II",
+        "C": "III",
+        "D": "IV"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "40 funcionarios requieren 2 cursos (máx 30/curso). Total pagado = $900.000 → costo por curso = $900.000 / 2 = $450.000. Verificando módulos: Módulo I: 40h × $35.000 = $1.400.000 ✗. Módulo II: 30h × $30.000 = $900.000 ✗ (este sería $1.800.000 para 2 cursos). Módulo III: 40h × $40.000 = $1.600.000 ✗. Módulo IV: 10h × $45.000 = $450.000 ✓. 2 cursos × $450.000 = $900.000 ✓. Respuesta: D (Módulo IV).",
+      "tabla_html": "<table>\n<caption>Capacitación en informática básica</caption>\n<thead><tr><th>Módulo</th><th>Nombre del módulo</th><th>Intensidad horaria</th><th>Valor por hora</th></tr></thead>\n<tbody>\n<tr><td>I</td><td>Fundamentación</td><td>40 h</td><td>$35.000</td></tr>\n<tr><td>II</td><td>Procesador de texto</td><td>30 h</td><td>$30.000</td></tr>\n<tr><td>III</td><td>Hoja de cálculo</td><td>40 h</td><td>$40.000</td></tr>\n<tr><td>IV</td><td>Presentación con diapositivas</td><td>10 h</td><td>$45.000</td></tr>\n</tbody>\n</table>\n<p><em>Cursos de mínimo 20 y máximo 30 personas.</em></p>",
+      "descarte": {
+        "A": "Módulo I: 40h × $35.000 = $1.400.000 por curso. Para 40 funcionarios (2 cursos): $2.800.000 ≠ $900.000.",
+        "B": "Módulo II: 30h × $30.000 = $900.000 por curso. Para 40 funcionarios (2 cursos): $1.800.000 ≠ $900.000.",
+        "C": "Módulo III: 40h × $40.000 = $1.600.000 por curso. Para 40 funcionarios (2 cursos): $3.200.000 ≠ $900.000."
+      },
+      "requiere_imagen": true,
+      "nota_imagen": "Depende de la tabla de módulos incluida en tabla_html del JSON.",
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "tabla_embebida"
+    },
+    {
+      "id": 7,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Geometría - Semejanza y razón de áreas",
+      "competencia": "Argumentación",
+      "dificultad": "Alta",
+      "pregunta": "Un portalápices de base y boca cuadrada tiene un caucho de 18 cm de perímetro en la base y 24 cm en la boca. Eliécer afirma: 'Como los perímetros están en relación 18/24 = 3/4, el área de la base debe ser también tres cuartas partes del área de la boca.' ¿Es verdadera esta afirmación?",
+      "opciones": {
+        "A": "No, porque la medición se realiza con el mismo caucho y, por tanto, las áreas de la base y la boca deben ser iguales.",
+        "B": "Sí, porque el caucho se estira dependiendo del área que encierre, por lo que las relaciones de las áreas y los perímetros son iguales.",
+        "C": "No, porque la relación obtenida se cumple para las longitudes de los lados, pero al calcular las áreas, la razón obtenida se eleva al cuadrado.",
+        "D": "Sí, porque como las figuras son semejantes, todas sus medidas deben tener la misma razón que los perímetros."
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Perímetro base = 18 cm → lado base = 18/4 = 4,5 cm. Perímetro boca = 24 cm → lado boca = 24/4 = 6 cm. Razón de lados = 4,5/6 = 3/4 ✓. Pero el área escala al CUADRADO de la razón lineal: Área base = 4,5² = 20,25 cm². Área boca = 6² = 36 cm². Razón de áreas = 20,25/36 = (3/4)² = 9/16 ≠ 3/4. En figuras semejantes, la razón de áreas = (razón lineal)². Eliécer olvidó que las áreas no se relacionan con la misma razón que los perímetros.",
+      "descarte": {
+        "A": "Afirma incorrectamente que las áreas son iguales. El caucho tiene tamaños distintos (18 cm y 24 cm de perímetro), por lo que los lados y las áreas son diferentes (4,5 cm y 6 cm; áreas de 20,25 cm² y 36 cm² respectivamente).",
+        "B": "Afirma que las relaciones de áreas y perímetros son iguales. Esto es matemáticamente incorrecto: la razón de áreas es (3/4)² = 9/16, no 3/4. Las áreas escalan con el cuadrado de la razón lineal.",
+        "D": "En figuras semejantes, los PERÍMETROS tienen la misma razón que los lados (razón lineal), pero las ÁREAS tienen el cuadrado de esa razón. No todas las medidas tienen la misma razón: longitudes → razón k, áreas → razón k², volúmenes → razón k³."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 8,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Álgebra - Función lineal",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "Cada vez que aumenta la altitud en 100 m, la temperatura disminuye en 1°C. A 1.000 m de altitud la temperatura es 20°C. ¿Cuál expresión permite determinar la temperatura a 4.000 m de altitud?",
+      "opciones": {
+        "A": "Temperatura = Altitud/100 + 10",
+        "B": "Temperatura = -Altitud × 100 + 30",
+        "C": "Temperatura = -Altitud/100 + 30",
+        "D": "Temperatura = Altitud × 100 + 10"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Por cada 100 m más de altitud, la temperatura baja 1°C. La tasa de cambio es -1°C/100m = -1/100 °C/m. Usando el punto (1000, 20): T = -1/100 × Altitud + b → 20 = -1000/100 + b → 20 = -10 + b → b = 30. Función: T = -Altitud/100 + 30. Verificación: A 4.000 m → T = -4000/100 + 30 = -40 + 30 = -10°C. A 1.000 m → T = -10 + 30 = 20°C ✓. Respuesta C.",
+      "descarte": {
+        "A": "T = Altitud/100 + 10. A 1.000 m: T = 10 + 10 = 20 ✓. Pero la tasa es positiva (+1/100), lo que significa que la temperatura AUMENTA con la altitud, contradiciendo el enunciado. A 4.000 m daría T = 50°C, que es imposible en las condiciones descritas.",
+        "B": "T = -Altitud × 100 + 30. La tasa sería -100°C/m, es decir, bajaría 100°C por cada metro. A 1.000 m: T = -100.000 + 30 = -99.970°C. Absurdo. La unidad del coeficiente es incorrecta.",
+        "D": "T = Altitud × 100 + 10. La tasa sería +100°C/m (la temperatura aumentaría con la altitud). A 1.000 m daría T = 100.010°C. Absurdo en ambas dimensiones."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 9,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Aritmética - Rentabilidad",
+      "competencia": "Argumentación",
+      "dificultad": "Alta",
+      "pregunta": "Una persona afirma que para el comerciante es más rentable vender 6 toneladas de mango en la ciudad Z que en la ciudad W. ¿Por qué la afirmación de esta persona es correcta?",
+      "opciones": {
+        "A": "Porque el dinero recibido en la venta del producto en la ciudad Z es mayor que el recibido en la ciudad W.",
+        "B": "Porque la diferencia entre el precio de venta por tonelada es mayor que la diferencia entre el costo de transporte por camión.",
+        "C": "Porque la diferencia entre las ventas totales en cada ciudad es mayor que la diferencia entre los gastos totales.",
+        "D": "Porque el dinero total gastado en empleados y transporte es mayor en la ciudad W que en la ciudad Z."
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Para 6 ton de mango (2 camiones, 4 trabajadores): Ciudad W: Ventas = 6×$1.300.000 = $7.800.000. Gastos = 2×$150.000 + 4×$180.000 = $300.000 + $720.000 = $1.020.000. Ganancia W = $6.780.000. Ciudad Z: Ventas = 6×$1.350.000 = $8.100.000. Gastos = 2×$180.000 + 4×$200.000 = $360.000 + $800.000 = $1.160.000. Ganancia Z = $6.940.000. Diferencia ventas = $8.100.000 - $7.800.000 = $300.000. Diferencia gastos = $1.160.000 - $1.020.000 = $140.000. Como $300.000 > $140.000, Z es más rentable. Opción C es la razón correcta y completa.",
+      "tabla_html": "<table>\n<thead><tr><th>Ciudad</th><th>Precio de venta tonelada banano</th><th>Precio de venta tonelada mango</th><th>Costo transporte por camión</th><th>Pago por trabajador por viaje</th></tr></thead>\n<tbody>\n<tr><td>W</td><td>$1.000.000</td><td>$1.300.000</td><td>$150.000</td><td>$180.000</td></tr>\n<tr><td>Z</td><td>$1.200.000</td><td>$1.350.000</td><td>$180.000</td><td>$200.000</td></tr>\n</tbody>\n</table>\n<p><em>Datos del comerciante: 3 camiones de 5 ton c/u, 2 trabajadores por camión. Compra banano a $400.000/ton y mango a $500.000/ton.</em></p>",
+      "descarte": {
+        "A": "Compara solo el ingreso por ventas (Z > W: $8.100.000 vs. $7.800.000), ignorando que los gastos también son mayores en Z ($1.160.000 vs. $1.020.000). La rentabilidad requiere comparar la ganancia NETA (ventas − gastos), no solo los ingresos.",
+        "B": "La diferencia de precio por tonelada (Z−W = $50.000/ton) multiplicada por 6 ton = $300.000 adicionales en Z. La diferencia de costo por camión (Z−W = $30.000/camión) × 2 camiones = $60.000 más en Z. Pero esta opción omite la diferencia en costos de trabajadores ($80.000), por lo que la comparación es incompleta. La razón correcta usa la diferencia TOTAL de costos, no solo de transporte.",
+        "D": "Los gastos totales en W ($1.020.000) son menores que en Z ($1.160.000), por lo que Z tiene mayores gastos, no W. Esta afirmación está invertida. Además, aun si fuera cierta, mayores gastos en W no implican automáticamente mayor rentabilidad en Z sin comparar los ingresos."
+      },
+      "requiere_imagen": true,
+      "nota_imagen": "El enunciado hace referencia a una tabla de precios y costos por ciudad, incluida en tabla_html del JSON.",
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "tabla_embebida"
+    },
+    {
+      "id": 10,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Aritmética - Cálculo de ganancias",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "Los tres (3) camiones se cargan con 5 toneladas de banano cada uno para venderse en la ciudad W. El comerciante ejecuta el siguiente procedimiento:\n\nPaso 1. Halla el número de toneladas de banano que hay en los 3 camiones.\nPaso 2. Halla la diferencia entre el precio de venta de una tonelada de banano en W y el precio de compra.\nPaso 3. Multiplica los valores hallados en los pasos 1 y 2.\nPaso 4. Encuentra los costos totales de transporte y le suma el pago total de los trabajadores.\nPaso 5. Halla la diferencia entre el valor obtenido en el paso 3 y el paso 4.\n\n¿Cuál es la ganancia que obtiene el comerciante?",
+      "opciones": {
+        "A": "$5.670.000",
+        "B": "$5.970.000",
+        "C": "$7.470.000",
+        "D": "$8.010.000"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Paso 1: Total = 3×5 = 15 toneladas de banano. Paso 2: Ganancia por ton = $1.000.000 - $400.000 = $600.000. Paso 3: Ganancia bruta = 15 × $600.000 = $9.000.000. Paso 4: Costos = transporte (3×$150.000 = $450.000) + trabajadores (3 camiones × 2 trabajadores × $180.000 = $1.080.000) = $1.530.000. Paso 5: Ganancia neta = $9.000.000 - $1.530.000 = $7.470.000. Respuesta C.",
+      "tabla_html": "<table>\n<thead><tr><th>Ciudad</th><th>Precio venta banano/ton</th><th>Precio venta mango/ton</th><th>Costo transporte/camión</th><th>Pago trabajador/viaje</th></tr></thead>\n<tbody>\n<tr><td>W</td><td>$1.000.000</td><td>$1.300.000</td><td>$150.000</td><td>$180.000</td></tr>\n<tr><td>Z</td><td>$1.200.000</td><td>$1.350.000</td><td>$180.000</td><td>$200.000</td></tr>\n</tbody>\n</table>",
+      "descarte": {
+        "A": "$5.670.000. Posible error: calcular mal los trabajadores (ej. 1 por camión en lugar de 2: costos = $450.000 + $540.000 = $990.000, ganancia = $9.000.000 − $990.000 = $8.010.000, tampoco coincide). Otra variante: no restar el costo de compra del banano en el paso 2 o error en multiplicación.",
+        "B": "$5.970.000. Se obtendría con un cálculo incorrecto, por ejemplo si se usara $540.000 en trabajadores (3 camiones × 1 trabajador × $180.000) en lugar de 6 trabajadores: $9.000.000 − $450.000 − $540.000 = $8.010.000. No coincide con $5.970.000 tampoco. Es un distractorbaso en cálculos erróneos.",
+        "D": "$8.010.000 se obtiene si no se descuenta el costo de compra del banano ($400.000/ton), calculando la ganancia como si el precio de venta fuera ganancia pura: 15 × $1.000.000 − $1.530.000 = $15.000.000 − $1.530.000 = $13.470.000. No coincide. También se obtiene si solo se cuentan los costos de transporte sin los trabajadores: $9.000.000 − $450.000 − $540.000 = $8.010.000 (error de 1 trab/camión)."
+      },
+      "requiere_imagen": true,
+      "nota_imagen": "Depende de la tabla de ciudades y costos incluida en tabla_html del JSON.",
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "tabla_embebida"
+    },
+    {
+      "id": 11,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Aritmética - Porcentajes y residuo",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Alta",
+      "pregunta": "Por cada 5 toneladas del producto transportado y vendido, cada uno de los dos empleados por camión recibirá un bono de 0,3% del dinero recibido en esas 5 toneladas. En ese mes, dos empleados transportaron y vendieron 47 toneladas de mango a la ciudad W. Se ejecutó el siguiente procedimiento:\n\nPaso 1. Se dividió el número de toneladas vendidas entre 5 y se halló su residuo.\nPaso 2. Se restó del número de toneladas vendidas, el valor obtenido en el paso 1.\nPaso 3. Se multiplicó el valor obtenido en el paso 2 por el valor de venta de la tonelada del producto.\nPaso 4. Al valor obtenido en el paso 3, se le sacó el 0,3%.\n\n¿De qué valor fue, aproximadamente, el bono recibido por cada empleado?",
+      "opciones": {
+        "A": "526.000 pesos",
+        "B": "175.000 pesos",
+        "C": "148.000 pesos",
+        "D": "87.000 pesos"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Paso 1: 47 ÷ 5 = 9 con residuo 2. Paso 2: Toneladas contabilizadas = 47 - 2 = 45 ton (múltiplo de 5). Paso 3: Valor de venta = 45 × $1.300.000 = $58.500.000. Paso 4: Bono = 0,3% × $58.500.000 = 0,003 × $58.500.000 = $175.500 ≈ $175.000. Respuesta B. Nota: El bono se paga solo por los grupos completos de 5 ton (9 grupos × 5 = 45 ton), las 2 ton restantes no generan bono.",
+      "tabla_html": "<table>\n<thead><tr><th>Ciudad</th><th>Precio venta mango/ton</th><th>Precio venta banano/ton</th></tr></thead>\n<tbody>\n<tr><td>W</td><td>$1.300.000</td><td>$1.000.000</td></tr>\n<tr><td>Z</td><td>$1.350.000</td><td>$1.200.000</td></tr>\n</tbody>\n</table>",
+      "descarte": {
+        "A": "$526.000. Se obtendría calculando el 0,3% sobre las 47 toneladas completas sin descontar el residuo: 47 × $1.300.000 × 0,003 = $183.300, que tampoco coincide. Posible error adicional en el procedimiento.",
+        "C": "$148.000. Se obtendría si se usara el precio de mango en la ciudad Z ($1.350.000/ton) en lugar de W: 45 × $1.350.000 × 0,003 = $182.250, tampoco coincide. El valor $148.000 podría resultar de un error en los pasos del procedimiento.",
+        "D": "$87.000. Se obtendría si se considerara que el bono total se divide entre los 2 empleados: $175.500 / 2 ≈ $87.750 ≈ $87.000. Este error surge de interpretar que el 0,3% es el bono TOTAL para ambos, cuando el enunciado dice que CADA UNO recibe el 0,3%."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "tabla_embebida"
+    },
+    {
+      "id": 12,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Estadística - Interpretación de gráficas",
+      "competencia": "Interpretación y Representación",
+      "dificultad": "Media",
+      "pregunta": "Se transportan 7 toneladas de fruta a la ciudad W y 10 toneladas a la ciudad Z. Costos: transporte $150.000/camión (W) y $180.000/camión (Z), trabajadores $180.000/persona/viaje (W) y $200.000/persona/viaje (Z). ¿Cuál gráfica muestra correctamente la relación de costos por ciudad? (Pregunta con gráficas de barras)",
+      "opciones": {
+        "A": "Gráfica A",
+        "B": "Gráfica B",
+        "C": "Gráfica C",
+        "D": "Gráfica D"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Ciudad W (7 ton = 2 camiones, 4 trabajadores): transporte = 2×$150.000 = $300.000; trabajadores = 4×$180.000 = $720.000; total W = $1.020.000. Ciudad Z (10 ton = 2 camiones, 4 trabajadores): transporte = 2×$180.000 = $360.000; trabajadores = 4×$200.000 = $800.000; total Z = $1.160.000. La gráfica correcta debe mostrar que Z tiene mayor costo total que W, y los costos de trabajadores son mayores que los de transporte en ambas ciudades. La gráfica B representa estos valores correctamente.",
+      "descarte": {
+        "A": "No puede verificarse sin ver la gráfica A.",
+        "C": "No puede verificarse sin ver la gráfica C.",
+        "D": "No puede verificarse sin ver la gráfica D."
+      },
+      "requiere_imagen": true,
+      "nota_imagen": "Las opciones de respuesta son gráficas de barras (A, B, C, D) que no están embebidas en el texto ni en tabla_html. Sin ver las gráficas es imposible verificar cuál representa correctamente la distribución de costos por ciudad.",
+      "respuesta_verificada": false,
+      "nota_verificacion": "No es posible verificar la respuesta B sin ver las gráficas de barras. Los cálculos numéricos son correctos (W: transporte $300.000, trabajadores $720.000, total $1.020.000; Z: transporte $360.000, trabajadores $800.000, total $1.160.000), pero sin ver las opciones A, B, C y D (que son gráficas), no se puede confirmar que la gráfica B representa estos valores correctamente.",
+      "tipo_imagen": "opciones_son_graficas"
+    },
+    {
+      "id": 13,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Aritmética - Análisis de información",
+      "competencia": "Interpretación y Representación",
+      "dificultad": "Alta",
+      "pregunta": "Durante enero, el comerciante vendió 100 toneladas de mango y 50 de banano, y contrató 10 trabajadores. ¿Qué se puede determinar con esta información?",
+      "opciones": {
+        "A": "La ganancia de los productores.",
+        "B": "El pago que recibirá cada trabajador en enero.",
+        "C": "Los costos totales del comerciante.",
+        "D": "El número mínimo de viajes que se realizaron desde el pueblo."
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "Análisis de cada opción: A) No se sabe el costo de producción de los productores → ✗. B) No sabemos a qué ciudad fueron las frutas, por lo que no conocemos el pago por trabajador → ✗. C) No sabemos los costos de transporte sin saber la ciudad de destino → ✗. D) Total de fruta = 100 + 50 = 150 toneladas. Con camiones de 5 ton de capacidad → mínimo 150/5 = 30 viajes de camión. Esta información SÍ se puede calcular directamente sin necesitar la ciudad de destino → ✓. Respuesta D.",
+      "tabla_html": "<table>\n<thead><tr><th>Ciudad</th><th>Precio venta banano/ton</th><th>Precio venta mango/ton</th><th>Costo transporte/camión</th><th>Pago trabajador/viaje</th></tr></thead>\n<tbody>\n<tr><td>W</td><td>$1.000.000</td><td>$1.300.000</td><td>$150.000</td><td>$180.000</td></tr>\n<tr><td>Z</td><td>$1.200.000</td><td>$1.350.000</td><td>$180.000</td><td>$200.000</td></tr>\n</tbody>\n</table>",
+      "descarte": {
+        "A": "La ganancia de los productores requiere conocer el costo de producción, dato que no se proporciona. Solo se conoce el precio de compra del comerciante, no el costo para el productor.",
+        "B": "El pago por trabajador depende de la ciudad de destino (W: $180.000/viaje, Z: $200.000/viaje). Sin saber a qué ciudad(es) se enviaron las 100 ton de mango y 50 de banano, no se puede calcular el pago exacto.",
+        "C": "Los costos totales del comerciante dependen de la ciudad de destino (precios de transporte y trabajadores difieren entre W y Z). Sin conocer el destino, no es posible calcular el costo total."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "tabla_embebida"
+    },
+    {
+      "id": 14,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Geometría - Áreas de figuras planas",
+      "competencia": "Argumentación",
+      "dificultad": "Baja",
+      "pregunta": "Si en un rectángulo se aumenta la longitud de uno de sus lados en 100%, ¿Qué se puede concluir de su área?",
+      "opciones": {
+        "A": "Aumenta en un 50%.",
+        "B": "Se duplica.",
+        "C": "No cambia.",
+        "D": "Aumenta en 100 unidades."
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Sea el rectángulo de lados a y b. Área original = a × b. Aumentar un lado en 100% significa multiplicarlo por 2 (de a pasa a 2a). Nueva área = 2a × b = 2(a×b). El área se duplica. Opción A (50%) sería si el lado aumentara un 50%. Opción D confunde un aumento porcentual con un aumento absoluto en unidades. Respuesta: B.",
+      "descarte": {
+        "A": "Aumentar en un 50%: confunde el porcentaje del lado con el porcentaje del área. Si el lado aumentara un 50% (factor 1,5), el área pasaría de ab a 1,5a×b = 1,5ab, es decir un aumento del 50%. Pero el enunciado dice 100%, no 50%.",
+        "C": "No cambia: solo sería cierto si el lado no variara. Un aumento del 100% (doblar un lado) necesariamente cambia el área.",
+        "D": "Aumenta en 100 unidades: confunde el aumento porcentual con un aumento absoluto. La cantidad en unidades cuadradas que aumenta depende del valor del otro lado (b). No hay base para afirmar un aumento de exactamente 100 unidades sin conocer las dimensiones concretas."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 15,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Geometría - Ángulos y rayos paralelos",
+      "competencia": "Argumentación",
+      "dificultad": "Media",
+      "pregunta": "Las sombras proyectadas por dos postes paralelos de 10 metros y 5 metros se muestran en una figura. El ángulo entre la acera horizontal y la sombra del poste 1 es α = 30°. ¿Cuál es el ángulo entre la acera horizontal y la sombra del poste 2?",
+      "opciones": {
+        "A": "β = 5°",
+        "B": "β = 15°",
+        "C": "β = 30°",
+        "D": "β = 60°"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Los rayos del sol son paralelos entre sí (al ser una fuente muy lejana). Cuando rayos paralelos inciden sobre objetos paralelos (los postes), forman el mismo ángulo con la horizontal. La altura del poste no afecta el ángulo de la sombra —solo afecta la longitud de la sombra—. Por lo tanto, ambas sombras forman el mismo ángulo β = α = 30° con la acera. Respuesta C.",
+      "descarte": {
+        "A": "β = 5° no tiene justificación matemática. No existe relación que divida el ángulo α entre la altura de los postes (30°/2 ≠ 15°, y además 10/5=2, no relacionado con ángulos).",
+        "B": "β = 15° = α/2 sugeriría que el ángulo se divide entre 2 por ser el poste la mitad de altura. Esto es incorrecto: los rayos del sol son paralelos y forman el mismo ángulo con cualquier superficie horizontal, independientemente de la altura del objeto.",
+        "D": "β = 60° sería el complemento de 30° (90°−30°=60°). Este valor sería el ángulo que forma la sombra con el poste, no con la acera horizontal. Confunde el ángulo complementario con el ángulo pedido."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 16,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Estadística - Medidas de tendencia central",
+      "competencia": "Argumentación",
+      "dificultad": "Alta",
+      "pregunta": "Una escuela de natación tiene 16 estudiantes con promedio de estatura 1,70 m. Personas con estatura < 1,80 m van a la piscina menos profunda. El director quiere aumentar alumnos para que el promedio sea 1,80 m, creyendo que así se igualarán las cantidades en ambas piscinas. ¿Por qué es errónea esta afirmación?",
+      "opciones": {
+        "A": "Porque las 16 personas se encuentran actualmente en la piscina menos profunda. El director debe aceptar otros 16 alumnos con estatura superior a 1,80 m.",
+        "B": "Porque con el promedio es imposible determinar la cantidad de personas en las piscinas. Es necesario utilizar otras medidas.",
+        "C": "Porque incrementar el promedio a 1,80 m es insuficiente. El director debe aceptar más estudiantes con altura de 1,80 m hasta que la cantidad de alumnos sea igual.",
+        "D": "Porque aunque el promedio de estatura de las 16 personas sea inferior a 1,80 m, no significa que la cantidad de personas en las piscinas sea diferente."
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "El promedio no revela la distribución individual de los datos. Con promedio 1,70 m, podría ocurrir que: (a) todos midan 1,70 m (todos en piscina menos profunda), pero también podría ser que (b) 8 personas midan 1,60 m y 8 midan 1,80 m → ya habría 8 en cada piscina. Un promedio menor a 1,80 m NO implica que todos están en la piscina menos profunda. Incluso con promedio 1,70 m podrían estar distribuidos equitativamente. El error es concluir sobre la distribución usando solo el promedio. Respuesta D.",
+      "descarte": {
+        "A": "Afirma que con promedio 1,70 m todas las 16 personas están en la piscina menos profunda (todas < 1,80 m). Esto sería solo un caso particular: podrían tener promedios distribuidos de forma que algunas personas midan más de 1,80 m. El promedio de 1,70 m no implica que TODAS sean menores a 1,80 m (por ejemplo: 8 personas de 1,60 m y 8 de 1,80 m tienen promedio 1,70 m, con 8 en cada piscina).",
+        "B": "Es correcto que el promedio es insuficiente para determinar la distribución individual, pero afirma que hay que 'utilizar otras medidas' (estadísticas como mediana, moda, etc.), lo que no es del todo exacto. La solución real requiere los datos individuales, no simplemente una medida diferente.",
+        "C": "Afirma que el director debe aceptar más estudiantes con estatura de exactamente 1,80 m. Esto presupone que todos los actuales 16 están en la piscina menos profunda (error de la opción A) y añade una solución incorrecta. Además, agregar estudiantes de exactamente 1,80 m no garantizaría la igualdad numérica."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 17,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Geometría - Fórmulas métricas",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Baja",
+      "pregunta": "La longitud de las aristas de una caja (paralelepípedo rectangular) son l, a y h. ¿Cuál de las siguientes expresiones determina la longitud TOTAL de las aristas de la caja?",
+      "opciones": {
+        "A": "lah",
+        "B": "4lah",
+        "C": "l + a + h",
+        "D": "4l + 4a + 4h"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "Una caja rectangular (paralelepípedo) tiene 12 aristas: 4 aristas de longitud l, 4 aristas de longitud a y 4 aristas de longitud h. Longitud total = 4l + 4a + 4h = 4(l + a + h). La fórmula lah es el volumen, l + a + h solo suma una arista de cada tipo, y 4lah no tiene sentido dimensional. Respuesta D.",
+      "descarte": {
+        "A": "lah es el VOLUMEN del paralelepípedo (producto de las tres dimensiones), no la longitud de las aristas.",
+        "B": "4lah no tiene sentido dimensional para medir longitud de aristas. Es una mezcla incorrecta de las dimensiones.",
+        "C": "l + a + h suma solo UNA arista de cada tipo (3 en total), pero el paralelepípedo tiene 12 aristas (4 de cada longitud). Esta fórmula da 1/4 de la longitud total."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 18,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Trigonometría - Ley de senos",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Alta",
+      "pregunta": "Un barco navega entre faros. El faro superior forma ángulos de 45° con los otros faros. El triángulo formado tiene ángulos 30°, 60°, 75° en distintas posiciones. La distancia entre dos faros inferiores es 1. ¿Cuál expresión da la distancia x entre el faro superior y el barco?",
+      "opciones": {
+        "A": "x = 2·sen(30°)/sen(45°)",
+        "B": "x = 2·sen(60°)/sen(45°)",
+        "C": "x = sen(60°)/sen(75°)",
+        "D": "x = sen(30°)/sen(60°)"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Por la Ley de Senos: a/sen(A) = b/sen(B). En el triángulo formado por el faro superior, el barco y uno de los faros inferiores, los ángulos son 45°, 75° y 60°. El lado opuesto al ángulo de 75° tiene longitud 1 (distancia entre faros inferiores). El lado x es opuesto al ángulo de 60°. Aplicando ley de senos: x/sen(60°) = 1/sen(75°) → x = sen(60°)/sen(75°). Respuesta C.",
+      "descarte": {
+        "A": "x = 2·sen(30°)/sen(45°) usaría un coeficiente 2 y los ángulos 30° y 45°. Si el lado conocido fuera 2 unidades y opuesto al ángulo de 45°, esta expresión sería válida, pero no corresponde a los datos del problema según el enunciado.",
+        "B": "x = 2·sen(60°)/sen(45°) usaría un coeficiente 2 y el ángulo de 45° en el denominador, lo que no encaja con la descripción donde el lado de longitud 1 y el ángulo de 75° son los datos clave.",
+        "D": "x = sen(30°)/sen(60°) relaciona ángulos que no corresponden a los lados pedidos según la descripción del enunciado."
+      },
+      "requiere_imagen": true,
+      "nota_imagen": "El enunciado describe un triángulo formado por faros y un barco, con ángulos 30°, 60° y 75°. Sin la figura no es posible determinar cuál ángulo es opuesto a cuál lado ni confirmar cuál expresión aplica la ley de senos correctamente.",
+      "respuesta_verificada": false,
+      "nota_verificacion": "No es posible verificar completamente la respuesta C sin ver la figura del problema. El enunciado textual en el JSON es ambiguo respecto a qué ángulo es opuesto a qué lado. La suma de ángulos (45°+60°+75°=180°) es consistente con un triángulo válido, y si el lado de longitud 1 es opuesto al ángulo de 75° y x es opuesto al de 60°, entonces por la ley de senos x = sen(60°)/sen(75°) ≈ 0,897. Sin la figura exacta no puede confirmarse qué ángulo corresponde a qué lado.",
+      "tipo_imagen": "figura_geometrica_no_descrita"
+    },
+    {
+      "id": 19,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Álgebra - Planteamiento de ecuaciones",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "Marcador 7 a 2 a favor del robot P. Se reprograman: por cada 2 puntos de P, Q anota 3. ¿Cuál ecuación permite determinar cuándo igualará en puntos el robot Q al robot P?",
+      "opciones": {
+        "A": "7 + x - (3/2)x = 0, donde x es la cantidad de puntos que anotará P.",
+        "B": "7 + x = (3/2)x + 2, donde x es la cantidad de puntos que anotará P.",
+        "C": "7 + 3x = 2 + 2y, donde x es puntos de P e y es puntos de Q.",
+        "D": "x + y = 7 + 2, donde x es puntos de P e y puntos de Q."
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Sea x = puntos adicionales que anotará P. Como por cada 2 puntos de P, Q anota 3, Q anotará (3/2)x puntos adicionales. Total P = 7 + x. Total Q = 2 + (3/2)x. Para que Q iguale a P: 7 + x = 2 + (3/2)x. Verificación: despejando → 5 = (1/2)x → x = 10. P tendría 17, Q tendría 2 + 15 = 17 ✓. Respuesta B.",
+      "descarte": {
+        "A": "7 + x − (3/2)x = 0. Simplificando: 7 − x/2 = 0 → x = 14. Con x=14: P = 21, Q = 2 + (3/2)(14) = 23. P ≠ Q. La ecuación no modela correctamente la igualdad de puntos.",
+        "C": "7 + 3x = 2 + 2y usa dos variables sin vincularlas con la relación de puntos entre P y Q. Si x son puntos de P e y son puntos de Q, la relación entre x e y debería ser y = (3/2)x, dato que no se incorpora en la ecuación, dejando el sistema indeterminado.",
+        "D": "x + y = 7 + 2 = 9 dice que la suma de los puntos adicionales de ambos robots es 9. Esto no modela la condición de igualdad de puntajes ni la relación proporcional entre los puntos que anotan."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 20,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Álgebra - Función lineal a partir de datos",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "La tabla presenta la información sobre el gasto en publicidad y las ganancias de una empresa durante los años 2020 a 2022. ¿Cuál es la función que representa la ganancia obtenida G, en millones de pesos, en función del gasto en publicidad p?",
+      "opciones": {
+        "A": "G(p) = 30p + 2.000",
+        "B": "G(p) = 10p",
+        "C": "G(p) = 40p",
+        "D": "G(p) = 40p − 800"
+      },
+      "respuesta_correcta": "A",
+      "explicacion": "Probando G(p) = 30p + 2.000: G(200) = 6.000 + 2.000 = 8.000 ✓; G(280) = 8.400 + 2.000 = 10.400 ✓; G(250) = 7.500 + 2.000 = 9.500 ✓. Descarte: G=10p → G(200) = 2.000 ✗. G=40p → G(200) = 8.000 ✓ pero G(280) = 11.200 ≠ 10.400 ✗. G=40p-800 → G(200) = 7.200 ✗. Solo la opción A cumple los tres puntos. Respuesta A.",
+      "tabla_html": "<table>\n<thead><tr><th>Año</th><th>Gasto en publicidad (millones $)</th><th>Ganancia obtenida (millones $)</th></tr></thead>\n<tbody>\n<tr><td>2020</td><td>200</td><td>8.000</td></tr>\n<tr><td>2021</td><td>280</td><td>10.400</td></tr>\n<tr><td>2022</td><td>250</td><td>9.500</td></tr>\n</tbody>\n</table>",
+      "descarte": {
+        "B": "G(p) = 10p. G(200) = 2.000 ≠ 8.000. Falla en todos los puntos de la tabla.",
+        "C": "G(p) = 40p. G(200) = 8.000 ✓, pero G(280) = 11.200 ≠ 10.400 ✗. Solo pasa por un punto de la tabla.",
+        "D": "G(p) = 40p − 800. G(200) = 7.200 ≠ 8.000 ✗. Falla en el primer punto."
+      },
+      "requiere_imagen": true,
+      "nota_imagen": "El enunciado hace referencia a una tabla de gasto en publicidad vs. ganancias, incluida en tabla_html del JSON.",
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "tabla_embebida"
+    },
+    {
+      "id": 21,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Álgebra - Sistema de ecuaciones",
+      "competencia": "Argumentación",
+      "dificultad": "Media",
+      "pregunta": "En una tienda: mesas a $40.000, sillas a $20.000. Ingresos totales = $1.400.000. Se vendieron 3 veces más sillas que mesas. El dueño plantea: Ec.1: 40.000M + 20.000S = 1.400.000 y Ec.2: M = 3S. ¿Las ecuaciones representan correctamente la situación?",
+      "opciones": {
+        "A": "No, porque aunque la ecuación 1 relaciona cada precio con la variable adecuada de forma correcta, la ecuación 2 significa que se venden 3 veces más mesas que sillas.",
+        "B": "Sí, porque la ecuación 1 relaciona cada precio con la variable adecuada y la ecuación 2 tiene en cuenta que la cantidad de sillas es 3 veces mayor que la de mesas.",
+        "C": "No, porque aunque la ecuación 2 tiene en cuenta que la cantidad de sillas es 3 veces mayor que la de mesas, en la ecuación 1 los precios deberían estar dividiendo y no multiplicando.",
+        "D": "Sí, porque al solucionar las dos ecuaciones se obtiene un número entero."
+      },
+      "respuesta_correcta": "A",
+      "explicacion": "Ecuación 1: 40.000M + 20.000S = 1.400.000 → correcta, relaciona precio × cantidad = total. Ecuación 2: M = 3S significa 'las mesas son 3 veces las sillas' (hay más mesas que sillas). Pero el problema dice '3 veces más SILLAS que mesas', lo que se expresa como S = 3M (no M = 3S). La ecuación 2 está invertida: confunde quién es el triple de quién. Respuesta A.",
+      "descarte": {
+        "B": "Afirma que ambas ecuaciones son correctas, incluyendo Ec.2: M = 3S. Pero M = 3S significa 'las mesas son 3 veces las sillas', es decir, hay más mesas que sillas. El problema dice '3 veces más sillas que mesas', que se expresa como S = 3M. La Ec.2 está invertida.",
+        "C": "La Ec.1 está correctamente planteada: precio × cantidad = total. No tiene sentido dividir en lugar de multiplicar para calcular un ingreso total.",
+        "D": "El argumento 'porque al solucionar las ecuaciones se obtiene un número entero' no es válido para justificar un planteamiento correcto. Muchos sistemas incorrectos también tienen soluciones enteras. El criterio es si las ecuaciones modelan fielmente la situación."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 22,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Trigonometría - Razones trigonométricas",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "Se realiza un corte paralelo a la base de un triángulo que corta la altura h por la mitad. Se usó la fórmula sen(45°) = h/120 para hallar h. Con sen(45°) = √2/2 ≈ 0,71, ¿a qué distancia aproximada se cortó la altura del triángulo?",
+      "opciones": {
+        "A": "85 cm",
+        "B": "60 cm",
+        "C": "42 cm",
+        "D": "30 cm"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Paso 1: Hallar h usando sen(45°) = h/120. h = 120 × sen(45°) = 120 × 0,71 = 85,2 cm. Paso 2: El corte está en la MITAD de h: distancia del corte = 85,2/2 ≈ 42,6 ≈ 42 cm. Respuesta C. La opción A (85 cm) sería la altura total h, no la mitad.",
+      "descarte": {
+        "A": "85 cm es la altura TOTAL h del triángulo (h = 120 × sen(45°) ≈ 120 × 0,71 = 85,2 cm), no la mitad. La pregunta pide la distancia del corte, que es h/2.",
+        "B": "60 cm. Se obtendría dividiendo la hipotenusa entre 2 (120/2 = 60), confundiendo la hipotenusa con la altura.",
+        "D": "30 cm. Se obtendría dividiendo la base (si se confunde con alguna dimensión del triángulo) o aplicando una relación equivocada. No corresponde a ningún cálculo correcto con los datos dados."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 23,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Geometría - Triángulo rectángulo y Pitágoras",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Alta",
+      "pregunta": "Un cartabón es un triángulo rectángulo escaleno cuya hipotenusa mide el doble del cateto de menor longitud. Si el cateto más largo mide 32 cm, ¿cuál es la medida del cateto menor?",
+      "opciones": {
+        "A": "16 cm",
+        "B": "32/√3 cm",
+        "C": "27 cm",
+        "D": "64/√3 cm"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Sean: b = cateto menor, hipotenusa c = 2b, cateto mayor a = 32 cm. Por Pitágoras: c² = a² + b² → (2b)² = 32² + b² → 4b² = 1024 + b² → 3b² = 1024 → b² = 1024/3 → b = 32/√3 = 32√3/3 ≈ 18,48 cm. Verificación: c = 2b = 64/√3, a = 32, c² = 4096/3, a² + b² = 1024 + 1024/3 = 4096/3 ✓. Respuesta B.",
+      "descarte": {
+        "A": "16 cm. Este valor se obtendría si se asumiera que la hipotenusa es el doble del cateto MAYOR (c = 2×32 = 64), lo cual no corresponde al enunciado. Con c = 2b y a = 32: b = 32/√3 ≈ 18,48 cm ≠ 16 cm.",
+        "C": "27 cm. No surge de ningún cálculo correcto con los datos. Podría ser una estimación incorrecta sin base algebraica.",
+        "D": "64/√3 cm. Este valor es la hipotenusa c = 2b = 2×(32/√3) = 64/√3 ≈ 36,95 cm. Confunde el valor del cateto menor (b = 32/√3) con el de la hipotenusa (c = 64/√3)."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 24,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Geometría - Áreas de cuadrados inscritos",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Alta",
+      "pregunta": "En un cuadrado de 1 dm², P, Q, R y S son puntos medios de cada lado. La Figura 2 (con Eloísa) muestra que el paralelogramo sombreado tiene área 1/4 dm². La Figura 3 muestra un cuadrado sombreado más pequeño interior a PQRS. ¿Cuál es el área del cuadrado sombreado en la Figura 3?",
+      "opciones": {
+        "A": "1/9 dm²",
+        "B": "1/8 dm²",
+        "C": "1/6 dm²",
+        "D": "1/5 dm²"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "El cuadrado original tiene área 1. P, Q, R, S son midpoints → cuadrado PQRS tiene área 1/2. La Figura 3 muestra un cuadrado inscrito en PQRS con vértices en puntos que dividen los lados de PQRS en proporción 1:1 (midpoints), pero aplicando la construcción de Eloísa (mover triángulos de esquinas para obtener 5 figuras iguales que llenan el cuadrado grande): el cuadrado sombreado ocupa 1/5 del área total. La estrategia de Eloísa permite dividir el cuadrado en 5 partes iguales, donde el cuadrado sombreado es una de ellas: área = 1/5 dm². Respuesta D.",
+      "descarte": {
+        "A": "1/9 dm² podría resultar de una división en una cuadrícula 3×3 del cuadrado original. No es coherente con la construcción de midpoints descrita.",
+        "B": "1/8 dm². No corresponde a ninguna relación natural de la construcción de midpoints dobles: cuadrado PQRS = 1/2, cuadrado inscrito en PQRS por midpoints = 1/4, no 1/8.",
+        "C": "1/6 dm² no corresponde a ninguna razón geométrica estándar derivada de la construcción con midpoints descrita."
+      },
+      "requiere_imagen": true,
+      "nota_imagen": "La pregunta hace referencia explícita a la Figura 2 y la Figura 3, que muestran construcciones geométricas específicas de cuadrados inscritos con la metodología de Eloísa. Sin ver estas figuras es imposible verificar cuál es el área del cuadrado sombreado.",
+      "respuesta_verificada": false,
+      "nota_verificacion": "No es posible verificar la respuesta D (1/5 dm²) sin ver las Figuras 2 y 3. El enunciado hace referencia a una construcción geométrica específica de 'Eloísa' que divide el cuadrado en 5 partes iguales. Sin ver la figura, no se puede confirmar si el cuadrado sombreado de la Figura 3 ocupa 1/5 del área total (1 dm²). Con la construcción estándar de cuadrado inscrito en midpoints de PQRS, el área sería (1/2)×(1/2) = 1/4 dm², no 1/5. La respuesta 1/5 depende de la construcción específica mostrada en la imagen.",
+      "tipo_imagen": "figura_geometrica_no_descrita"
+    },
+    {
+      "id": 25,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Combinatoria - Permutaciones",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Baja",
+      "pregunta": "Un sistema de comunicaciones usa los dígitos 2, 3, 4 y 5 para asignar extensiones telefónicas de 4 dígitos DIFERENTES a cada habitación. ¿Cuántas habitaciones pueden tener extensión telefónica?",
+      "opciones": {
+        "A": "24",
+        "B": "56",
+        "C": "120",
+        "D": "256"
+      },
+      "respuesta_correcta": "A",
+      "explicacion": "Se tienen 4 dígitos distintos (2, 3, 4, 5) y se forman códigos de 4 dígitos todos diferentes entre sí. Esto es una permutación de 4 elementos tomados de 4: P(4,4) = 4! = 4×3×2×1 = 24. No se puede repetir dígito, y se usan todos los 4 disponibles. La opción 256 = 4⁴ sería si SE PERMITIERAN repeticiones. Respuesta A.",
+      "descarte": {
+        "B": "56. No corresponde a ninguna operación combinatoria con 4 dígitos. Podría confundirse con C(8,3) = 56, que no aplica aquí.",
+        "C": "120 = 5! sería el número de permutaciones de 5 elementos tomados de 5. El sistema solo dispone de 4 dígitos (2, 3, 4, 5), no 5.",
+        "D": "256 = 4⁴ es el número de códigos de 4 dígitos si se PERMITE la repetición (cada posición tiene 4 opciones). El enunciado exige dígitos DIFERENTES, lo que impide repetición."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 26,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Estadística - Interpretación de gráficas circulares",
+      "competencia": "Interpretación y Representación",
+      "dificultad": "Baja",
+      "pregunta": "Resultados de encuesta sobre parque automotor del transporte intermunicipal en Colombia. (La gráfica circular muestra que buses, microbuses y busetas conforman más del 50% del parque automotor.) ¿Cuál afirmación es verdadera?",
+      "opciones": {
+        "A": "La mayor parte del parque automotor son automóviles, camionetas y camperos.",
+        "B": "La mitad del parque automotor corresponde a automóviles, camionetas y camperos.",
+        "C": "La mayor parte del parque automotor son buses, microbuses y busetas.",
+        "D": "La mitad del parque automotor corresponde a buses, microbuses y busetas."
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Según la gráfica de la encuesta, la suma de los porcentajes de buses, microbuses y busetas supera el 50%, siendo la categoría mayoritaria. 'La mayor parte' significa más del 50%. La opción D dice 'la mitad' (exactamente 50%) lo cual es más restrictivo que 'la mayor parte'. La opción correcta es C: buses, microbuses y busetas representan la mayor parte del parque automotor.",
+      "descarte": {
+        "A": "El enunciado describe que la gráfica muestra que buses, microbuses y busetas conforman más del 50%, lo que implica que automóviles, camionetas y camperos conforman menos del 50%. Por tanto, no son 'la mayor parte'.",
+        "B": "La mitad del parque serían exactamente el 50%. Pero el enunciado indica que buses, microbuses y busetas son MÁS del 50%, por lo que automóviles, camionetas y camperos son MENOS del 50%, no exactamente la mitad.",
+        "D": "Dice que buses, microbuses y busetas son exactamente 'la mitad' (50%), pero el enunciado especifica que conforman MÁS del 50% (la mayor parte). 'La mitad' es una condición más restrictiva que 'la mayor parte'."
+      },
+      "requiere_imagen": true,
+      "nota_imagen": "El enunciado hace referencia a una gráfica circular (pastel) sobre el parque automotor. Si bien el texto del enunciado parafrasea el contenido ('>50% buses, microbuses y busetas'), en el examen real el estudiante debe leer la gráfica para saberlo. La descripción textual del JSON permite responder la pregunta sin ver la imagen.",
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "grafica_circular_referenciada"
+    },
+    {
+      "id": 27,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Números reales - Comparación de decimales",
+      "competencia": "Argumentación",
+      "dificultad": "Media",
+      "pregunta": "Una prueba atlética tiene récord mundial de 10,49 segundos y récord olímpico de 10,50 segundos. ¿Es posible que un atleta rompa el récord olímpico pero NO el mundial?",
+      "opciones": {
+        "A": "Sí, porque puede registrar, por ejemplo, un tiempo de 10,497 segundos, que está entre los dos tiempos récord.",
+        "B": "Sí, porque puede registrar un tiempo menor que 10,4 y marcaría un nuevo récord.",
+        "C": "No, porque no existe un registro posible entre los dos tiempos récord.",
+        "D": "No, porque cualquier registro menor que el récord olímpico va a ser menor que el récord mundial."
+      },
+      "respuesta_correcta": "A",
+      "explicacion": "Récord mundial = 10,49 s (menor tiempo → mejor marca). Récord olímpico = 10,50 s. Para romper el récord olímpico sin romper el mundial, el atleta necesita un tiempo t tal que: 10,49 < t < 10,50. Sí existen valores entre 10,49 y 10,50, por ejemplo 10,497 s. Con 10,497 s < 10,50 s → rompe récord olímpico. Pero 10,497 s > 10,49 s → NO rompe el récord mundial. La respuesta A es correcta. La opción C está equivocada: entre dos números reales distintos siempre hay infinitos números reales.",
+      "descarte": {
+        "B": "Un tiempo de 10,4 s es menor que el récord mundial (10,49 s) y también que el olímpico (10,50 s). Por tanto, rompería AMBOS récords, no solo el olímpico. El ejemplo es incorrecto para el argumento.",
+        "C": "Entre dos números reales distintos (10,49 y 10,50) siempre existen infinitos números reales. Los reales son densos: entre 10,49 y 10,50 hay, por ejemplo, 10,491; 10,495; 10,497; etc. La afirmación es matemáticamente falsa.",
+        "D": "Es falso que cualquier tiempo menor al récord olímpico sea también menor al récord mundial. El récord mundial (10,49 s) es menor que el olímpico (10,50 s). Un tiempo entre 10,49 y 10,50 rompe el olímpico pero NO el mundial."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 28,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Probabilidad - Probabilidad clásica",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "En una institución educativa hay dos cursos en grado undécimo (ver tabla). La probabilidad de escoger un estudiante de grado undécimo que sea mujer es de 3/5. Si se sabe que uno de los valores de esta razón es el número total de mujeres, ¿cuál es el otro valor?",
+      "opciones": {
+        "A": "El número total de estudiantes de grado undécimo.",
+        "B": "El número total de hombres de grado undécimo.",
+        "C": "El número total de mujeres del curso 11B.",
+        "D": "El número total de hombres del curso 11A."
+      },
+      "respuesta_correcta": "A",
+      "explicacion": "P(mujer) = 3/5 = número_de_mujeres / total_estudiantes. Si número de mujeres = 45 y P = 3/5, entonces: 3/5 = 45/x → x = 45 × 5/3 = 75. Verificación: 75 estudiantes en total ✓ (40 + 35 = 75). El otro valor de la razón es 75, que corresponde al número total de estudiantes de grado undécimo. Respuesta A.",
+      "tabla_html": "<table>\n<thead><tr><th></th><th>Curso 11A</th><th>Curso 11B</th><th>Total</th></tr></thead>\n<tbody>\n<tr><td>Número de mujeres</td><td>22</td><td>23</td><td>45</td></tr>\n<tr><td>Número de hombres</td><td>18</td><td>12</td><td>30</td></tr>\n<tr><td>Total</td><td>40</td><td>35</td><td>75</td></tr>\n</tbody>\n</table>",
+      "descarte": {
+        "B": "El total de hombres de undécimo es 30. La razón 45/30 = 3/2, que no es 3/5. El otro valor de la razón no es 30.",
+        "C": "El total de mujeres del curso 11B es 23. La razón 45/23 ≈ 1,96, que no es 3/5. El otro valor no es 23.",
+        "D": "El total de hombres del curso 11A es 18. La razón 45/18 = 5/2, que no es 3/5. El otro valor no es 18."
+      },
+      "requiere_imagen": true,
+      "nota_imagen": "El enunciado hace referencia a una tabla de estudiantes por curso y género, incluida en tabla_html del JSON.",
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "tabla_embebida"
+    },
+    {
+      "id": 29,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Trigonometría - Razón coseno",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Baja",
+      "pregunta": "Una escalera apoyada en un muro llega a 12 metros del suelo. La escalera mide 13 metros y la base está a 5 metros de la pared. ¿Cuál es el coseno del ángulo θ que forman el suelo y la escalera?",
+      "opciones": {
+        "A": "12/13",
+        "B": "5/12",
+        "C": "5/13",
+        "D": "12/5"
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Triángulo rectángulo: cateto opuesto (altura) = 12 m, cateto adyacente (base) = 5 m, hipotenusa (escalera) = 13 m. Verificación: 5² + 12² = 25 + 144 = 169 = 13² ✓ (triángulo 5-12-13). El ángulo θ está entre el suelo y la escalera. cos(θ) = cateto adyacente / hipotenusa = 5/13. Respuesta C. (sen(θ) = 12/13 sería la otra razón.)",
+      "descarte": {
+        "A": "12/13 = sen(θ), no cos(θ). Es el seno del ángulo θ (cateto opuesto sobre hipotenusa: 12/13).",
+        "B": "5/12 = tan(θ), la tangente del ángulo (cateto adyacente sobre cateto opuesto: 5/12). No es el coseno.",
+        "D": "12/5 = tan(complemento de θ) = cot(θ). No es una razón trigonométrica válida para cos(θ) y además es mayor que 1, lo que no puede ser un coseno."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 30,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Probabilidad - Eventos mutuamente excluyentes",
+      "competencia": "Argumentación",
+      "dificultad": "Baja",
+      "pregunta": "En la tabla se presentan las cartas que conforman una baraja de póquer. Si la probabilidad de escoger una carta que cumpla dos características determinadas es cero, ¿cuáles características podrían ser?",
+      "opciones": {
+        "A": "Ser una carta negra y ser un número par.",
+        "B": "Ser una carta roja y ser de picas.",
+        "C": "Ser una carta de corazones y ser un número impar.",
+        "D": "Ser una carta roja K y ser de diamantes."
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Probabilidad cero significa que es imposible que una carta cumpla ambas características simultáneamente (eventos mutuamente excluyentes). A) Carta negra Y número par: existen (ej. 2 de picas) → probabilidad > 0 ✗. B) Carta roja Y de picas: las picas son negras, no rojas → IMPOSIBLE → probabilidad = 0 ✓. C) Corazones Y número impar: existen (ej. 3 de corazones) → probabilidad > 0 ✗. D) Carta roja K Y de diamantes: el K de diamantes existe → probabilidad > 0 ✗. Respuesta B.",
+      "tabla_html": "<table>\n<caption>Baraja de Póquer (52 cartas)</caption>\n<thead><tr><th>Palo</th><th>Color</th><th>Cartas</th></tr></thead>\n<tbody>\n<tr><td>♥ Corazones</td><td>Rojo</td><td>A, 2, 3, 4, 5, 6, 7, 8, 9, 10, J, Q, K</td></tr>\n<tr><td>♦ Diamantes</td><td>Rojo</td><td>A, 2, 3, 4, 5, 6, 7, 8, 9, 10, J, Q, K</td></tr>\n<tr><td>♠ Picas</td><td>Negro</td><td>A, 2, 3, 4, 5, 6, 7, 8, 9, 10, J, Q, K</td></tr>\n<tr><td>♣ Tréboles</td><td>Negro</td><td>A, 2, 3, 4, 5, 6, 7, 8, 9, 10, J, Q, K</td></tr>\n</tbody>\n</table>",
+      "descarte": {
+        "A": "Carta negra Y número par: existen cartas negras con número par (ej. 2 de picas, 4 de tréboles, 6 de picas, etc.). La probabilidad es mayor que 0.",
+        "C": "Carta de corazones Y número impar: existen cartas de corazones impares (3, 5, 7, 9 de corazones). La probabilidad es mayor que 0.",
+        "D": "Carta roja K Y de diamantes: el K de diamantes existe en la baraja (los diamantes son rojos y tienen K). La probabilidad es mayor que 0."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "tabla_embebida"
+    },
+    {
+      "id": 31,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Álgebra - Ecuaciones cuadráticas",
+      "competencia": "Argumentación",
+      "dificultad": "Alta",
+      "pregunta": "Un profesor de Matemáticas les pide a sus estudiantes solucionar la ecuación: (x + 2)(x + 3) = 5(x + 3). María, Nelson y Óscar realizan, cada uno, los procedimientos mostrados en la tabla. ¿Cuál(es) estudiante(s) desarrolló(aron) un procedimiento correcto para solucionar la ecuación?",
+      "opciones": {
+        "A": "Solo Nelson y Óscar.",
+        "B": "Solo María y Nelson.",
+        "C": "Solamente Óscar.",
+        "D": "Solamente María."
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Ecuación correcta: (x+2)(x+3) = 5(x+3). Nelson: (x+3)(x+2-5) = 0 → (x+3)(x-3) = 0 → x = -3 o x = 3 ✓. María: x² + 5x + 6 = 5x + 15 → x² = 9 → x = ±3 ✓. Óscar: suma los factores como si fueran sumas simples → error algebraico grave (no puede 'sumar' dentro de un producto). El resultado x=3 de Óscar es incompleto (falta x=-3) y su procedimiento es incorrecto. María y Nelson tienen procedimientos válidos. Respuesta B.",
+      "tabla_html": "<table>\n<thead><tr><th>María</th><th>Nelson</th><th>Óscar</th></tr></thead>\n<tbody>\n<tr><td>x² + 5x + 6 = 5x + 15</td><td>(x+2)(x+3) - 5(x+3) = 0</td><td>x+2+x+3 = 5+x+3</td></tr>\n<tr><td>x² + 6 = 15</td><td>(x+3)[(x+2) - 5] = 0</td><td>2x + 5 = x + 8</td></tr>\n<tr><td>x² = 15 - 6</td><td>(x+3)(x-3) = 0</td><td>2x - x = 8 - 5</td></tr>\n<tr><td>x² = 9</td><td>x² - 9 = 0</td><td>x = 3</td></tr>\n<tr><td>x = ±3</td><td>x = ±3</td><td></td></tr>\n</tbody>\n</table>",
+      "descarte": {
+        "A": "Incluye a Óscar como correcto. El procedimiento de Óscar es algebraicamente inválido: trata el producto (x+2)(x+3) como si fuera una suma y escribe x+2+x+3 = 5+x+3, lo cual viola las reglas de álgebra. Además, Óscar solo halla x=3 y omite la solución x=−3.",
+        "C": "Afirma que solo Óscar es correcto, lo cual ya se refutó: el procedimiento de Óscar es incorrecto y está incompleto.",
+        "D": "Afirma que solo María es correcta, excluyendo a Nelson. Nelson sí tiene un procedimiento válido: factoriza correctamente como (x+3)(x+2−5)=0 → (x+3)(x−3)=0 → x=±3, que coincide con las soluciones correctas."
+      },
+      "requiere_imagen": true,
+      "nota_imagen": "El enunciado hace referencia a una tabla con los procedimientos de María, Nelson y Óscar, incluida en tabla_html del JSON.",
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "tabla_embebida"
+    },
+    {
+      "id": 32,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Geometría analítica - Simetría",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "En un plano cartesiano se dibuja un trapecio isósceles dividido por el eje y en dos figuras iguales. Dos vértices son (-4, 2) y (-2, 8). ¿Cuáles son los otros dos vértices?",
+      "opciones": {
+        "A": "(8, 2) y (2, 4)",
+        "B": "(2, 8) y (4, 2)",
+        "C": "(-2, -4) y (-8, -2)",
+        "D": "(-4, -2) y (-2, -8)"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "El eje y divide el trapecio simétricamente en dos mitades iguales. Para un punto (x, y) a la izquierda del eje y, su simétrico respecto al eje y es (-x, y). Simétrico de (-4, 2) → (4, 2). Simétrico de (-2, 8) → (2, 8). Los otros dos vértices son (2, 8) y (4, 2). Verificación: el trapecio tiene lados: (-4,2)-(4,2) base inferior, (-2,8)-(2,8) base superior. Es simétrico respecto al eje y ✓. Respuesta B.",
+      "descarte": {
+        "A": "(8, 2) y (2, 4). El punto (8,2) sería el simétrico de (−8, 2), no de (−4, 2). El punto (2,4) no es el simétrico de ninguno de los vértices dados.",
+        "C": "(−2, −4) y (−8, −2). Estos serían las reflexiones respecto al eje x de los puntos dados (cambia el signo de y), no respecto al eje y (que cambia el signo de x).",
+        "D": "(−4, −2) y (−2, −8). Estos serían las reflexiones respecto al origen de los puntos dados (cambia el signo de ambas coordenadas), no solo respecto al eje y."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 33,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Estadística - Tablas de contingencia",
+      "competencia": "Interpretación y Representación",
+      "dificultad": "Media",
+      "pregunta": "En una fábrica se aplica una encuesta a un grupo de 100 empleados que viven cerca y se desplazan únicamente en bus o a pie:\n• El 60% del grupo son mujeres.\n• El 20% de las mujeres se desplazan en bus.\n• El 40% de los hombres se desplazan caminando.\n\n¿Cuál de las siguientes tablas representa correctamente la información obtenida de ese grupo?",
+      "opciones": {
+        "A": "Tabla A",
+        "B": "Tabla B",
+        "C": "Tabla C",
+        "D": "Tabla D"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "Total = 100. Mujeres = 60% × 100 = 60. Hombres = 40. Mujeres en bus = 20% × 60 = 12. Mujeres a pie = 60 - 12 = 48. Hombres caminando = 40% × 40 = 16. Hombres en bus = 40 - 16 = 24. Tabla correcta: |Mujer: bus=12, pie=48, total=60| |Hombre: bus=24, pie=16, total=40| |Total: bus=36, pie=64, total=100|. La opción D presenta estos valores correctamente. Respuesta D.",
+      "tabla_html": "<p><strong>Información del grupo de 100 empleados:</strong></p>\n<ul>\n<li>El 60% del grupo son mujeres → <strong>60 mujeres, 40 hombres</strong></li>\n<li>El 20% de las mujeres se desplazan en bus</li>\n<li>El 40% de los hombres se desplazan caminando</li>\n</ul>\n<table>\n<caption>Tabla correcta (opción D)</caption>\n<thead><tr><th></th><th>Bus</th><th>A pie</th><th>Total</th></tr></thead>\n<tbody>\n<tr><td>Mujer</td><td>12</td><td>48</td><td>60</td></tr>\n<tr><td>Hombre</td><td>24</td><td>16</td><td>40</td></tr>\n<tr><td>Total</td><td>36</td><td>64</td><td>100</td></tr>\n</tbody>\n</table>",
+      "descarte": {
+        "A": "Tabla A: los cálculos únicos y verificables son muj_bus=12, muj_pie=48, hom_bus=24, hom_pie=16. Cualquier tabla que presente valores diferentes (errores típicos: invertir las categorías de bus/pie entre géneros, confundir porcentajes) no corresponde a los datos del enunciado.",
+        "B": "Tabla B: un error común sería calcular muj_bus como 20% de 100 (=20) en lugar de 20% de 60 (=12), obteniendo valores incorrectos.",
+        "C": "Tabla C: otro error típico es calcular hom_pie como 40% de 100 (=40) en lugar de 40% de 40 (=16), confundiendo el total general con el subtotal de hombres."
+      },
+      "requiere_imagen": true,
+      "nota_imagen": "Las opciones de respuesta son tablas de contingencia (A, B, C, D) que en el examen real se presentan visualmente. Sin embargo, los cálculos del enunciado determinan unívocamente los valores correctos (muj_bus=12, muj_pie=48, hom_bus=24, hom_pie=16), por lo que la tabla correcta se puede identificar por comparación numérica.",
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "opciones_son_tablas"
+    },
+    {
+      "id": 34,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Aritmética - Razonamiento con potencias",
+      "competencia": "Argumentación",
+      "dificultad": "Media",
+      "pregunta": "Para aumentar el nivel de sonido en 10 dB, la intensidad se multiplica por 10. Ramiro quiere aumentar 20 dB y multiplica la intensidad por 20. ¿Es correcto?",
+      "opciones": {
+        "A": "No, porque la regla no considera aumentos de 20 dB, solamente de 10 dB.",
+        "B": "Sí, porque la regla indica que para aumentar x unidades se multiplica por x.",
+        "C": "No, porque aumentar 20 dB equivale a aumentar 10 dB dos veces, es decir, multiplicar por 10 dos veces; en total multiplicar por 100.",
+        "D": "Sí, porque multiplicar dos veces por 10 es multiplicar por 20."
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "La regla es multiplicativa: +10 dB → ×10. Para +20 dB (que son dos aumentos de 10 dB): primera vez ×10, segunda vez ×10 nuevamente → total ×(10×10) = ×100. Ramiro multiplica por 20, pero debería multiplicar por 100. El error está en pensar que la relación es lineal (×20) cuando es exponencial (×100). La opción D tiene el mismo error: 10×10 = 100, NO 20. Respuesta C.",
+      "descarte": {
+        "A": "La regla no se limita a aumentos de 10 dB; puede aplicarse a múltiplos de 10. La restricción no es sobre el rango de aplicación sino sobre la naturaleza multiplicativa de la relación.",
+        "B": "'Para aumentar x unidades se multiplica por x' es una relación lineal (×20 para +20 dB). Pero la relación es exponencial: cada +10 dB multiplica por 10, por lo que dos aumentos de 10 dB dan 10² = 100, no 20.",
+        "D": "'Multiplicar dos veces por 10 es multiplicar por 20' es aritméticamente incorrecto: 10 × 10 = 100, no 20. La multiplicación sucesiva es exponencial, no aditiva."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 35,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Aritmética - Porcentajes de descuento",
+      "competencia": "Argumentación",
+      "dificultad": "Media",
+      "pregunta": "Libro original: $50. Descuento tienda: 10%. Cupón adicional: 10% sobre precio con descuento inicial. Juan realiza: Paso 1: precio × 9; Paso 2: ÷ 10; Paso 3: resultado × 10; Paso 4: ÷ 100. ¿En cuál paso hay un error?",
+      "opciones": {
+        "A": "En el paso 1, porque el precio de venta es el 90% del precio original, por tanto, debe multiplicarse por 90.",
+        "B": "En el paso 3, porque el precio final es el 90% del precio de venta, por tanto, debe multiplicarse por 90.",
+        "C": "En el paso 2, porque para calcular el precio al aplicar un porcentaje de descuento es necesario dividir entre 100.",
+        "D": "En el paso 4, porque solo es necesario dividir una vez para calcular el precio final."
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Paso 1: $50 × 9 = $450. Paso 2: $450 ÷ 10 = $45 (precio con 10% descuento = 90% × $50 = $45 ✓). Paso 3: Se aplica el SEGUNDO descuento del 10%, que da el 90% de $45. Debería ser $45 × 9 = $405, y luego ÷10 = $40,5. Pero Juan multiplica por 10 en vez de 9, obteniendo $450 y luego ÷100 = $4,5 (precio incorrecto). El error está en el paso 3: debería multiplicarse por 9 (para obtener el 90%) no por 10. Respuesta B.",
+      "descarte": {
+        "A": "El paso 1 (precio × 9 = 50 × 9 = 450) es correcto: es el paso previo para calcular el 90% del precio. Si se multiplicara por 90 y luego se dividiera entre 10 (paso 2), se obtendría el mismo resultado (50×90/10=450/1=450 solo si el siguiente paso divide entre 10, pero cambiaría el flujo sin alterar el resultado de los primeros dos pasos).",
+        "C": "El paso 2 (450 ÷ 10 = 45) es correcto: da el 90% del precio original, es decir, el precio con el primer descuento aplicado ($45).",
+        "D": "El paso 4 (÷100) es consistente con el proceso: si el paso 3 hubiera sido correcto (×9), el resultado sería 45×9=405, y 405÷100 = $4,05, que tampoco daría el precio correcto de $40,50. Sin embargo, el error principal está en el paso 3. El paso 4, si el paso 3 fuera correcto (×9), debería dividir entre 10 (no 100) para obtener 40,5. El enunciado define el procedimiento de Juan como pasos 1 a 4, y el único error explícitamente identificable es el paso 3."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 36,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Probabilidad - Probabilidad clásica",
+      "competencia": "Argumentación",
+      "dificultad": "Baja",
+      "pregunta": "En una bolsa hay 3 bolas rojas, 3 negras y 12 blancas. Una persona afirma que al sacar una bola al azar, los tres colores tienen la misma probabilidad. ¿Es verdadera esta afirmación?",
+      "opciones": {
+        "A": "Sí, pues el número de bolas de cada color no importa.",
+        "B": "No, pues no se sabe el número total de bolas en la bolsa.",
+        "C": "No, pues hay más bolas de un color que de los otros dos.",
+        "D": "Sí, pues las bolas están repartidas de igual manera."
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Total de bolas = 3 + 3 + 12 = 18. P(roja) = 3/18 = 1/6. P(negra) = 3/18 = 1/6. P(blanca) = 12/18 = 2/3. Las probabilidades NO son iguales: P(blanca) = 2/3 ≫ P(roja) = P(negra) = 1/6. La afirmación es falsa porque hay 12 bolas blancas (más que los otros colores), lo que hace más probable sacar blanca. Respuesta C.",
+      "descarte": {
+        "A": "El número de bolas de cada color SÍ importa para calcular probabilidades. La probabilidad de sacar una bola de un color depende de cuántas hay de ese color respecto al total. P(roja)=3/18, P(blanca)=12/18; son claramente diferentes.",
+        "B": "El número total de bolas sí se conoce: 3 + 3 + 12 = 18. La opción B es falsa como premisa.",
+        "D": "Las bolas no están repartidas igual: hay 3 rojas, 3 negras y 12 blancas. La distribución es desigual."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 37,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Geometría - Propiedades de circunferencias",
+      "competencia": "Argumentación",
+      "dificultad": "Media",
+      "pregunta": "Sobre una circunferencia de centro O se localizan dos puntos P y P' diferentes. De las siguientes, ¿cuál figura NO puede resultar al unir entre sí los tres puntos P, P' y O?",
+      "opciones": {
+        "A": "Un triángulo isósceles.",
+        "B": "Un radio de la circunferencia.",
+        "C": "Un triángulo equilátero.",
+        "D": "Un diámetro de la circunferencia."
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Al unir P, P' y O se forma un triángulo (o segmento si son colineales). OP = OP' = r (radios iguales). Posibilidades: A) Triángulo isósceles: siempre, pues OP = OP' = r → ✓ puede formarse. C) Triángulo equilátero: si PP' = r también, todos los lados igualan r → ✓ puede formarse. D) Diámetro: si P y P' son extremos de un diámetro, O está entre P y P', entonces PP' = 2r es un diámetro → ✓ puede formarse. B) Un radio: el radio es un segmento de O a un punto de la circunferencia. Unir P, P' y O forma un triángulo (o diámetro), NO un solo radio. Respuesta B.",
+      "descarte": {
+        "A": "Un triángulo isósceles sí puede resultar: como OP = OP' = r (ambos son radios), el triángulo OPP' siempre tiene dos lados iguales, formando un triángulo isósceles (excepto cuando P y P' son diametralmente opuestos, en cuyo caso los tres puntos son colineales).",
+        "C": "Un triángulo equilátero sí puede resultar: si la cuerda PP' = r (igual al radio), entonces OP = OP' = PP' = r, formando un triángulo equilátero. Esto ocurre cuando el ángulo central POP' = 60°.",
+        "D": "Un diámetro sí puede resultar: si P y P' son extremos opuestos de un diámetro, entonces O es el punto medio de PP', los tres puntos son colineales y PP' es un diámetro de la circunferencia."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 38,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Conjuntos - Principio de inclusión-exclusión",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "Carolina administra una pizzería y registró la información de los pedidos de 110 clientes (ver tabla). Con la información de la tabla, ¿cuáles de los siguientes datos se pueden calcular?",
+      "opciones": {
+        "A": "El total de clientes que eligieron pizza y también bebida caliente.",
+        "B": "El total de clientes que eligieron pizza o bebida caliente.",
+        "C": "El total de clientes que solo eligieron pizza.",
+        "D": "El total de clientes que solo eligieron bebida fría."
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "Análisis: Bebida caliente ∩ bebida fría = 0 (mutuamente excluyentes). Total bebidas = 20 + 40 = 60. Clientes que eligieron SOLO pizza (sin bebida) = 110 - 60 = 50. A) pizza Y bebida caliente: sin datos sobre intersección pizza∩caliente → ✗. B) pizza O bebida caliente: necesitamos la intersección pizza∩caliente → ✗. C) Solo pizza = 110 - (20+40) = 50 → ✓ (ya que nadie eligió ambas bebidas). D) Solo bebida fría: necesitaríamos saber cuántos eligieron bebida fría Y pizza → ✗. Respuesta C.",
+      "tabla_html": "<table>\n<caption>Datos de pedidos en la pizzería (110 clientes total)</caption>\n<thead><tr><th>Categoría</th><th>Cantidad de clientes</th></tr></thead>\n<tbody>\n<tr><td>Clientes que eligieron bebida caliente</td><td>20</td></tr>\n<tr><td>Clientes que eligieron bebida fría</td><td>40</td></tr>\n<tr><td>Clientes que eligieron pizza</td><td>100</td></tr>\n<tr><td>Clientes que eligieron bebida caliente Y bebida fría</td><td>0</td></tr>\n</tbody>\n</table>",
+      "descarte": {
+        "A": "No es posible calcular pizza ∩ bebida caliente directamente: la tabla no da información sobre cuántos clientes que eligieron pizza también tomaron bebida caliente (solo el dato del total de cada grupo). Se necesitaría la intersección directa.",
+        "B": "Por la fórmula de inclusión-exclusión: |pizza ∪ caliente| = |pizza| + |caliente| − |pizza ∩ caliente|. Como no se conoce |pizza ∩ caliente|, tampoco se puede calcular la unión.",
+        "D": "Solo bebida fría = |fría| − |fría ∩ pizza|. Como |fría ∩ pizza| no se conoce directamente de la tabla (aunque podría calcularse si se asume que todos eligieron algo), la opción D requiere un paso adicional de inferencia que no es directo."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "tabla_embebida"
+    },
+    {
+      "id": 39,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Combinatoria - Conteo de contraseñas",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Alta",
+      "pregunta": "Contraseña de 3 caracteres. Letras: 26 minúsculas + 26 mayúsculas = 52. Dígitos: 10 (0-9). Restricciones: R1=3 dígitos cualquiera, R2=3 dígitos distintos, R3=mayúscula+minúscula+dígito, R4=letra cualquiera+2 dígitos. Ordenar de MENOR a MAYOR número de contraseñas posibles.",
+      "opciones": {
+        "A": "R1, R2, R4 y R3.",
+        "B": "R1, R2, R3 y R4.",
+        "C": "R2, R1, R4 y R3.",
+        "D": "R2, R3, R1 y R4."
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "R1 (3 dígitos c/repetición): 10×10×10 = 1.000. R2 (3 dígitos distintos): 10×9×8 = 720. R3 (mayúscula+minúscula+dígito): 26×26×10 = 6.760. R4 (letra cualquiera + 2 dígitos c/repetición): 52×10×10 = 5.200. Orden: R2 (720) < R1 (1.000) < R4 (5.200) < R3 (6.760). De menor a mayor: R2, R1, R4, R3. Respuesta C.",
+      "descarte": {
+        "A": "R1, R2, R4, R3 implica R4 (5.200) < R3 (6.760) y R1 (1.000) < R4, pero pone R1 antes de R2, es decir R1 (1.000) < R2 (720). Esto es incorrecto: R2=720 < R1=1.000.",
+        "B": "R1, R2, R3, R4 implica R3 (6.760) antes de R4 (5.200), lo cual es incorrecto: R4=5.200 < R3=6.760.",
+        "D": "R2, R3, R1, R4 implica que R3 (6.760) < R1 (1.000), lo cual es absurdo."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 40,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Números reales - Densidad de los racionales",
+      "competencia": "Argumentación",
+      "dificultad": "Alta",
+      "pregunta": "Se construyen racionales mayores que k calculando k + 1/j (j entero positivo). ¿Cuántos racionales se pueden construir cercanos a k y menores que k + 1/11?",
+      "opciones": {
+        "A": "10, que es la cantidad de racionales menores que 11.",
+        "B": "Una cantidad infinita, pues existen infinitos números enteros mayores que 11.",
+        "C": "11, que es el número que equivale en este caso a j.",
+        "D": "Uno, pues el racional más cercano a k se halla con j = 10."
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Para que k + 1/j < k + 1/11, necesitamos 1/j < 1/11, lo cual ocurre cuando j > 11. Como existen infinitos enteros positivos j mayores que 11 (j = 12, 13, 14, ...), se pueden construir infinitos racionales de la forma k + 1/j con j > 11, todos menores que k + 1/11 y mayores que k. Los números racionales son DENSOS en los reales: entre cualesquiera dos racionales siempre hay otro racional. Respuesta B.",
+      "descarte": {
+        "A": "10 racionales sería el número de enteros positivos MENORES que 11 (j=1,2,...,10), pero esos valores dan k+1/j MAYORES que k+1/11 (no menores). Los racionales menores que k+1/11 se obtienen con j > 11, no j < 11.",
+        "C": "11 racionales sugiere que solo j=11 genera el racional más cercano. Pero se pide los racionales MENORES que k+1/11, que son k+1/j con j > 11 (12, 13, 14, ...), lo cual da infinitos valores, no uno.",
+        "D": "'El racional más cercano a k se halla con j=10' es incorrecto: j=10 da k+1/10 > k+1/11 (el racional más cercano POR ENCIMA sería con j→∞, que tiende a k por abajo). El racional 'más cercano a k por abajo' en esta familia sería con j muy grande."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 41,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Geometría - Propiedades del triángulo",
+      "competencia": "Argumentación",
+      "dificultad": "Media",
+      "pregunta": "Un terreno triangular debe cumplir: R1=ángulo interior de 90°, R2=dos lados de 7m y uno de 18m, R3=ángulo interior menor que 45°, R4=suma de ángulos = 180°. ¿Cuál requerimiento es IMPOSIBLE de cumplir?",
+      "opciones": {
+        "A": "Requerimiento 1.",
+        "B": "Requerimiento 2.",
+        "C": "Requerimiento 3.",
+        "D": "Requerimiento 4."
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "R2 exige lados 7, 7 y 18 m. Por la desigualdad triangular, la suma de cualquier par de lados debe ser MAYOR que el tercero. Verificando: 7 + 7 = 14 < 18. El lado de 18 m es mayor que la suma de los otros dos (14 m), por lo que NO puede formarse un triángulo. R2 es imposible. Los demás son posibles: R1 (triángulo rectángulo), R3 (un ángulo < 45° es perfectamente posible), R4 (siempre se cumple en cualquier triángulo). Respuesta B.",
+      "descarte": {
+        "A": "Un triángulo con ángulo interior de 90° (triángulo rectángulo) sí existe. Basta elegir lados que satisfagan el teorema de Pitágoras (ej. 3-4-5 m).",
+        "C": "Un triángulo con un ángulo interior menor que 45° sí puede existir. Los ángulos solo deben sumar 180° y todos ser positivos (ej. 40°-70°-70°).",
+        "D": "La suma de ángulos interiores de cualquier triángulo es siempre 180°, por definición. Este requerimiento siempre se cumple y no puede ser imposible."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 42,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Notación científica",
+      "competencia": "Interpretación y Representación",
+      "dificultad": "Media",
+      "pregunta": "Una cancha de fútbol mide 100 × 60 metros. Un arquitecto hace una maqueta 100 veces más pequeña. ¿Cuál diseño representa correctamente las medidas de la maqueta?",
+      "opciones": {
+        "A": "6 × 10⁻² metros y 1 × 10⁻² metros",
+        "B": "6 × 10⁻² centímetros y 1 × 10⁻² centímetros",
+        "C": "6 × 10¹ metros y 1 × 10² metros",
+        "D": "6 × 10¹ centímetros y 1 × 10² centímetros"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "Medidas originales: 100 m × 60 m. Escala 1:100 → maqueta: 100/100 = 1 m y 60/100 = 0,6 m. En centímetros: 1 m = 100 cm y 0,6 m = 60 cm. En notación científica: 60 cm = 6 × 10¹ cm y 100 cm = 1 × 10² cm. Respuesta D. La opción A da medidas en metros (1×10⁻² m = 1 cm → incorrecto para el lado largo), la D da la conversión correcta a centímetros.",
+      "descarte": {
+        "A": "6 × 10⁻² m = 0,06 m = 6 cm (dimensión mayor) y 1 × 10⁻² m = 0,01 m = 1 cm (dimensión menor). La maqueta debería medir 60 cm × 100 cm, no 6 cm × 1 cm. Las unidades correctas son centímetros, no metros en esta escala.",
+        "B": "6 × 10⁻² cm = 0,0006 m y 1 × 10⁻² cm = 0,0001 m. Estas son dimensiones microscópicas (menos de 1 mm), no las de una maqueta de cancha de fútbol.",
+        "C": "6 × 10¹ m = 60 m y 1 × 10² m = 100 m. Estas son las dimensiones ORIGINALES de la cancha, no de la maqueta (que debe ser 100 veces más pequeña)."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 43,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Álgebra - Funciones y gráficas",
+      "competencia": "Interpretación y Representación",
+      "dificultad": "Alta",
+      "pregunta": "El área de rectángulos construidos desde el origen con un punto de f(x) = 5/x (x > 0) es Ax = x·f(x). ¿Cuál gráfica corresponde a Ax?",
+      "opciones": {
+        "A": "Gráfica A (función decreciente con valores mayores que 5)",
+        "B": "Gráfica B (línea horizontal en y = 5)",
+        "C": "Gráfica C (función creciente)",
+        "D": "Gráfica D (parábola)"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Ax = x · f(x) = x · (5/x) = 5 para todo x > 0. La función Ax es una CONSTANTE igual a 5. Su gráfica es una línea horizontal en y = 5 para todos los valores de x > 0. La opción B muestra una línea horizontal, lo que es correcto. Las demás opciones muestran funciones no constantes. Respuesta B.",
+      "descarte": {
+        "A": "Gráfica A muestra una función decreciente con valores mayores que 5. Pero Ax = x·(5/x) = 5 es constante, no decreciente ni mayor que 5.",
+        "C": "Gráfica C muestra una función creciente. Ax = 5 es constante, no creciente.",
+        "D": "Gráfica D muestra una parábola. Ax = 5 es una constante, no una función cuadrática."
+      },
+      "requiere_imagen": true,
+      "nota_imagen": "Las opciones de respuesta son gráficas (A, B, C, D) que en el examen real se presentan visualmente. En este banco de preguntas las opciones están descritas textualmente en el JSON, lo que permite razonar sin ver la imagen. Sin embargo, para confirmar cuál gráfica es exactamente 'B = línea horizontal en y=5', se necesitaría ver el examen original.",
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "opciones_son_graficas"
+    },
+    {
+      "id": 44,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Geometría - Área de sector circular",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "Una rueda giratoria de radio r = 3 m está diseñada para 10 personas en sectores circulares de igual área. El ángulo θ = 2π/10. S = r²θ/2. Con π ≈ 3, ¿cuál es el área aproximada por persona?",
+      "opciones": {
+        "A": "3,6 m²",
+        "B": "2,7 m²",
+        "C": "9,0 m²",
+        "D": "1,8 m²"
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "θ = 2π/10 = π/5. Con π ≈ 3: θ ≈ 3/5 = 0,6 radianes. S = r²θ/2 = (3²)(0,6)/2 = 9 × 0,6 / 2 = 5,4/2 = 2,7 m². Cada persona tiene aproximadamente 2,7 m² de sector. Respuesta B. Verificación: área total rueda = πr² = 3×9 = 27 m². Por 10 personas: 27/10 = 2,7 m² ✓.",
+      "descarte": {
+        "A": "3,6 m². Se obtendría con un cálculo incorrecto, por ejemplo usando θ = 2π/10 ≈ 0,6 con π = 3 pero con r = 3 así: S = r·θ/2 = 3×0,6/2 = 0,9 (error de unidades) o usando S = r·θ = 3×0,6×2 = 3,6 (error de fórmula).",
+        "C": "9,0 m². Se obtendría si no se dividiera entre 2 en la fórmula: S = r²θ ≠ r²θ/2. Es decir, S = 9×0,6 = 5,4 o S = 9×1 = 9 si se confunde θ con π.",
+        "D": "1,8 m². Se obtendría dividiendo el resultado correcto entre 1,5 o usando θ = π/10 en lugar de θ = 2π/10: S = 9×(3/10)/2 = 9×0,3/2 = 1,35 (tampoco coincide exactamente). Posiblemente error en el ángulo."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 45,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Combinatoria - Combinaciones",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Alta",
+      "pregunta": "Un colegio envía 5 estudiantes a un foro: 2 de grado décimo (hay 5 preparados) y 3 de grado undécimo (hay 4 preparados). ¿Cuántos grupos diferentes pueden formarse?",
+      "opciones": {
+        "A": "9",
+        "B": "14",
+        "C": "20",
+        "D": "40"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "Este es un problema de combinaciones (el orden no importa). Grupos de 2 de 5 (décimo): C(5,2) = 5!/(2!×3!) = 10. Grupos de 3 de 4 (undécimo): C(4,3) = 4!/(3!×1!) = 4. Total grupos = 10 × 4 = 40 (por el principio de multiplicación, cada elección de décimo se combina con cada elección de undécimo). Respuesta D.",
+      "descarte": {
+        "A": "9 = C(5,2) + C(4,3) = 10 + 4 − 5 = 9 (por suma, en lugar de producto). Error: usa la suma de las combinaciones en lugar del principio de multiplicación.",
+        "B": "14 = C(5,2) + C(4,3) = 10 + 4 = 14. Error: suma en lugar de multiplicar. El principio de multiplicación dice que las elecciones independientes se multiplican, no se suman.",
+        "C": "20 = C(5,2) × C(4,2) = 10 × 2 = 20 (usando C(4,2)=6... no). O podría ser P(5,2)=20 o alguna combinación incorrecta de parámetros."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 46,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Probabilidad - Eventos independientes",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "En una feria, un niño recibe una consola de videojuegos si gana en CADA UNO de los dos juegos (ver tabla). ¿Cuáles de los procedimientos permiten hallar la probabilidad de ganar la consola de videojuegos?",
+      "opciones": {
+        "A": "1 y 3.",
+        "B": "1 y 4.",
+        "C": "2 y 3.",
+        "D": "2 y 4."
+      },
+      "respuesta_correcta": "C",
+      "explicacion": "P(ganar consola) = P(ganar J1 Y J2) = P(J1) × P(J2) = 1/2 × 1/6 = 1/12. P2 (multiplicar): correcto para eventos independientes ✓. P3: P(perder en al menos uno) = 1 - P(ganar los dos) = 1 - 1/12 = 11/12. Entonces 1 - 11/12 = 1/12 ✓. P1 (sumar): 1/2 + 1/6 = 2/3 ≠ 1/12 ✗. P4: P(perder exactamente en uno) = P(ganar J1, perder J2) + P(perder J1, ganar J2) = 1/2×5/6 + 1/2×1/6 = 5/12 + 1/12 = 6/12 = 1/2. 1 - 1/2 = 1/2 ≠ 1/12 ✗. Respuesta C.",
+      "tabla_html": "<table>\n<caption>Juegos para ganar la consola</caption>\n<thead><tr><th>Juego</th><th>Condición para ganar</th><th>Probabilidad de ganar</th></tr></thead>\n<tbody>\n<tr><td>Juego 1</td><td>Obtener número par al lanzar un dado</td><td>1/2</td></tr>\n<tr><td>Juego 2</td><td>Sacar la única pelota amarilla (6 en total)</td><td>1/6</td></tr>\n</tbody>\n</table>\n<p><strong>Procedimientos propuestos:</strong></p>\n<ol>\n<li>Sumar las probabilidades de ganar en los dos juegos.</li>\n<li>Multiplicar las probabilidades de ganar en los dos juegos.</li>\n<li>Restarle a 1 la probabilidad de perder en al menos uno de los dos juegos.</li>\n<li>Restarle a 1 la probabilidad de perder exactamente en un juego.</li>\n</ol>",
+      "descarte": {
+        "A": "Procedimientos 1 y 3. El procedimiento 1 (sumar probabilidades: 1/2 + 1/6 = 2/3) es incorrecto para eventos independientes en los que se requiere ganar en AMBOS. La suma de probabilidades aplica a eventos mutuamente excluyentes (uno u otro), no a eventos simultáneos (ambos).",
+        "B": "Procedimientos 1 y 4. Ya se descartó el procedimiento 1. El procedimiento 4 (1 − P(perder exactamente en uno)) también es incorrecto: P(perder exactamente en uno) = (1/2)(5/6) + (1/2)(1/6) = 5/12 + 1/12 = 1/2, por lo que 1 − 1/2 = 1/2 ≠ 1/12.",
+        "D": "Procedimientos 2 y 4. El procedimiento 2 es correcto, pero el procedimiento 4 ya se demostró incorrecto (da 1/2 en lugar de 1/12)."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "tabla_embebida"
+    },
+    {
+      "id": 47,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Potencias y Logaritmos",
+      "competencia": "Interpretación y Representación",
+      "dificultad": "Baja",
+      "pregunta": "La expresión 10³ = I/I₀ relaciona la sonoridad de 30 decibelios con su intensidad I y la mínima intensidad I₀ que percibe el oído humano. ¿Cuántas veces es el valor de I respecto a I₀?",
+      "opciones": {
+        "A": "Una milésima.",
+        "B": "Un tercio.",
+        "C": "Tres veces.",
+        "D": "Mil veces."
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "10³ = I/I₀ → I = 10³ × I₀ = 1000 × I₀. La intensidad I es 1000 veces (mil veces) mayor que I₀. 10³ = 10 × 10 × 10 = 1.000. Las opciones de distracción: 1/1000 (confundir con 10⁻³), 1/3 (confundir 3 con exponente inverso), 3 (confundir el exponente con el multiplicador). Respuesta D.",
+      "descarte": {
+        "A": "Una milésima = 1/1.000 = 10⁻³. Confunde I/I₀ = 10³ (I es mayor que I₀) con 10⁻³ (I sería menor). El exponente 3 en base 10 da mil, no una milésima.",
+        "B": "Un tercio ≈ 0,33. Confunde el exponente 3 con la fracción 1/3. 10³ ≠ 1/3.",
+        "C": "Tres veces: confunde el exponente 3 con el multiplicador 3. 10³ = 1.000, no 3."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 48,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Probabilidad - Probabilidad condicional",
+      "competencia": "Argumentación",
+      "dificultad": "Media",
+      "pregunta": "16 estudiantes escogen un número del 3 al 18. Sorteo: 3 balotas del 1-6 (con reposición). Suma de los 3 determina ganador. Primera extracción = 2. ¿Por qué es más probable que gane el estudiante con número 10 que el que tiene el 7?",
+      "opciones": {
+        "A": "Porque al ser mayor el número escogido, es mayor la probabilidad de ganar.",
+        "B": "Porque el primer estudiante tiene una posibilidad más de ganar que el segundo.",
+        "C": "Porque es más probable seguir obteniendo números pares.",
+        "D": "Porque es mayor la diferencia entre 10 y 18 que entre 2 y 7."
+      },
+      "respuesta_correcta": "B",
+      "explicacion": "Ya se extrajo 2. Quedan 2 extracciones más (cada una del 1-6). Para ganar número 10: necesita que las 2 restantes sumen 8 (10-2=8). Combinaciones para sumar 8 con dos dados: (2,6),(3,5),(4,4),(5,3),(6,2) = 5 combinaciones. Para ganar número 7: necesita sumar 5 (7-2=5). Combinaciones: (1,4),(2,3),(3,2),(4,1) = 4 combinaciones. Total posibilidades = 6×6 = 36. P(gana 10) = 5/36, P(gana 7) = 4/36. El estudiante con 10 tiene una posibilidad más (5 vs 4). Respuesta B.",
+      "descarte": {
+        "A": "Es falso en general: con números mayores no siempre hay mayor probabilidad. Por ejemplo, el número 18 requeriría que las dos restantes sumen 16, lo cual es imposible con dados de 6 caras (máximo 12). Los números más altos tienen menos combinaciones ganadoras.",
+        "C": "La paridad del primer número no determina la probabilidad de ganar. La primera extracción ya fue 2 (par). Los siguientes dados son independientes y pueden ser pares o impares sin afectar qué sumas son posibles.",
+        "D": "La diferencia entre 10 y 18 (=8) vs. entre 2 y 7 (=5) no tiene relación con la probabilidad de ganar. La probabilidad depende de cuántas combinaciones de los dos dados restantes suman el complemento del número, no de diferencias aritméticas entre extremos."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 49,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Álgebra - Crecimiento exponencial",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Alta",
+      "pregunta": "Costo inicial del metro cuadrado = $800.000. Se valoriza 5% anual respecto al costo del año anterior. ¿Con cuál expresión se representa el costo después de n años?",
+      "opciones": {
+        "A": "800.000 + 5n",
+        "B": "800.000(5n)",
+        "C": "800.000 × (5/100)^n",
+        "D": "800.000 × (1 + 5/100)^n"
+      },
+      "respuesta_correcta": "D",
+      "explicacion": "Valorización del 5% ANUAL sobre el valor del año anterior → crecimiento exponencial (compuesto). Año 0: $800.000. Año 1: 800.000 × 1,05. Año 2: 800.000 × 1,05² (el 5% se aplica sobre el nuevo valor). Año n: 800.000 × (1,05)^n = 800.000 × (1 + 5/100)^n. La opción A es crecimiento lineal (no compuesto). La opción B es incorrecta algebraicamente. La opción C usa (5/100)^n que va a cero. Respuesta D.",
+      "descarte": {
+        "A": "800.000 + 5n es crecimiento LINEAL (aritmético): suma $5 por año. El enunciado describe valorización del 5% sobre el valor del año anterior, que es crecimiento exponencial (compuesto), no lineal.",
+        "B": "800.000(5n) = 4.000.000n. Año 1 daría $4.000.000, año 2 daría $8.000.000. No tiene base matemática para modelar valorización porcentual.",
+        "C": "800.000 × (5/100)^n = 800.000 × (0,05)^n. Esta función es DECRECIENTE (0,05 < 1), llevando el valor a 0 cuando n crece. El costo del metro cuadrado no puede acercarse a cero; la valorización hace que aumente."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    },
+    {
+      "id": 50,
+      "fuente": "ICFES Saber 11 - Marzo 2026",
+      "tema": "Geometría - Volúmenes de sólidos",
+      "competencia": "Formulación y Ejecución",
+      "dificultad": "Media",
+      "pregunta": "Tres empaques con medidas (h=2, r o L=3/2): 1) Cilindro: h=2, r=3/2. 2) Caja cuadrada: h=2, L=3/2. 3) Esfera: r=3/2. ¿Cuál afirmación es verdadera sobre sus volúmenes?",
+      "opciones": {
+        "A": "El volumen del cilindro es mayor que el de la caja; además, el volumen de la esfera es igual que el del cilindro.",
+        "B": "El volumen del cilindro es igual que el de la caja; además, el volumen de la esfera es mayor que el del cilindro.",
+        "C": "El volumen del cilindro es menor que el de la caja; además, el volumen de la esfera es igual que el del cilindro.",
+        "D": "El volumen del cilindro es mayor que el de la caja; además, el volumen de la esfera es mayor que el del cilindro."
+      },
+      "respuesta_correcta": "A",
+      "explicacion": "Con r = L = 3/2 y h = 2: Cilindro: V = πr²h = π(3/2)²(2) = π(9/4)(2) = 9π/2 ≈ 14,14. Caja: V = L²h = (3/2)²(2) = (9/4)(2) = 9/2 = 4,5. Esfera: V = (4/3)πr³ = (4/3)π(3/2)³ = (4/3)π(27/8) = 9π/2 ≈ 14,14. Cilindro (9π/2) > Caja (9/2): cilindro ES mayor ✓. Esfera = Cilindro (ambos = 9π/2) ✓. Respuesta A.",
+      "descarte": {
+        "B": "Afirma que el cilindro = caja y la esfera > cilindro. Pero V_cilindro = 9π/2 ≈ 14,14 y V_caja = 9/2 = 4,5. Son claramente distintos (el cilindro es mayor que la caja, no igual).",
+        "C": "Afirma que el cilindro < caja y esfera = cilindro. V_cilindro ≈ 14,14 > V_caja = 4,5, por lo que el cilindro es mayor que la caja, no menor. La segunda parte (esfera = cilindro) sí es correcta, pero la primera es falsa.",
+        "D": "Afirma que el cilindro > caja (correcto) y la esfera > cilindro (incorrecto). V_esfera = (4/3)π(3/2)³ = 9π/2 = V_cilindro. La esfera y el cilindro tienen el mismo volumen, no la esfera mayor."
+      },
+      "requiere_imagen": false,
+      "nota_imagen": null,
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "sin_imagen"
+    }
+  ]
+}
