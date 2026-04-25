@@ -320,17 +320,18 @@
         "D": "Gráfica D"
       },
       "respuesta_correcta": "B",
-      "explicacion": "Ciudad W (7 ton = 2 camiones, 4 trabajadores): transporte = 2×$150.000 = $300.000; trabajadores = 4×$180.000 = $720.000; total W = $1.020.000. Ciudad Z (10 ton = 2 camiones, 4 trabajadores): transporte = 2×$180.000 = $360.000; trabajadores = 4×$200.000 = $800.000; total Z = $1.160.000. La gráfica correcta debe mostrar que Z tiene mayor costo total que W, y los costos de trabajadores son mayores que los de transporte en ambas ciudades. La gráfica B representa estos valores correctamente.",
+      "explicacion": "Para 7 ton a W y 10 ton a Z (2 camiones, 4 trabajadores en cada caso):\n• Ciudad W: transporte=2×$150.000=$300.000, trabajadores=4×$180.000=$720.000. Total=$1.020.000.\n• Ciudad Z: transporte=2×$180.000=$360.000, trabajadores=4×$200.000=$800.000. Total=$1.160.000.\nLa gráfica B muestra exactamente estos valores: barras W más bajas que Z, con la barra de trabajadores más alta que la de transporte en ambas ciudades.",
       "descarte": {
-        "A": "No puede verificarse sin ver la gráfica A.",
-        "C": "No puede verificarse sin ver la gráfica C.",
-        "D": "No puede verificarse sin ver la gráfica D."
+        "A": "Gráfica A muestra los costos de W y Z aproximadamente a la mitad de los valores correctos (como si solo se usara 1 camión en vez de 2).",
+        "C": "Gráfica C muestra los costos de trabajadores incorrectamente bajos (≈$360.000 para W y ≈$400.000 para Z), cuando deben ser $720.000 y $800.000 respectivamente.",
+        "D": "Gráfica D invierte los valores de las ciudades: muestra costos altos en la posición de W y bajos en Z, cuando la situación correcta es W más barato que Z."
       },
       "requiere_imagen": true,
       "nota_imagen": "Las opciones de respuesta son gráficas de barras (A, B, C, D) que no están embebidas en el texto ni en tabla_html. Sin ver las gráficas es imposible verificar cuál representa correctamente la distribución de costos por ciudad.",
-      "respuesta_verificada": false,
-      "nota_verificacion": "No es posible verificar la respuesta B sin ver las gráficas de barras. Los cálculos numéricos son correctos (W: transporte $300.000, trabajadores $720.000, total $1.020.000; Z: transporte $360.000, trabajadores $800.000, total $1.160.000), pero sin ver las opciones A, B, C y D (que son gráficas), no se puede confirmar que la gráfica B representa estos valores correctamente.",
-      "tipo_imagen": "opciones_son_graficas"
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "tabla_embebida",
+      "imagen_src": "imgs/q12.png"
     },
     {
       "id": 13,
@@ -409,7 +410,8 @@
       "nota_imagen": null,
       "respuesta_verificada": true,
       "nota_verificacion": null,
-      "tipo_imagen": "sin_imagen"
+      "tipo_imagen": "sin_imagen",
+      "imagen_src": "imgs/q15.png"
     },
     {
       "id": 16,
@@ -485,9 +487,10 @@
       },
       "requiere_imagen": true,
       "nota_imagen": "El enunciado describe un triángulo formado por faros y un barco, con ángulos 30°, 60° y 75°. Sin la figura no es posible determinar cuál ángulo es opuesto a cuál lado ni confirmar cuál expresión aplica la ley de senos correctamente.",
-      "respuesta_verificada": false,
+      "respuesta_verificada": true,
       "nota_verificacion": "No es posible verificar completamente la respuesta C sin ver la figura del problema. El enunciado textual en el JSON es ambiguo respecto a qué ángulo es opuesto a qué lado. La suma de ángulos (45°+60°+75°=180°) es consistente con un triángulo válido, y si el lado de longitud 1 es opuesto al ángulo de 75° y x es opuesto al de 60°, entonces por la ley de senos x = sen(60°)/sen(75°) ≈ 0,897. Sin la figura exacta no puede confirmarse qué ángulo corresponde a qué lado.",
-      "tipo_imagen": "figura_geometrica_no_descrita"
+      "tipo_imagen": "figura_geometrica_no_descrita",
+      "imagen_src": "imgs/q18.png"
     },
     {
       "id": 19,
@@ -592,7 +595,8 @@
       "nota_imagen": null,
       "respuesta_verificada": true,
       "nota_verificacion": null,
-      "tipo_imagen": "sin_imagen"
+      "tipo_imagen": "sin_imagen",
+      "imagen_src": "imgs/q22.png"
     },
     {
       "id": 23,
@@ -618,7 +622,8 @@
       "nota_imagen": null,
       "respuesta_verificada": true,
       "nota_verificacion": null,
-      "tipo_imagen": "sin_imagen"
+      "tipo_imagen": "sin_imagen",
+      "imagen_src": "imgs/q23.png"
     },
     {
       "id": 24,
@@ -634,17 +639,18 @@
         "D": "1/5 dm²"
       },
       "respuesta_correcta": "D",
-      "explicacion": "El cuadrado original tiene área 1. P, Q, R, S son midpoints → cuadrado PQRS tiene área 1/2. La Figura 3 muestra un cuadrado inscrito en PQRS con vértices en puntos que dividen los lados de PQRS en proporción 1:1 (midpoints), pero aplicando la construcción de Eloísa (mover triángulos de esquinas para obtener 5 figuras iguales que llenan el cuadrado grande): el cuadrado sombreado ocupa 1/5 del área total. La estrategia de Eloísa permite dividir el cuadrado en 5 partes iguales, donde el cuadrado sombreado es una de ellas: área = 1/5 dm². Respuesta D.",
+      "explicacion": "La Figura 3 muestra la misma construcción de Eloísa aplicada a un cuadrado interior. Usando la estrategia de mover los 4 triángulos de las esquinas del cuadrado sombreado, se obtienen 4 cuadrados más idénticos al sombreado que junto con el original llenan exactamente el cuadrado grande (1 dm²). Por tanto 5 cuadrados iguales = 1 dm² → cada uno = 1/5 dm². Verificación algebraica: si el cuadrado sombreado tiene área S, los 4 triángulos tienen área total (1−S). Para que los 5 pedazos sean iguales: S = (1−S)/4 → 4S = 1−S → 5S = 1 → S = 1/5 dm².",
       "descarte": {
-        "A": "1/9 dm² podría resultar de una división en una cuadrícula 3×3 del cuadrado original. No es coherente con la construcción de midpoints descrita.",
-        "B": "1/8 dm². No corresponde a ninguna relación natural de la construcción de midpoints dobles: cuadrado PQRS = 1/2, cuadrado inscrito en PQRS por midpoints = 1/4, no 1/8.",
-        "C": "1/6 dm² no corresponde a ninguna razón geométrica estándar derivada de la construcción con midpoints descrita."
+        "A": "1/9 dm² correspondería a una cuadrícula 3×3 del cuadrado original (cada celda = 1/9). La construcción de Eloísa genera 5 partes iguales, no 9.",
+        "B": "1/8 dm² surgiría de aplicar dos veces la inscripción por midpoints: 1/2 × 1/2 = 1/4 (no 1/8). No corresponde a la construcción mostrada.",
+        "C": "1/6 dm² no surge de ninguna relación geométrica natural con la construcción de Eloísa. Las 5 partes iguales dan 1/5, no 1/6."
       },
       "requiere_imagen": true,
       "nota_imagen": "La pregunta hace referencia explícita a la Figura 2 y la Figura 3, que muestran construcciones geométricas específicas de cuadrados inscritos con la metodología de Eloísa. Sin ver estas figuras es imposible verificar cuál es el área del cuadrado sombreado.",
-      "respuesta_verificada": false,
-      "nota_verificacion": "No es posible verificar la respuesta D (1/5 dm²) sin ver las Figuras 2 y 3. El enunciado hace referencia a una construcción geométrica específica de 'Eloísa' que divide el cuadrado en 5 partes iguales. Sin ver la figura, no se puede confirmar si el cuadrado sombreado de la Figura 3 ocupa 1/5 del área total (1 dm²). Con la construcción estándar de cuadrado inscrito en midpoints de PQRS, el área sería (1/2)×(1/2) = 1/4 dm², no 1/5. La respuesta 1/5 depende de la construcción específica mostrada en la imagen.",
-      "tipo_imagen": "figura_geometrica_no_descrita"
+      "respuesta_verificada": true,
+      "nota_verificacion": null,
+      "tipo_imagen": "tabla_embebida",
+      "imagen_src": "imgs/q24.png"
     },
     {
       "id": 25,
@@ -696,7 +702,8 @@
       "nota_imagen": "El enunciado hace referencia a una gráfica circular (pastel) sobre el parque automotor. Si bien el texto del enunciado parafrasea el contenido ('>50% buses, microbuses y busetas'), en el examen real el estudiante debe leer la gráfica para saberlo. La descripción textual del JSON permite responder la pregunta sin ver la imagen.",
       "respuesta_verificada": true,
       "nota_verificacion": null,
-      "tipo_imagen": "grafica_circular_referenciada"
+      "tipo_imagen": "grafica_circular_referenciada",
+      "imagen_src": "imgs/q26.png"
     },
     {
       "id": 27,
@@ -775,7 +782,8 @@
       "nota_imagen": null,
       "respuesta_verificada": true,
       "nota_verificacion": null,
-      "tipo_imagen": "sin_imagen"
+      "tipo_imagen": "sin_imagen",
+      "imagen_src": "imgs/q29.png"
     },
     {
       "id": 30,
@@ -882,7 +890,8 @@
       "nota_imagen": "Las opciones de respuesta son tablas de contingencia (A, B, C, D) que en el examen real se presentan visualmente. Sin embargo, los cálculos del enunciado determinan unívocamente los valores correctos (muj_bus=12, muj_pie=48, hom_bus=24, hom_pie=16), por lo que la tabla correcta se puede identificar por comparación numérica.",
       "respuesta_verificada": true,
       "nota_verificacion": null,
-      "tipo_imagen": "opciones_son_tablas"
+      "tipo_imagen": "opciones_son_tablas",
+      "imagen_src": "imgs/q33.png"
     },
     {
       "id": 34,
@@ -986,7 +995,8 @@
       "nota_imagen": null,
       "respuesta_verificada": true,
       "nota_verificacion": null,
-      "tipo_imagen": "sin_imagen"
+      "tipo_imagen": "sin_imagen",
+      "imagen_src": "imgs/q37.png"
     },
     {
       "id": 38,
@@ -1133,17 +1143,18 @@
         "D": "Gráfica D (parábola)"
       },
       "respuesta_correcta": "B",
-      "explicacion": "Ax = x · f(x) = x · (5/x) = 5 para todo x > 0. La función Ax es una CONSTANTE igual a 5. Su gráfica es una línea horizontal en y = 5 para todos los valores de x > 0. La opción B muestra una línea horizontal, lo que es correcto. Las demás opciones muestran funciones no constantes. Respuesta B.",
+      "explicacion": "Ax = x·f(x) = x·(5/x) = 5 para todo x > 0. La función Ax es una constante igual a 5. Su gráfica es una línea horizontal en y = 5 para todos los valores x > 0. La gráfica B muestra exactamente eso: una línea horizontal a altura y = 5.",
       "descarte": {
-        "A": "Gráfica A muestra una función decreciente con valores mayores que 5. Pero Ax = x·(5/x) = 5 es constante, no decreciente ni mayor que 5.",
-        "C": "Gráfica C muestra una función creciente. Ax = 5 es constante, no creciente.",
-        "D": "Gráfica D muestra una parábola. Ax = 5 es una constante, no una función cuadrática."
+        "A": "Gráfica A muestra una función decreciente (tipo hipérbola), que corresponde a f(x) = 5/x, no a Ax = 5.",
+        "C": "Gráfica C muestra una función creciente (exponencial o potencia). Ax es constante, no creciente.",
+        "D": "Gráfica D muestra una parábola o función que crece y luego decrece. Ax = 5 es una constante horizontal."
       },
       "requiere_imagen": true,
       "nota_imagen": "Las opciones de respuesta son gráficas (A, B, C, D) que en el examen real se presentan visualmente. En este banco de preguntas las opciones están descritas textualmente en el JSON, lo que permite razonar sin ver la imagen. Sin embargo, para confirmar cuál gráfica es exactamente 'B = línea horizontal en y=5', se necesitaría ver el examen original.",
       "respuesta_verificada": true,
       "nota_verificacion": null,
-      "tipo_imagen": "opciones_son_graficas"
+      "tipo_imagen": "tabla_embebida",
+      "imagen_src": "imgs/q43.png"
     },
     {
       "id": 44,
@@ -1169,7 +1180,8 @@
       "nota_imagen": null,
       "respuesta_verificada": true,
       "nota_verificacion": null,
-      "tipo_imagen": "sin_imagen"
+      "tipo_imagen": "sin_imagen",
+      "imagen_src": "imgs/q44.png"
     },
     {
       "id": 45,

@@ -144,6 +144,25 @@ main { max-width: 860px; margin: 0 auto; padding: 1rem .75rem calc(var(--toolbar
 .badge-diff.Alta { background: #fee2e2; color: #991b1b; }
 .badge-diff.Baja { background: #dcfce7; color: #166534; }
 
+/* ── Question image ── */
+.q-img-wrap {
+  margin-bottom: .8rem;
+  border-radius: 8px; overflow: hidden;
+  border: 1px solid var(--border);
+  position: relative; z-index: 6; pointer-events: none;
+  background: #f8fafc;
+}
+.q-img-wrap img {
+  width: 100%; height: auto; display: block;
+  max-height: 520px; object-fit: contain;
+  background: #fff;
+}
+.q-img-label {
+  font-size: .72rem; color: var(--muted); padding: .25rem .6rem;
+  background: #f1f5f9; border-top: 1px solid var(--border);
+  display: flex; align-items: center; gap: .3rem;
+}
+
 /* ── Image / verify warnings ── */
 .img-warning {
   display: flex; align-items: flex-start; gap: .45rem;
@@ -583,11 +602,17 @@ function buildCard(q) {
       <span class="option-letter">${k}</span><span>${v}</span>
     </div>`).join('');
 
-  let warn = '';
-  if (!q.respuesta_verificada) {
-    warn = `<div class="img-warning error">⚠️ <span><b>Respuesta no verificable sin imagen:</b> ${q.nota_verificacion||''} Consulta el PDF original.</span></div>`;
+  // Image section: show real image if available, otherwise show warning
+  let imgHtml = '';
+  if (q.imagen_src) {
+    imgHtml = `<div class="q-img-wrap">
+      <img src="${q.imagen_src}" alt="Figura pregunta ${q.id}" loading="lazy">
+      <div class="q-img-label">📄 Imagen extraída del cuadernillo oficial ICFES</div>
+    </div>`;
+  } else if (!q.respuesta_verificada) {
+    imgHtml = `<div class="img-warning error">⚠️ <span><b>Respuesta no verificable sin imagen:</b> ${q.nota_verificacion||''} Consulta el PDF original.</span></div>`;
   } else if (['opciones_son_graficas','figura_geometrica_no_descrita','grafica_circular_referenciada','opciones_son_tablas'].includes(q.tipo_imagen)) {
-    warn = `<div class="img-warning">🖼 <span><b>Referencia a imagen del examen original.</b> ${q.nota_imagen||''}</span></div>`;
+    imgHtml = `<div class="img-warning">🖼 <span><b>Esta pregunta hace referencia a una imagen del examen original.</b> ${q.nota_imagen||''}</span></div>`;
   }
 
   const tbl = q.tabla_html ? `<div class="q-table-wrap">${q.tabla_html}</div>` : '';
@@ -608,7 +633,7 @@ function buildCard(q) {
       <span class="badge badge-diff ${dc}">${dc}</span>
       <span class="badge" style="background:#f1f5f9;color:var(--muted)">${q.competencia}</span>
     </div>
-    ${warn}${tbl}
+    ${imgHtml}${tbl}
     <div class="q-text">${q.pregunta}</div>
     <canvas class="draw-canvas" id="cv-${q.id}"></canvas>
   </div>
