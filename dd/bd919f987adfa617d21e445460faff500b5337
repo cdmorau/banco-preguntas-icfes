@@ -1,0 +1,22 @@
+vet.html
+  s_86eb7ebd010916::t_7b1dfec4ca5feb 631,635,640
+  s_86eb7ebd010916::t_ffae6e8ce122dd 5-7
+  s_86eb7ebd010916::t_bcb373b3a2ae02 192-195,201
+  s_86eb7ebd010916::t_edfdbde37d34c2 246-251,254-256,258-262,264-275
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.1",
+  "base_commit_sha": "ddbd919f987adfa617d21e445460faff500b5337",
+  "prompts": {},
+  "sessions": {
+    "s_86eb7ebd010916": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b5fadb29-2543-4fb5-a5cb-038777e104ac",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "Cristhian David Mora Uribe <cdmorau@unal.edu.co>"
+    }
+  }
+}
