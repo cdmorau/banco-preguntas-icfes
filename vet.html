@@ -2,7 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#0f766e">
 <title>Banco de Preguntas — Medicina de Bovinos</title>
 <style>
 :root {
@@ -187,15 +189,16 @@ main { max-width:920px; margin:0 auto; padding:1rem .75rem 4rem; }
 .modelo-section p { margin:.55rem 0; }
 .modelo-section ul, .modelo-section ol { margin:.45rem 0 .55rem 1.4rem; }
 .modelo-section li { margin:.18rem 0; }
-.modelo-section table { width:100%; border-collapse:collapse; margin:.65rem 0; font-size:.85rem; }
-.modelo-section th { background:#0ea5e9; color:#fff; padding:.42rem .55rem; text-align:left; font-size:.82rem; }
-.modelo-section td { padding:.4rem .55rem; border-bottom:1px solid #bae6fd; }
+.modelo-section .tbl-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:.65rem -.4rem; padding:0 .4rem; }
+.modelo-section table { width:100%; min-width:max-content; border-collapse:collapse; margin:.65rem 0; font-size:.85rem; }
+.modelo-section th { background:#0ea5e9; color:#fff; padding:.42rem .55rem; text-align:left; font-size:.82rem; white-space:nowrap; }
+.modelo-section td { padding:.4rem .55rem; border-bottom:1px solid #bae6fd; vertical-align:top; }
 .modelo-section tr:nth-child(even) td { background:#f0f9ff; }
 .modelo-section code, .modelo-section pre {
   background:#0c4a6e; color:#e0f2fe; padding:.2rem .4rem; border-radius:4px;
   font-family:'Fira Code', Consolas, monospace; font-size:.82rem;
 }
-.modelo-section pre { padding:.7rem .85rem; white-space:pre-wrap; overflow-x:auto; }
+.modelo-section pre { padding:.7rem .85rem; white-space:pre; overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%; }
 .modelo-section strong { color:#075985; }
 
 .q-card.tipo-caso .modelo-section { background:var(--case-bg); border-left-color:var(--case-border); }
@@ -240,13 +243,36 @@ main { max-width:920px; margin:0 auto; padding:1rem .75rem 4rem; }
 #nav-pill button:hover { background:var(--primary-light); }
 #nav-pill span { font-size:.76rem; color:var(--muted); }
 
+@media (max-width:780px) {
+  .modelo-section { padding:.95rem .85rem; font-size:.88rem; }
+  .modelo-section h2 { font-size:1rem; }
+  .modelo-section h3 { font-size:.92rem; }
+  .modelo-section h4 { font-size:.88rem; }
+}
 @media (max-width:640px) {
   header { padding:.7rem .9rem; }
-  .sub-toolbar { padding:.5rem .75rem; top:56px; }
+  header h1 { font-size:.95rem; }
+  .sub-toolbar { padding:.5rem .65rem; top:56px; gap:.35rem; }
+  .sub-toolbar select, .sub-toolbar button { font-size:.78rem; padding:.35rem .65rem; }
   .progress-wrap { top:108px; }
-  main { padding:.75rem .5rem 4rem; }
-  .q-content { padding:.95rem .9rem .85rem; }
+  main { padding:.75rem .5rem 4.5rem; }
+  .q-content { padding:.85rem .8rem .8rem; }
+  .q-text { font-size:.9rem; line-height:1.6; }
+  .option { padding:.6rem .7rem; gap:.55rem; }
+  .option-letter { min-width:24px; height:24px; font-size:.74rem; }
   .summary-grid { grid-template-columns:1fr 1fr; }
+  .modelo-section { padding:.85rem .75rem; font-size:.85rem; line-height:1.65; }
+  .modelo-section ul, .modelo-section ol { margin-left:1.1rem; }
+  #nav-pill { bottom:.6rem; right:.6rem; padding:.35rem .65rem; }
+  #nav-pill button { padding:.3rem .65rem; font-size:.74rem; }
+  #nav-pill span { font-size:.72rem; }
+  .badge { font-size:.62rem; padding:.15rem .45rem; }
+}
+@media (max-width:420px) {
+  .summary-grid { grid-template-columns:1fr; }
+  .q-meta { gap:.25rem; }
+  .q-actions { gap:.35rem; }
+  .btn { font-size:.78rem; padding:.4rem .75rem; }
 }
 </style>
 </head>
@@ -602,16 +628,16 @@ function md2html(md) {
   // Inline code
   html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
 
-  // Tables (simple)
+  // Tables (simple) — wrapped for horizontal scroll on small screens
   const tableRegex = /^\|(.+)\|\s*\n\|([\s\-:|]+)\|\s*\n((?:\|.+\|\s*\n?)+)/gm;
   html = html.replace(tableRegex, (m, headerLine, sep, rows) => {
     const headers = headerLine.split('|').map(c => c.trim()).filter(c => c);
-    let table = '<table><thead><tr>' + headers.map(h => `<th>${h}</th>`).join('') + '</tr></thead><tbody>';
+    let table = '<div class="tbl-wrap"><table><thead><tr>' + headers.map(h => `<th>${h}</th>`).join('') + '</tr></thead><tbody>';
     rows.trim().split('\n').forEach(r => {
       const cells = r.split('|').map(c => c.trim()).filter((c, i, a) => i > 0 && i < a.length - 1);
       table += '<tr>' + cells.map(c => `<td>${c}</td>`).join('') + '</tr>';
     });
-    table += '</tbody></table>';
+    table += '</tbody></table></div>';
     return table;
   });
 
