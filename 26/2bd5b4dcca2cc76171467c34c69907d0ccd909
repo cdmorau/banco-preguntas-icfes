@@ -1,0 +1,39 @@
+vet.html
+  s_86eb7ebd010916::t_e6564edaf4dee9 1-641
+banco_vet.json
+  s_86eb7ebd010916::t_882290e3862ed0 1619-2023
+  s_86eb7ebd010916::t_6f910db707574d 2679-3142
+  s_86eb7ebd010916::t_39dc2f466568dd 1-828,3143-3145
+  s_86eb7ebd010916::t_9a65c73aa1418a 2294-2678
+  s_86eb7ebd010916::t_727603889981fd 2024-2293
+  s_86eb7ebd010916::t_2b8f56c72f4742 829-1618
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.1",
+  "base_commit_sha": "262bd5b4dcca2cc76171467c34c69907d0ccd909",
+  "prompts": {
+    "9b1ac7ad86defd92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "20b67ca1-613d-4661-a75b-f7aaa27e2fa4",
+        "model": "claude-sonnet-4-6"
+      },
+      "human_author": "Cristhian David Mora Uribe <cdmorau@unal.edu.co>",
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 2561,
+      "overriden_lines": 0
+    }
+  },
+  "sessions": {
+    "s_86eb7ebd010916": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b5fadb29-2543-4fb5-a5cb-038777e104ac",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "Cristhian David Mora Uribe <cdmorau@unal.edu.co>"
+    }
+  }
+}
