@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banco de Preguntas — Medicina de Bovinos</title>
+<style>
+:root {
+  --primary: #0f766e;
+  --primary-light: #14b8a6;
+  --accent: #f59e0b;
+  --correct: #22c55e;
+  --wrong: #ef4444;
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --muted: #64748b;
+  --case-bg: #fef3c7;
+  --case-border: #f59e0b;
+  --open-bg: #e0f2fe;
+  --open-border: #0ea5e9;
+  --radius: 14px;
+  --shadow: 0 2px 8px rgba(0,0,0,.07);
+}
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Segoe UI', system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+
+header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color:#fff; padding:.9rem 1.25rem;
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem;
+  position:sticky; top:0; z-index:200;
+  box-shadow:0 2px 12px rgba(0,0,0,.25);
+}
+header h1 { font-size:clamp(.95rem, 2.6vw, 1.15rem); font-weight:700; line-height:1.3; }
+header p { font-size:clamp(.7rem, 1.8vw, .8rem); opacity:.8; margin-top:.15rem; }
+#score-badge {
+  background:var(--accent); color:#1e293b;
+  font-weight:700; padding:.35rem .85rem;
+  border-radius:999px; font-size:.82rem; white-space:nowrap; flex-shrink:0;
+}
+
+.sub-toolbar {
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  padding:.6rem 1rem;
+  display:flex; flex-wrap:wrap; gap:.45rem; align-items:center;
+  position:sticky; top:60px; z-index:190;
+  box-shadow:0 1px 4px rgba(0,0,0,.06);
+  overflow-x:auto;
+}
+.sub-toolbar select, .sub-toolbar button {
+  padding:.4rem .8rem;
+  border:1px solid var(--border);
+  border-radius:8px;
+  font-size:.82rem;
+  background:var(--bg);
+  cursor:pointer;
+  color:var(--text);
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.sub-toolbar button { background:var(--primary); color:#fff; border-color:var(--primary); font-weight:600; }
+.sub-toolbar button:hover { background:var(--primary-light); }
+.sub-toolbar button.ghost { background:transparent; color:var(--primary); border-color:var(--primary); }
+.sub-toolbar button.ghost:hover { background:#ecfdf5; }
+
+.progress-wrap { height:4px; background:var(--border); position:sticky; top:120px; z-index:189; }
+.progress-bar { height:100%; background:var(--correct); transition:width .4s; border-radius:0 2px 2px 0; }
+
+main { max-width:920px; margin:0 auto; padding:1rem .75rem 4rem; }
+
+.q-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  margin-bottom:1.1rem;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  transition:box-shadow .2s;
+}
+.q-card:hover { box-shadow:0 4px 20px rgba(0,0,0,.1); }
+
+.q-card.tipo-caso { border-left:5px solid var(--case-border); }
+.q-card.tipo-abierta { border-left:5px solid var(--open-border); }
+.q-card.tipo-mcq { border-left:5px solid var(--primary); }
+
+.q-content { padding:1.1rem 1.1rem .95rem; }
+
+.q-meta { display:flex; flex-wrap:wrap; gap:.35rem; margin-bottom:.75rem; }
+.badge {
+  font-size:.68rem; font-weight:700; padding:.18rem .55rem;
+  border-radius:999px; text-transform:uppercase; letter-spacing:.04em;
+}
+.badge-num { background:var(--primary); color:#fff; }
+.badge-tema { background:#cffafe; color:#0e7490; }
+.badge-subtema { background:#f1f5f9; color:var(--muted); text-transform:none; letter-spacing:0; font-weight:500; }
+.badge-tipo-mcq { background:#dbeafe; color:#1e40af; }
+.badge-tipo-abierta { background:var(--open-bg); color:#075985; }
+.badge-tipo-caso { background:var(--case-bg); color:#92400e; }
+.badge-diff { background:#fef3c7; color:#92400e; }
+.badge-diff.Alta { background:#fee2e2; color:#991b1b; }
+.badge-diff.Baja { background:#dcfce7; color:#166534; }
+.badge-fuente { background:#f1f5f9; color:var(--muted); text-transform:none; letter-spacing:0; font-weight:500; }
+.badge-noverif { background:#fef3c7; color:#92400e; }
+
+.q-text {
+  font-size:clamp(.88rem, 2.2vw, .98rem);
+  line-height:1.7;
+  white-space:pre-line;
+  margin-bottom:.9rem;
+}
+
+.options { display:flex; flex-direction:column; gap:.45rem; }
+.option {
+  display:flex; align-items:flex-start; gap:.65rem;
+  padding:.7rem .9rem;
+  border:2px solid var(--border); border-radius:10px;
+  cursor:pointer; transition:all .15s;
+  font-size:clamp(.82rem, 2vw, .92rem); line-height:1.55;
+}
+.option:hover:not(.disabled) { border-color:var(--primary-light); background:#ecfdf5; }
+.option-letter {
+  min-width:26px; height:26px; border-radius:50%;
+  background:var(--border); display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:.78rem; flex-shrink:0;
+}
+.option.selected .option-letter { background:var(--primary); color:#fff; }
+.option.correct { border-color:var(--correct); background:#f0fdf4; }
+.option.correct .option-letter { background:var(--correct); color:#fff; }
+.option.wrong { border-color:var(--wrong); background:#fef2f2; }
+.option.wrong .option-letter { background:var(--wrong); color:#fff; }
+.option.disabled { cursor:default; }
+
+.q-actions { display:flex; gap:.45rem; margin-top:.85rem; flex-wrap:wrap; align-items:center; }
+.btn {
+  padding:.45rem .95rem; border:none; border-radius:8px;
+  font-size:.83rem; font-weight:600; cursor:pointer; transition:all .15s;
+}
+.btn-primary { background:var(--primary); color:#fff; }
+.btn-primary:hover { background:var(--primary-light); }
+.btn-outline { background:transparent; color:var(--primary); border:2px solid var(--primary); }
+.btn-outline:hover { background:#ecfdf5; }
+.btn:disabled { opacity:.4; cursor:default; }
+.feedback {
+  font-size:.82rem; font-weight:600; padding:.3rem .65rem;
+  border-radius:6px; display:none; align-items:center; gap:.25rem;
+}
+.feedback.ok { display:flex; color:#15803d; background:#dcfce7; }
+.feedback.bad { display:flex; color:#b91c1c; background:#fee2e2; }
+
+.explanation {
+  margin-top:.9rem; padding:.95rem 1.1rem;
+  background:#f0fdf4; border-left:4px solid var(--correct);
+  border-radius:0 8px 8px 0; font-size:.88rem; line-height:1.65; display:none;
+}
+.explanation.on { display:block; }
+.explanation strong { color:#15803d; }
+
+.descarte-section {
+  margin-top:.7rem; padding:.85rem 1rem;
+  background:#fefce8; border-left:4px solid #eab308;
+  border-radius:0 8px 8px 0; font-size:.85rem; line-height:1.6; display:none;
+}
+.descarte-section.on { display:block; }
+.descarte-section h4 { color:#854d0e; font-size:.82rem; margin-bottom:.55rem; }
+.descarte-item { margin-bottom:.45rem; }
+.descarte-item .dl { font-weight:700; color:var(--wrong); margin-right:.3rem; }
+
+/* ABIERTA / CASO sections */
+.modelo-section {
+  margin-top:.85rem; padding:1.1rem 1.2rem;
+  background:var(--open-bg); border-left:4px solid var(--open-border);
+  border-radius:0 8px 8px 0;
+  font-size:.92rem; line-height:1.75;
+  display:none;
+}
+.modelo-section.on { display:block; }
+.modelo-section h2,.modelo-section h3,.modelo-section h4 {
+  color:#075985; margin-top:.95rem; margin-bottom:.4rem;
+}
+.modelo-section h2 { font-size:1.05rem; }
+.modelo-section h3 { font-size:.96rem; }
+.modelo-section h4 { font-size:.9rem; }
+.modelo-section p { margin:.55rem 0; }
+.modelo-section ul, .modelo-section ol { margin:.45rem 0 .55rem 1.4rem; }
+.modelo-section li { margin:.18rem 0; }
+.modelo-section table { width:100%; border-collapse:collapse; margin:.65rem 0; font-size:.85rem; }
+.modelo-section th { background:#0ea5e9; color:#fff; padding:.42rem .55rem; text-align:left; font-size:.82rem; }
+.modelo-section td { padding:.4rem .55rem; border-bottom:1px solid #bae6fd; }
+.modelo-section tr:nth-child(even) td { background:#f0f9ff; }
+.modelo-section code, .modelo-section pre {
+  background:#0c4a6e; color:#e0f2fe; padding:.2rem .4rem; border-radius:4px;
+  font-family:'Fira Code', Consolas, monospace; font-size:.82rem;
+}
+.modelo-section pre { padding:.7rem .85rem; white-space:pre-wrap; overflow-x:auto; }
+.modelo-section strong { color:#075985; }
+
+.q-card.tipo-caso .modelo-section { background:var(--case-bg); border-left-color:var(--case-border); }
+.q-card.tipo-caso .modelo-section h2,
+.q-card.tipo-caso .modelo-section h3,
+.q-card.tipo-caso .modelo-section h4,
+.q-card.tipo-caso .modelo-section strong { color:#92400e; }
+.q-card.tipo-caso .modelo-section th { background:var(--case-border); }
+.q-card.tipo-caso .modelo-section td { border-bottom-color:#fde68a; }
+.q-card.tipo-caso .modelo-section tr:nth-child(even) td { background:#fffbeb; }
+
+#summary {
+  background:var(--card); border:2px solid var(--primary);
+  border-radius:var(--radius); padding:1.5rem 1.25rem;
+  text-align:center; display:none; margin-top:.5rem;
+}
+#summary h2 { font-size:1.3rem; color:var(--primary); }
+.big-score { font-size:3rem; font-weight:800; color:var(--primary); line-height:1.1; }
+.summary-grid {
+  display:grid; grid-template-columns:repeat(3, 1fr); gap:.75rem;
+  margin:1.25rem 0;
+}
+.s-stat { background:var(--bg); border-radius:10px; padding:.85rem .5rem; }
+.s-stat .val { font-size:1.5rem; font-weight:800; }
+.s-stat .lbl { font-size:.73rem; color:var(--muted); margin-top:.15rem; }
+.val-ok { color:var(--correct); }
+.val-no { color:var(--wrong); }
+.val-sk { color:var(--muted); }
+
+#nav-pill {
+  position:fixed; bottom:.75rem; right:.75rem;
+  background:var(--card); border:1px solid var(--border);
+  border-radius:999px; padding:.4rem .8rem;
+  display:flex; align-items:center; gap:.4rem;
+  box-shadow:0 2px 10px rgba(0,0,0,.12); z-index:250;
+}
+#nav-pill button {
+  background:var(--primary); color:#fff; border:none;
+  border-radius:999px; padding:.32rem .75rem;
+  font-size:.78rem; font-weight:600; cursor:pointer; white-space:nowrap;
+}
+#nav-pill button:hover { background:var(--primary-light); }
+#nav-pill span { font-size:.76rem; color:var(--muted); }
+
+@media (max-width:640px) {
+  header { padding:.7rem .9rem; }
+  .sub-toolbar { padding:.5rem .75rem; top:56px; }
+  .progress-wrap { top:108px; }
+  main { padding:.75rem .5rem 4rem; }
+  .q-content { padding:.95rem .9rem .85rem; }
+  .summary-grid { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>🐄 Banco de Preguntas — Medicina de Bovinos</h1>
+    <p id="header-sub">Cargando…</p>
+  </div>
+  <div id="score-badge">0 / 0</div>
+</header>
+
+<div class="sub-toolbar">
+  <select id="f-tema"><option value="">Todos los temas</option></select>
+  <select id="f-tipo">
+    <option value="">Todos los tipos</option>
+    <option value="mcq">Multiple choice</option>
+    <option value="abierta">Preguntas abiertas</option>
+    <option value="caso">Casos clínicos</option>
+  </select>
+  <select id="f-diff">
+    <option value="">Todas las dificultades</option>
+    <option value="Baja">Baja</option>
+    <option value="Media">Media</option>
+    <option value="Alta">Alta</option>
+  </select>
+  <select id="f-estado">
+    <option value="">Todos los estados</option>
+    <option value="pendiente">Pendientes</option>
+    <option value="vista">Vistas</option>
+    <option value="correcto">Correctas (MCQ)</option>
+    <option value="incorrecto">Incorrectas (MCQ)</option>
+  </select>
+  <button onclick="resetAll()">🔄 Reiniciar</button>
+  <button class="ghost" onclick="showSummary()">📊 Resumen</button>
+</div>
+
+<div class="progress-wrap"><div class="progress-bar" id="prog" style="width:0"></div></div>
+
+<main>
+  <div id="qlist"></div>
+  <div id="summary"></div>
+</main>
+
+<div id="nav-pill">
+  <button onclick="jumpNext()">→ Siguiente pendiente</button>
+  <span id="nav-count">0/0</span>
+</div>
+
+<script>
+let allQ = [], filtered = [], userState = {};
+
+async function init() {
+  const r = await fetch('banco_vet.json');
+  const d = await r.json();
+  allQ = d.preguntas;
+  allQ.forEach(q => { if (!userState[q.id]) userState[q.id] = { sel:null, done:false, vista:false }; });
+
+  const sel = document.getElementById('f-tema');
+  sel.innerHTML = '<option value="">Todos los temas</option>';
+  const temas = [...new Set(allQ.map(q => q.tema))].sort();
+  temas.forEach(t => { const o = document.createElement('option'); o.value = o.textContent = t; sel.appendChild(o); });
+
+  document.getElementById('header-sub').textContent =
+    `${allQ.length} preguntas · ${d.metadata.titulo.split('—')[1]?.trim() || 'Bovinos'} · Basado en vet.pdf (155 pp)`;
+
+  ['f-tema','f-tipo','f-diff','f-estado'].forEach(id =>
+    document.getElementById(id).addEventListener('change', applyFilters));
+
+  applyFilters();
+}
+
+function applyFilters() {
+  const tema = document.getElementById('f-tema').value;
+  const tipo = document.getElementById('f-tipo').value;
+  const diff = document.getElementById('f-diff').value;
+  const estado = document.getElementById('f-estado').value;
+
+  filtered = allQ.filter(q => {
+    if (tema && q.tema !== tema) return false;
+    if (tipo && q.tipo !== tipo) return false;
+    if (diff && q.dificultad !== diff) return false;
+    const st = userState[q.id];
+    if (estado === 'pendiente' && (st.done || st.vista)) return false;
+    if (estado === 'vista' && !(st.done || st.vista)) return false;
+    if (estado === 'correcto' && q.tipo === 'mcq' && (!st.done || st.sel !== q.respuesta_correcta)) return false;
+    if (estado === 'correcto' && q.tipo !== 'mcq') return false;
+    if (estado === 'incorrecto' && q.tipo === 'mcq' && (!st.done || st.sel === q.respuesta_correcta)) return false;
+    if (estado === 'incorrecto' && q.tipo !== 'mcq') return false;
+    return true;
+  });
+
+  renderAll();
+  updateProgress();
+}
+
+function renderAll() {
+  document.getElementById('summary').style.display = 'none';
+  const c = document.getElementById('qlist');
+  if (!filtered.length) {
+    c.innerHTML = '<p style="text-align:center;color:var(--muted);padding:2rem">Sin preguntas con estos filtros.</p>';
+    document.getElementById('nav-count').textContent = '0/0';
+    return;
+  }
+  c.innerHTML = filtered.map(buildCard).join('');
+  document.getElementById('nav-count').textContent = `${filtered.length} preguntas`;
+
+  filtered.forEach(q => {
+    const st = userState[q.id];
+    if (q.tipo === 'mcq' && st.done) restoreMcq(q, st.sel);
+    if (q.tipo !== 'mcq' && st.vista) {
+      document.getElementById(`m-${q.id}`)?.classList.add('on');
+      const btn = document.getElementById(`bm-${q.id}`);
+      if (btn) btn.textContent = '✓ Respuesta vista (clic para colapsar)';
+    }
+  });
+}
+
+function buildCard(q) {
+  const dc = q.dificultad || 'Media';
+  const tipoLabel = q.tipo === 'mcq' ? 'MCQ' : (q.tipo === 'abierta' ? 'Abierta' : 'Caso clínico');
+
+  let body = '';
+  if (q.tipo === 'mcq') {
+    const opts = Object.entries(q.opciones || {}).map(([k,v]) => `
+      <div class="option" id="o-${q.id}-${k}" onclick="pick(${q.id},'${k}')">
+        <span class="option-letter">${k}</span><span>${escapeHtml(v)}</span>
+      </div>`).join('');
+
+    const descarteItems = Object.entries(q.descarte||{})
+      .filter(([k]) => k !== q.respuesta_correcta)
+      .map(([k,v]) => `<div class="descarte-item"><span class="dl">Opción ${k}:</span>${escapeHtml(v)}</div>`).join('');
+    const descarteHtml = descarteItems
+      ? `<div class="descarte-section" id="ds-${q.id}"><h4>🚫 ¿Por qué las otras opciones son incorrectas?</h4>${descarteItems}</div>` : '';
+
+    body = `
+      <div class="options" id="opts-${q.id}">${opts}</div>
+      <div class="q-actions">
+        <button class="btn btn-primary" id="bc-${q.id}" onclick="check(${q.id})" disabled>Verificar</button>
+        <button class="btn btn-outline" id="be-${q.id}" onclick="toggleExplain(${q.id})" disabled>Ver explicación</button>
+        <button class="btn btn-outline" id="bd-${q.id}" onclick="toggleDescarte(${q.id})" style="display:none">🚫 Descartes</button>
+        <span class="feedback" id="fb-${q.id}"></span>
+      </div>
+      <div class="explanation" id="ex-${q.id}">
+        <strong>✅ Respuesta correcta: ${q.respuesta_correcta}</strong><br><br>${escapeHtml(q.explicacion||'')}
+      </div>
+      ${descarteHtml}`;
+  } else {
+    // abierta / caso
+    const modelo = q.respuesta_modelo || '';
+    body = `
+      <div class="q-actions">
+        <button class="btn btn-primary" id="bm-${q.id}" onclick="toggleModelo(${q.id})">Ver respuesta modelo</button>
+      </div>
+      <div class="modelo-section" id="m-${q.id}">${md2html(modelo)}</div>`;
+  }
+
+  const subtema = q.subtema ? `<span class="badge badge-subtema">${escapeHtml(q.subtema)}</span>` : '';
+  const fuente = q.fuente ? `<span class="badge badge-fuente">📖 ${escapeHtml(q.fuente)}</span>` : '';
+  const noverif = q.verificada === false ? `<span class="badge badge-noverif">⚠️ Complemento bibliográfico</span>` : '';
+
+  return `
+<div class="q-card tipo-${q.tipo}" id="card-${q.id}">
+  <div class="q-content">
+    <div class="q-meta">
+      <span class="badge badge-num">P${q.id}</span>
+      <span class="badge badge-tipo-${q.tipo}">${tipoLabel}</span>
+      <span class="badge badge-tema">${escapeHtml(q.tema)}</span>
+      ${subtema}
+      <span class="badge badge-diff ${dc}">${dc}</span>
+      ${fuente}
+      ${noverif}
+    </div>
+    <div class="q-text">${escapeHtml(q.pregunta)}</div>
+    ${body}
+  </div>
+</div>`;
+}
+
+function pick(qid, letter) {
+  if (userState[qid].done) return;
+  ['A','B','C','D'].forEach(l => document.getElementById(`o-${qid}-${l}`)?.classList.remove('selected'));
+  document.getElementById(`o-${qid}-${letter}`)?.classList.add('selected');
+  userState[qid].sel = letter;
+  document.getElementById(`bc-${qid}`).disabled = false;
+}
+
+function check(qid) {
+  const q = allQ.find(x => x.id === qid);
+  const st = userState[qid];
+  if (!st.sel || st.done) return;
+  st.done = true;
+  st.vista = true;
+  const ok = st.sel === q.respuesta_correcta;
+  ['A','B','C','D'].forEach(l => {
+    const el = document.getElementById(`o-${qid}-${l}`);
+    if (!el) return;
+    el.classList.add('disabled');
+    if (l === q.respuesta_correcta) el.classList.add('correct');
+    else if (l === st.sel && !ok) el.classList.add('wrong');
+  });
+  const fb = document.getElementById(`fb-${qid}`);
+  fb.className = `feedback ${ok ? 'ok' : 'bad'}`;
+  fb.textContent = ok ? '✓ ¡Correcto!' : `✗ La respuesta es ${q.respuesta_correcta}`;
+  document.getElementById(`bc-${qid}`).disabled = true;
+  document.getElementById(`be-${qid}`).disabled = false;
+  document.getElementById(`ex-${qid}`).classList.add('on');
+  const bd = document.getElementById(`bd-${qid}`);
+  if (bd) bd.style.display = '';
+  updateProgress();
+  const ef = document.getElementById('f-estado').value;
+  if (ef) setTimeout(applyFilters, 500);
+}
+
+function restoreMcq(q, sel) {
+  const ok = sel === q.respuesta_correcta;
+  ['A','B','C','D'].forEach(l => {
+    const el = document.getElementById(`o-${q.id}-${l}`);
+    if (!el) return;
+    el.classList.add('disabled');
+    if (l === q.respuesta_correcta) el.classList.add('correct');
+    else if (l === sel && !ok) el.classList.add('wrong');
+    if (l === sel) el.classList.add('selected');
+  });
+  const fb = document.getElementById(`fb-${q.id}`);
+  if (fb) {
+    fb.className = `feedback ${ok ? 'ok' : 'bad'}`;
+    fb.textContent = ok ? '✓ ¡Correcto!' : `✗ La respuesta es ${q.respuesta_correcta}`;
+  }
+  const bc = document.getElementById(`bc-${q.id}`); if (bc) bc.disabled = true;
+  const be = document.getElementById(`be-${q.id}`); if (be) be.disabled = false;
+  document.getElementById(`ex-${q.id}`)?.classList.add('on');
+  const bd = document.getElementById(`bd-${q.id}`); if (bd) bd.style.display = '';
+}
+
+function toggleExplain(qid) { document.getElementById(`ex-${qid}`)?.classList.toggle('on'); }
+function toggleDescarte(qid) { document.getElementById(`ds-${qid}`)?.classList.toggle('on'); }
+function toggleModelo(qid) {
+  const el = document.getElementById(`m-${qid}`);
+  if (!el) return;
+  el.classList.toggle('on');
+  userState[qid].vista = el.classList.contains('on');
+  const btn = document.getElementById(`bm-${qid}`);
+  if (btn) btn.textContent = userState[qid].vista ? '✓ Respuesta vista (clic para colapsar)' : 'Ver respuesta modelo';
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = filtered.length;
+  if (!total) { document.getElementById('prog').style.width = '0'; document.getElementById('score-badge').textContent = '0 / 0'; return; }
+  const done = filtered.filter(q => {
+    const st = userState[q.id];
+    return q.tipo === 'mcq' ? st.done : st.vista;
+  }).length;
+  document.getElementById('prog').style.width = `${(done/total)*100}%`;
+  const correct = filtered.filter(q => q.tipo === 'mcq' && userState[q.id].done && userState[q.id].sel === q.respuesta_correcta).length;
+  const totalMcq = filtered.filter(q => q.tipo === 'mcq').length;
+  document.getElementById('score-badge').textContent = totalMcq ? `${correct} / ${totalMcq} MCQ` : `${done} / ${total} vistas`;
+}
+
+function resetAll() {
+  if (!confirm('¿Reiniciar todo el progreso?')) return;
+  allQ.forEach(q => userState[q.id] = { sel:null, done:false, vista:false });
+  applyFilters();
+}
+
+function showSummary() {
+  const c = document.getElementById('qlist');
+  c.innerHTML = '';
+  const s = document.getElementById('summary');
+  s.style.display = 'block';
+
+  const mcq = allQ.filter(q => q.tipo === 'mcq');
+  const correctos = mcq.filter(q => userState[q.id].done && userState[q.id].sel === q.respuesta_correcta).length;
+  const incorrectos = mcq.filter(q => userState[q.id].done && userState[q.id].sel !== q.respuesta_correcta).length;
+  const pendMcq = mcq.length - correctos - incorrectos;
+
+  const abiertas = allQ.filter(q => q.tipo === 'abierta');
+  const casos = allQ.filter(q => q.tipo === 'caso');
+  const abiertasVistas = abiertas.filter(q => userState[q.id].vista).length;
+  const casosVistos = casos.filter(q => userState[q.id].vista).length;
+
+  const pct = mcq.length ? Math.round(correctos/mcq.length*100) : 0;
+
+  // Tema breakdown
+  const temas = {};
+  allQ.forEach(q => {
+    if (!temas[q.tema]) temas[q.tema] = { total:0, correctos:0, vistos:0, mcq:0 };
+    temas[q.tema].total++;
+    if (q.tipo === 'mcq') temas[q.tema].mcq++;
+    const st = userState[q.id];
+    if (q.tipo === 'mcq' && st.done && st.sel === q.respuesta_correcta) temas[q.tema].correctos++;
+    if (st.vista || st.done) temas[q.tema].vistos++;
+  });
+
+  let temasHtml = '<table style="width:100%;border-collapse:collapse;font-size:.85rem;margin-top:1rem"><thead><tr style="background:var(--primary);color:#fff"><th style="padding:.4rem .6rem;text-align:left">Tema</th><th style="padding:.4rem">Total</th><th style="padding:.4rem">MCQ correctos</th><th style="padding:.4rem">% MCQ</th><th style="padding:.4rem">Vistas</th></tr></thead><tbody>';
+  Object.entries(temas).forEach(([t, v]) => {
+    const pctT = v.mcq ? Math.round(v.correctos/v.mcq*100) : '—';
+    temasHtml += `<tr><td style="padding:.35rem .6rem;border-bottom:1px solid var(--border)">${t}</td><td style="padding:.35rem;text-align:center;border-bottom:1px solid var(--border)">${v.total}</td><td style="padding:.35rem;text-align:center;border-bottom:1px solid var(--border)">${v.correctos}/${v.mcq}</td><td style="padding:.35rem;text-align:center;border-bottom:1px solid var(--border)">${pctT}${pctT !== '—' ? '%' : ''}</td><td style="padding:.35rem;text-align:center;border-bottom:1px solid var(--border)">${v.vistos}/${v.total}</td></tr>`;
+  });
+  temasHtml += '</tbody></table>';
+
+  s.innerHTML = `
+    <h2>📊 Resumen general</h2>
+    <div class="big-score">${pct}%</div>
+    <div style="font-size:.9rem;color:var(--muted);margin-bottom:1rem">en preguntas multiple choice</div>
+    <div class="summary-grid">
+      <div class="s-stat"><div class="val val-ok">${correctos}</div><div class="lbl">MCQ correctos</div></div>
+      <div class="s-stat"><div class="val val-no">${incorrectos}</div><div class="lbl">MCQ incorrectos</div></div>
+      <div class="s-stat"><div class="val val-sk">${pendMcq}</div><div class="lbl">MCQ pendientes</div></div>
+      <div class="s-stat"><div class="val">${abiertasVistas}/${abiertas.length}</div><div class="lbl">Abiertas vistas</div></div>
+      <div class="s-stat"><div class="val">${casosVistos}/${casos.length}</div><div class="lbl">Casos vistos</div></div>
+      <div class="s-stat"><div class="val">${allQ.length}</div><div class="lbl">Total preguntas</div></div>
+    </div>
+    ${temasHtml}
+    <button class="btn btn-primary" style="margin-top:1.2rem" onclick="applyFilters()">⬅ Volver al banco</button>`;
+}
+
+function jumpNext() {
+  for (const q of filtered) {
+    const st = userState[q.id];
+    const pendiente = q.tipo === 'mcq' ? !st.done : !st.vista;
+    if (pendiente) {
+      document.getElementById(`card-${q.id}`)?.scrollIntoView({behavior:'smooth', block:'start'});
+      return;
+    }
+  }
+  alert('🎉 No hay preguntas pendientes con los filtros actuales.');
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+}
+
+// Minimal markdown → HTML for respuesta_modelo
+function md2html(md) {
+  if (!md) return '';
+  let html = escapeHtml(md);
+
+  // Code blocks ``` ```
+  html = html.replace(/```([\s\S]*?)```/g, (m, code) => `<pre>${code.trim()}</pre>`);
+
+  // Headers
+  html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+  html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
+  html = html.replace(/^# (.+)$/gm, '<h2>$1</h2>');
+
+  // Bold/italic
+  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+
+  // Inline code
+  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+
+  // Tables (simple)
+  const tableRegex = /^\|(.+)\|\s*\n\|([\s\-:|]+)\|\s*\n((?:\|.+\|\s*\n?)+)/gm;
+  html = html.replace(tableRegex, (m, headerLine, sep, rows) => {
+    const headers = headerLine.split('|').map(c => c.trim()).filter(c => c);
+    let table = '<table><thead><tr>' + headers.map(h => `<th>${h}</th>`).join('') + '</tr></thead><tbody>';
+    rows.trim().split('\n').forEach(r => {
+      const cells = r.split('|').map(c => c.trim()).filter((c, i, a) => i > 0 && i < a.length - 1);
+      table += '<tr>' + cells.map(c => `<td>${c}</td>`).join('') + '</tr>';
+    });
+    table += '</tbody></table>';
+    return table;
+  });
+
+  // Lists
+  html = html.replace(/^(\d+)\.\s+(.+)$/gm, '<oli>$2</oli>');
+  html = html.replace(/^[-*]\s+(.+)$/gm, '<uli>$1</uli>');
+  html = html.replace(/(<oli>[\s\S]+?<\/oli>)(?:\s*(?=<oli>))/g, '$1');
+  // wrap consecutive olis
+  html = html.replace(/((?:<oli>[\s\S]*?<\/oli>\s*)+)/g, m => '<ol>' + m.replace(/<oli>/g, '<li>').replace(/<\/oli>/g, '</li>') + '</ol>');
+  html = html.replace(/((?:<uli>[\s\S]*?<\/uli>\s*)+)/g, m => '<ul>' + m.replace(/<uli>/g, '<li>').replace(/<\/uli>/g, '</li>') + '</ul>');
+
+  // Paragraphs (split by double newline)
+  const blocks = html.split(/\n\n+/);
+  html = blocks.map(b => {
+    const t = b.trim();
+    if (!t) return '';
+    if (/^<(h\d|ul|ol|li|table|pre|p)/.test(t)) return t;
+    return '<p>' + t.replace(/\n/g, '<br>') + '</p>';
+  }).join('\n');
+
+  return html;
+}
+
+init();
+</script>
+</body>
+</html>
